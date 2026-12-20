@@ -7,12 +7,12 @@ handled inside the component, never by separate mobile and desktop entries.
 ## Install
 
 ```bash
-npm install @liusize/apple-design
+npm install @liusize1993/apple-design
 ```
 
 ```tsx
-import { AppShell, Sidebar, TabBar, Drawer, Table } from "@liusize/apple-design";
-import "@liusize/apple-design/style.css";
+import { AppShell, Sidebar, TabBar, Drawer, Table } from "@liusize1993/apple-design";
+import "@liusize1993/apple-design/style.css";
 ```
 
 The same JSX runs on phone and desktop:

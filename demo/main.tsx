@@ -150,15 +150,15 @@ function QuickStartPage() {
       <h1 className="doc-h1">快速上手</h1>
       <p className="doc-lead">安装、引入样式、写第一个页面。</p>
       <h2 className="doc-h2">安装</h2>
-      <CodeBlock code="npm install @liusize/apple-design" />
+      <CodeBlock code="npm install @liusize1993/apple-design" />
       <h2 className="doc-h2">引入</h2>
-      <CodeBlock code={`import { AppShell, Sidebar, TabBar, Drawer, Table } from "@liusize/apple-design";
-import "@liusize/apple-design/style.css";`} />
+      <CodeBlock code={`import { AppShell, Sidebar, TabBar, Drawer, Table } from "@liusize1993/apple-design";
+import "@liusize1993/apple-design/style.css";`} />
       <h2 className="doc-h2">最小示例</h2>
       <p className="doc-text">同一份 JSX 跑手机与桌面，抽屉形态自动切换。</p>
       <CodeBlock code={`import { useState } from "react";
-import { Button, Drawer } from "@liusize/apple-design";
-import "@liusize/apple-design/style.css";
+import { Button, Drawer } from "@liusize1993/apple-design";
+import "@liusize1993/apple-design/style.css";
 
 export function Page() {
   const [open, setOpen] = useState(false);
