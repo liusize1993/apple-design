@@ -49,7 +49,19 @@ export function Loading({
       aria-label={hasLabel ? ariaLabel : (ariaLabel ?? 'Loading')}
       data-tone={tone}
     >
-      <span className={`ad-spinner ad-spinner--${size}`} aria-hidden="true" />
+      <svg className={`ad-activity ad-activity--${size}`} viewBox="0 0 24 24" aria-hidden="true">
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, index) => (
+          <line
+            key={angle}
+            x1="12"
+            y1="3"
+            x2="12"
+            y2="7"
+            opacity={0.18 + index * 0.11}
+            transform={`rotate(${angle} 12 12)`}
+          />
+        ))}
+      </svg>
       {hasLabel ? <span className="ad-loading__label">{label}</span> : null}
     </div>
   );

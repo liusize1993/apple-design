@@ -35,6 +35,7 @@ import "./demo.css";
 interface NavEntry {
   slug: string;
   label: string;
+  icon: string;
   page: ComponentType;
 }
 
@@ -45,14 +46,56 @@ interface NavGroup {
 
 /* Small SF-symbol-like inline icons, stroke style, currentColor. */
 const ICON_PATHS: Record<string, string> = {
-  intro: "M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z M12 10v6 M12 7.2v.3",
+  intro: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 11v5 M12 7.5v.3",
   bolt: "M13 2 5 13h5l-1 9 8-11h-5z",
-  doc: "M7 3h7l4 4v14H7z M14 3v4h4",
   sliders: "M5 7h9 M18 7h1 M5 12h3 M12 12h7 M5 17h11 M20 17h-1 M16 5v4 M10 10v4 M18 15v4",
+  events: "M5 19 19 5 M10 5h9v9",
+  palette: "M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3.5 3H15a2.5 2.5 0 0 0-1.8 4.2c.5.8-.2 1.8-1.2 1.8z M7.5 10h.3 M11 7h.3 M15.5 9h.3",
+  button: "M4 8h16a4 4 0 0 1 0 8H4a4 4 0 0 1 0-8z",
+  card: "M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z M4 10h16",
+  list: "M9 6h11 M9 12h11 M9 18h11 M4.5 6h.3 M4.5 12h.3 M4.5 18h.3",
+  segmented: "M4 8h16v8H4z M9.3 8v8 M14.7 8v8",
+  tabs: "M4 7h6l2 3h8v9H4z",
+  search: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M16.5 16.5 21 21",
+  input: "M4 6h16v12H4z M8 10v4 M11 15h5",
+  toggle: "M3 8h18a4 4 0 0 1 0 8H3a4 4 0 0 1 0-8z M16.5 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  checkbox: "M5 4h14v16H5z M8.5 12.5l2.5 2.5 4.5-5.5",
+  tag: "M4 4h7l9 9-7 7-9-9z M8 8h.3",
+  badge: "M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z M10 21a2.2 2.2 0 0 0 4 0",
+  avatar: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M5 20c1.2-3.2 3.8-4.5 7-4.5s5.8 1.3 7 4.5",
+  progress: "M4 10h16v4H4z M4 10h9v4H4z",
+  skeleton: "M4 5h16 M4 10h10 M4 15h13 M4 20h7",
+  empty: "M4 13h5l1.5 2h3L15 13h5v6H4z M4 13l2-8h12l2 8",
+  loading: "M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 M18.4 5.6l-2.1 2.1 M7.7 16.3l-2.1 2.1",
+  toast: "M5 5h14v10H9l-4 4z",
+  alert: "M12 4 21 20H3z M12 10v4 M12 17.2v.3",
+  shell: "M4 4h16v16H4z M4 9h16 M9 9v11",
+  sidebar: "M4 4h16v16H4z M9 4v16 M6.5 8h.3 M6.5 12h.3",
+  tabbar: "M4 15h16v5H4z M7.5 17.5h.3 M12 17.5h.3 M16.5 17.5h.3 M5 10h14",
+  toolbar: "M4 5h16v5H4z M7 7.5h.3 M17 7.5h.3 M6 15h12 M6 19h8",
+  drawer: "M4 4h16v16H4z M15 4v16 M11 9l-3 3 3 3",
+  dialog: "M7 6h10v12H7z M4 4h16v16H4z",
+  table: "M4 5h16v14H4z M4 10h16 M4 15h16 M10 5v14 M16 5v14",
+  menu: "M5 7h14 M5 12h14 M5 17h14",
+  select: "M4 6h16v12H4z M9 10l3 3 3-3",
+  number: "M9 4 7 20 M17 4l-2 16 M4 9h17 M3 15h17",
+  tooltip: "M5 5h14v9H12l-3 3v-3H5z M9 9.5h6",
+  popover: "M5 7h14v10H5z M12 7l-2-3h4z M9 12h.3 M12 12h.3 M15 12h.3",
+  price: "M7 4l5 6 5-6 M12 10v10 M8 13h8 M8 16.5h8",
+  percent: "M18 5 6 19 M7.5 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z M16.5 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  amount: "M5 8a7 3 0 0 1 14 0v8a7 3 0 0 1-14 0z M5 8a7 3 0 0 0 14 0 M5 12a7 3 0 0 0 14 0",
+  sparkline: "M3 17l5-6 4 3 6-8 3 4 M3 21h18",
+  signal: "M6 21V4 M6 5h11l-2.5 3.5L17 12H6",
+  gauge: "M4 18a8 8 0 0 1 16 0 M12 18l4-6 M12 18h.3",
+  finger: "M9 21v-8a2 2 0 0 1 4 0V6a1.8 1.8 0 0 1 3.6 0v7 M9 13l-2.8-2.2a1.8 1.8 0 0 0-2.6 2.4L7 18c1 2 2.6 3 5 3h1c3 0 5-2 5-5v-3",
+  position: "M4 8h16 M4 16h16 M9 5v6 M15 13v6",
+  risk: "M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z M12 8v5 M12 16.2v.3",
+  probability: "M12 12V4a8 8 0 1 0 8 8z M14 3.5A8 8 0 0 1 20.5 10H14z",
+  spark: "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z",
+  grid: "M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z",
+  doc: "M7 3h7l4 4v14H7z M14 3v4h4",
   chart: "M4 20V10 M10 20V4 M16 20v-8 M21 20H3",
   target: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 12h.3",
-  grid: "M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z",
-  spark: "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z",
 };
 function NavIcon({ name }: { name: string }) {
   return (
@@ -62,10 +105,6 @@ function NavIcon({ name }: { name: string }) {
     </svg>
   );
 }
-const GROUP_ICONS: Record<string, string> = {
-  "开始": "intro", "基础组件": "grid", "行情组件": "chart",
-  "决策组件": "target", "示例": "spark",
-};
 
 function IntroPage() {
   return (
@@ -289,72 +328,72 @@ const GROUPS: NavGroup[] = [
   {
     title: "开始",
     entries: [
-      { slug: "intro", label: "介绍", page: IntroPage },
-      { slug: "quick-start", label: "快速上手", page: QuickStartPage },
-      { slug: "props-spec", label: "入参规范", page: PropsSpecPage },
-      { slug: "events-spec", label: "出参规范", page: EventsSpecPage },
-      { slug: "design-spec", label: "设计规范", page: DesignSpecPage },
+      { slug: "intro", icon: "intro", label: "介绍", page: IntroPage },
+      { slug: "quick-start", icon: "bolt", label: "快速上手", page: QuickStartPage },
+      { slug: "props-spec", icon: "sliders", label: "入参规范", page: PropsSpecPage },
+      { slug: "events-spec", icon: "events", label: "出参规范", page: EventsSpecPage },
+      { slug: "design-spec", icon: "palette", label: "设计规范", page: DesignSpecPage },
     ],
   },
   {
     title: "基础组件",
     entries: [
-      { slug: "button", label: "Button 按钮", page: ButtonPage },
-      { slug: "card", label: "Card 卡片", page: CardPage },
-      { slug: "list", label: "List 列表", page: ListPage },
-      { slug: "segmented", label: "Segmented 分段器", page: SegmentedPage },
-      { slug: "tabs", label: "Tabs 页签", page: TabsPage },
-      { slug: "search-field", label: "SearchField 搜索框", page: SearchFieldPage },
-      { slug: "input", label: "Input 输入框", page: InputPage },
-      { slug: "toggle", label: "Toggle 开关", page: TogglePage },
-      { slug: "checkbox", label: "Checkbox 复选框", page: CheckboxPage },
-      { slug: "tag", label: "Tag 标签", page: TagPage },
-      { slug: "badge", label: "Badge 角标", page: BadgePage },
-      { slug: "avatar", label: "Avatar 头像", page: AvatarPage },
-      { slug: "progress", label: "Progress 进度条", page: ProgressPage },
-      { slug: "skeleton", label: "Skeleton 骨架屏", page: SkeletonPage },
-      { slug: "empty-state", label: "EmptyState 空状态", page: EmptyStatePage },
-      { slug: "loading", label: "Loading 加载", page: LoadingPage },
-      { slug: "toast", label: "Toast 轻提示", page: ToastPage },
-      { slug: "alert", label: "Alert 提示条", page: AlertPage },
-      { slug: "app-shell", label: "AppShell 应用框架", page: AppShellPage },
-      { slug: "sidebar", label: "Sidebar 侧边栏", page: SidebarPage },
-      { slug: "tab-bar", label: "TabBar 底部导航", page: TabBarPage },
-      { slug: "toolbar", label: "Toolbar 工具栏", page: ToolbarPage },
-      { slug: "drawer", label: "Drawer 抽屉", page: DrawerPage },
-      { slug: "dialog", label: "Dialog 弹窗", page: DialogPage },
-      { slug: "table", label: "Table 表格", page: TablePage },
-      { slug: "menu", label: "Menu 菜单", page: MenuPage },
-      { slug: "select", label: "Select 选择器", page: SelectPage },
-      { slug: "number-input", label: "NumberInput 数字输入", page: NumberInputPage },
-      { slug: "tooltip", label: "Tooltip 文字提示", page: TooltipPage },
-      { slug: "popover", label: "Popover 气泡面板", page: PopoverPage },
+      { slug: "button", icon: "button", label: "Button 按钮", page: ButtonPage },
+      { slug: "card", icon: "card", label: "Card 卡片", page: CardPage },
+      { slug: "list", icon: "list", label: "List 列表", page: ListPage },
+      { slug: "segmented", icon: "segmented", label: "Segmented 分段器", page: SegmentedPage },
+      { slug: "tabs", icon: "tabs", label: "Tabs 页签", page: TabsPage },
+      { slug: "search-field", icon: "search", label: "SearchField 搜索框", page: SearchFieldPage },
+      { slug: "input", icon: "input", label: "Input 输入框", page: InputPage },
+      { slug: "toggle", icon: "toggle", label: "Toggle 开关", page: TogglePage },
+      { slug: "checkbox", icon: "checkbox", label: "Checkbox 复选框", page: CheckboxPage },
+      { slug: "tag", icon: "tag", label: "Tag 标签", page: TagPage },
+      { slug: "badge", icon: "badge", label: "Badge 角标", page: BadgePage },
+      { slug: "avatar", icon: "avatar", label: "Avatar 头像", page: AvatarPage },
+      { slug: "progress", icon: "progress", label: "Progress 进度条", page: ProgressPage },
+      { slug: "skeleton", icon: "skeleton", label: "Skeleton 骨架屏", page: SkeletonPage },
+      { slug: "empty-state", icon: "empty", label: "EmptyState 空状态", page: EmptyStatePage },
+      { slug: "loading", icon: "loading", label: "Loading 加载", page: LoadingPage },
+      { slug: "toast", icon: "toast", label: "Toast 轻提示", page: ToastPage },
+      { slug: "alert", icon: "alert", label: "Alert 提示条", page: AlertPage },
+      { slug: "app-shell", icon: "shell", label: "AppShell 应用框架", page: AppShellPage },
+      { slug: "sidebar", icon: "sidebar", label: "Sidebar 侧边栏", page: SidebarPage },
+      { slug: "tab-bar", icon: "tabbar", label: "TabBar 底部导航", page: TabBarPage },
+      { slug: "toolbar", icon: "toolbar", label: "Toolbar 工具栏", page: ToolbarPage },
+      { slug: "drawer", icon: "drawer", label: "Drawer 抽屉", page: DrawerPage },
+      { slug: "dialog", icon: "dialog", label: "Dialog 弹窗", page: DialogPage },
+      { slug: "table", icon: "table", label: "Table 表格", page: TablePage },
+      { slug: "menu", icon: "menu", label: "Menu 菜单", page: MenuPage },
+      { slug: "select", icon: "select", label: "Select 选择器", page: SelectPage },
+      { slug: "number-input", icon: "number", label: "NumberInput 数字输入", page: NumberInputPage },
+      { slug: "tooltip", icon: "tooltip", label: "Tooltip 文字提示", page: TooltipPage },
+      { slug: "popover", icon: "popover", label: "Popover 气泡面板", page: PopoverPage },
     ],
   },
   {
     title: "行情组件",
     entries: [
-      { slug: "price-text", label: "PriceText 价格", page: PriceTextPage },
-      { slug: "percent-text", label: "PercentText 涨跌幅", page: PercentTextPage },
-      { slug: "amount-text", label: "AmountText 金额", page: AmountTextPage },
-      { slug: "sparkline", label: "Sparkline 迷你走势", page: SparklinePage },
+      { slug: "price-text", icon: "price", label: "PriceText 价格", page: PriceTextPage },
+      { slug: "percent-text", icon: "percent", label: "PercentText 涨跌幅", page: PercentTextPage },
+      { slug: "amount-text", icon: "amount", label: "AmountText 金额", page: AmountTextPage },
+      { slug: "sparkline", icon: "sparkline", label: "Sparkline 迷你走势", page: SparklinePage },
     ],
   },
   {
     title: "决策组件",
     entries: [
-      { slug: "signal-badge", label: "SignalBadge 状态徽标", page: SignalBadgePage },
-      { slug: "yang-gauge", label: "YangGauge 阳谱仪表", page: YangGaugePage },
-      { slug: "finger-mark", label: "FingerMark 金银手指", page: FingerMarkPage },
-      { slug: "position-bar", label: "PositionBar 仓位条", page: PositionBarPage },
-      { slug: "risk-banner", label: "RiskBanner 风险横幅", page: RiskBannerPage },
-      { slug: "probability-card", label: "ProbabilityCard 概率卡", page: ProbabilityCardPage },
+      { slug: "signal-badge", icon: "signal", label: "SignalBadge 状态徽标", page: SignalBadgePage },
+      { slug: "yang-gauge", icon: "gauge", label: "YangGauge 阳谱仪表", page: YangGaugePage },
+      { slug: "finger-mark", icon: "finger", label: "FingerMark 金银手指", page: FingerMarkPage },
+      { slug: "position-bar", icon: "position", label: "PositionBar 仓位条", page: PositionBarPage },
+      { slug: "risk-banner", icon: "risk", label: "RiskBanner 风险横幅", page: RiskBannerPage },
+      { slug: "probability-card", icon: "probability", label: "ProbabilityCard 概率卡", page: ProbabilityCardPage },
     ],
   },
   {
     title: "示例",
     entries: [
-      { slug: "example", label: "智能点金", page: ExamplePage },
+      { slug: "example", icon: "spark", label: "智能点金", page: ExamplePage },
     ],
   },
 ];
@@ -391,7 +430,7 @@ function NavList({ current, query, onNavigate }: {
                     data-selected={current === entry.slug || undefined}
                     onClick={onNavigate}
                   >
-                    <NavIcon name={GROUP_ICONS[group.title] ?? "grid"} />
+                    <NavIcon name={entry.icon} />
                     {entry.label}
                   </a>
                 </li>

@@ -90,14 +90,14 @@ export function ListPage() {
 <List selectionMode="single" value={picked} onSelect={setPicked}
   items={items} />`}>
         <List ariaLabel="板块示例" selectionMode="single" value={picked} onSelect={setPicked} items={SECTOR_ITEMS} />
-        <p className="doc-text">当前选中 {String(picked)}</p>
       </DemoBlock>
-      <DemoBlock title="多选列表" code={`<List selectionMode="multiple" value={multi} onSelect={setMulti}
-  items={items} />`}>
-        <List ariaLabel="板块多选示例" selectionMode="multiple" value={multi} onSelect={setMulti} items={SECTOR_ITEMS} />
-      </DemoBlock>
-      <DemoBlock title="只读列表" desc="默认 none，不可选择。" code={`<List items={items} />`}>
-        <List ariaLabel="板块只读示例" items={SECTOR_ITEMS} />
+      <DemoBlock title="多选列表" desc="selectionMode multiple，可同时勾选多个条件。" code={`<List selectionMode="multiple" value={multi} onSelect={setMulti}
+  items={conditionItems} />`}>
+        <List ariaLabel="条件多选示例" selectionMode="multiple" value={multi} onSelect={setMulti} items={[
+          { id: "power", title: "涨停", subtitle: "示例条件" },
+          { id: "semi", title: "连板", subtitle: "示例条件" },
+          { id: "tour", title: "主力净流入为正", subtitle: "示例条件" },
+        ]} />
       </DemoBlock>
     </ComponentPage>
   );
@@ -223,12 +223,12 @@ export function TogglePage() {
         <Toggle label="危险提醒" description="示例开关" value={notify} onChange={setNotify} />
         <p className="doc-text">当前状态 {notify ? "开" : "关"}</p>
       </DemoBlock>
-      <DemoBlock title="尺寸与禁用" code={`<Toggle size="sm" label="小开关" />
-<Toggle size="lg" label="大开关" defaultValue />
+      <DemoBlock title="尺寸与禁用" desc="开关本体固定 51×31，size 只影响文字大小。" code={`<Toggle size="sm" label="小字开关" />
+<Toggle size="lg" label="大字开关" defaultValue />
 <Toggle label="禁用开关" disabled />`}>
         <Row>
-          <Toggle size="sm" label="小开关" />
-          <Toggle size="lg" label="大开关" defaultValue />
+          <Toggle size="sm" label="小字开关" />
+          <Toggle size="lg" label="大字开关" defaultValue />
           <Toggle label="禁用开关" disabled />
         </Row>
       </DemoBlock>

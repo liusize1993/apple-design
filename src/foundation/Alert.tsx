@@ -34,7 +34,7 @@ export interface AlertProps {
 }
 
 const CloseIcon = () => (
-  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
     <path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
   </svg>
 );

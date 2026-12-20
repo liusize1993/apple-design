@@ -34,7 +34,7 @@ function formatSigned(value: number): string {
 }
 
 const CloseIcon = () => (
-  <svg viewBox="0 0 20 20" width="12" height="12" fill="none" aria-hidden="true">
+  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
     <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
   </svg>
 );

@@ -1,5 +1,6 @@
 /* Apple Design foundation batch 1, written by Doubao (employee), integrated and audited by Muse. */
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
 
 export interface ToastProps {
@@ -32,7 +33,7 @@ export interface ToastProps {
 }
 
 const CloseIcon = () => (
-  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
     <path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
   </svg>
 );
@@ -72,7 +73,7 @@ export function Toast({
     className,
   ].filter(Boolean).join(' ');
 
-  return (
+  const toast = (
     <div className={`ad-toast-region ad-toast-region--${placement}`}>
       <div
         className={toastClasses}
@@ -104,6 +105,8 @@ export function Toast({
       </div>
     </div>
   );
+
+  return typeof document === 'undefined' ? toast : createPortal(toast, document.body);
 }
 
 export default Toast;

@@ -34,7 +34,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ad-accent); out
 .doc-search .ad-search { min-block-size: 36px; border-radius: var(--ad-radius-pill); }
 .doc-icon-button {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px; padding: 0; border: 0;
+  width: 44px; height: 44px; padding: 0; border: 0;
   border-radius: var(--ad-radius-pill); background: var(--ad-fill);
   color: var(--ad-text); cursor: pointer; flex: none;
 }
@@ -59,7 +59,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ad-accent); out
 .doc-nav a {
   display: flex; align-items: center; gap: var(--ad-space-2);
   min-height: 32px; padding: 0 var(--ad-space-3);
-  border-radius: 9px;
+  border-radius: var(--ad-radius-sm);
   color: var(--ad-text); font-size: var(--ad-text-subhead);
 }
 .doc-nav a svg { width: 17px; height: 17px; flex: none; color: var(--ad-muted); }
@@ -77,7 +77,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ad-accent); out
 .doc-text { color: var(--ad-muted); font-size: var(--ad-text-subhead); }
 .doc-hint { color: var(--ad-muted); font-size: var(--ad-text-subhead); text-decoration: underline dotted; text-underline-offset: 3px; }
 .doc-grouped {
-  background: var(--ad-surface); border-radius: 14px;
+  background: var(--ad-surface); border-radius: var(--ad-radius-lg);
   box-shadow: var(--ad-card-shadow); overflow: hidden;
   margin-bottom: var(--ad-space-5);
 }
@@ -93,7 +93,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ad-accent); out
 .doc-grouped-row:last-child::after { display: none; }
 .doc-grouped-icon {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 30px; height: 30px; border-radius: 8px; flex: none;
+  width: 30px; height: 30px; border-radius: var(--ad-radius-sm); flex: none;
   background: var(--ad-fill); color: var(--ad-muted);
 }
 .doc-grouped-icon svg { width: 18px; height: 18px; }
@@ -102,16 +102,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ad-accent); out
 .doc-list li { margin-bottom: var(--ad-space-2); }
 .doc-demo {
   margin-bottom: 16px; padding: 12px; border: 0;
-  border-radius: 20px; background: var(--ad-surface);
+  border-radius: var(--ad-radius-lg); background: var(--ad-surface);
   box-shadow: var(--ad-card-shadow);
 }
 .doc-demo-live {
   padding: 20px; min-width: 0;
-  border-radius: 14px; background: var(--ad-grouped-bg);
+  border-radius: var(--ad-radius-md); background: var(--ad-grouped-bg);
 }
 .doc-demo-live .ad-card { margin-bottom: var(--ad-space-4); }
 .doc-demo-live .ad-card:last-child { margin-bottom: 0; }
-.doc-demo-live .ad-alert { margin-bottom: var(--ad-space-3); }
+.doc-demo-live .ad-alert { margin-bottom: var(--ad-space-4); }
+.doc-demo-live > .ad-progress + .ad-progress { margin-top: 16px; }
 .doc-demo-meta { padding: 16px 12px 4px; }
 .doc-demo-meta h3 {
   margin: 0 0 3px; font-size: 15px; line-height: 1.35;
@@ -125,7 +126,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ad-accent); out
 }
 .doc-code-action {
   display: inline-flex; align-items: center; gap: 5px;
-  min-height: 32px; padding: 6px 9px; border: 0; border-radius: 8px;
+  min-height: 44px; padding: 6px 9px; border: 0; border-radius: var(--ad-radius-sm);
   background: transparent; color: var(--ad-muted);
   font: 500 13px/1.2 var(--ad-font); cursor: pointer;
 }
@@ -134,7 +135,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ad-accent); out
 .doc-chevron { transition: transform 160ms ease; }
 .doc-chevron-open { transform: rotate(90deg); }
 .doc-demo > .doc-code {
-  margin: 8px 0 4px; border-radius: 14px;
+  margin: 8px 0 4px; border-radius: var(--ad-radius-md);
 }
 .doc-code-wrap { position: relative; margin-bottom: 16px; }
 .doc-code-copy {
@@ -148,16 +149,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ad-accent); out
   font-size: 13px; line-height: 1.6;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
 }
-.doc-code-wrap .doc-code { border-radius: 14px; }
+.doc-code-wrap .doc-code { border-radius: var(--ad-radius-md); }
 .doc-row {
-  display: flex; align-items: center; gap: 10px;
+  display: flex; align-items: flex-start; gap: 10px;
   flex-wrap: wrap; margin-top: var(--ad-space-3);
 }
 .doc-row:first-child { margin-top: 0; }
 .doc-row .ad-search-field, .doc-row .ad-input-field { flex: 1 1 220px; min-width: 0; }
 .doc-row .ad-skeleton { flex: 1 1 200px; }
 .doc-table-card {
-  border: 0; border-radius: 16px;
+  border: 0; border-radius: var(--ad-radius-lg);
   background: var(--ad-surface); box-shadow: var(--ad-card-shadow); overflow: hidden;
 }
 .doc-table-scroll { overflow-x: auto; }
@@ -171,7 +172,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ad-accent); out
 .doc-table code { font-size: var(--ad-text-footnote); overflow-wrap: anywhere; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 .doc-frame {
   position: relative;
-  border-radius: 18px; box-shadow: var(--ad-card-shadow);
+  border-radius: var(--ad-radius-lg); box-shadow: var(--ad-card-shadow);
   overflow: hidden; min-height: 320px; background: var(--ad-bg);
 }
 .doc-frame .ad-tabbar { position: absolute; }
@@ -180,7 +181,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ad-accent); out
 .doc-frame-narrow .ad-shell { min-height: 420px; }
 .doc-frame .ad-sidebar { position: relative; height: auto; min-height: 320px; }
 .doc-example-card {
-  background: var(--ad-surface); border-radius: 20px;
+  background: var(--ad-surface); border-radius: var(--ad-radius-lg);
   box-shadow: var(--ad-card-shadow);
   padding: var(--ad-space-5); margin-bottom: var(--ad-space-4);
 }
@@ -201,11 +202,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ad-accent); out
   .doc-topbar { gap: 8px; padding: 0 12px; flex-wrap: nowrap; }
   .doc-brand { font-size: 15px; }
   .doc-search { flex: 1 1 auto; max-width: none; min-width: 0; margin: 0; }
-  .doc-icon-button { width: 34px; height: 34px; }
+  .doc-icon-button { width: 44px; height: 44px; }
   .doc-topbar > .doc-icon-button:last-child { display: none; }
   .doc-example-decision { grid-template-columns: 1fr; }
-  .doc-demo { padding: 10px; border-radius: 18px; }
-  .doc-demo-live { padding: 16px; border-radius: 12px; }
+  .doc-demo { padding: 10px; border-radius: var(--ad-radius-lg); }
+  .doc-demo-live { padding: 16px; border-radius: var(--ad-radius-md); }
   .doc-demo-meta { padding: 14px 8px 2px; }
   .doc-h1 { font-size: 34px; }
 }
