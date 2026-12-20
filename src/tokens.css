@@ -1,0 +1,106 @@
+/* Apple Design semantic tokens. Light is the default appearance.
+   Dark values are reserved here so enabling dark later only needs a
+   data-theme switch; component code and parameters never change. */
+:root {
+  color-scheme: light;
+  --ad-bg: #f2f2f7;
+  --ad-surface: #ffffff;
+  --ad-surface-muted: #f2f2f7;
+  --ad-text: #000000;
+  --ad-muted: rgba(60, 60, 67, 0.73);
+  --ad-faint: rgba(60, 60, 67, 0.3);
+  --ad-border: rgba(60, 60, 67, 0.29);
+  --ad-fill: rgba(120, 120, 128, 0.12);
+  --ad-accent: #007aff;
+  --ad-accent-fill: #0071ec;
+  --ad-accent-text: #0062ce;
+  --ad-on-accent: #ffffff;
+  /* A-share convention: red up, green down. Always paired with a sign. */
+  --ad-up: #d70015;
+  --ad-up-fill: #ff3b30;
+  --ad-down: #248a3d;
+  --ad-down-fill: #34c759;
+  --ad-warning: #b25000;
+  --ad-warning-fill: #ff9500;
+  --ad-danger: #d70015;
+  --ad-gold: #b8860b;
+  --ad-gold-fill: #ffcc00;
+  --ad-silver: #636366;
+  --ad-silver-fill: #8e8e93;
+  --ad-glass-bg: rgba(255, 255, 255, 0.62);
+  --ad-glass-border: rgba(255, 255, 255, 0.65);
+  --ad-glass-highlight: rgba(255, 255, 255, 0.7);
+  --ad-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
+  --ad-radius-sm: 10px;
+  --ad-radius-md: 14px;
+  --ad-radius-lg: 22px;
+  --ad-radius-pill: 999px;
+  --ad-space-1: 4px;
+  --ad-space-2: 8px;
+  --ad-space-3: 12px;
+  --ad-space-4: 16px;
+  --ad-space-5: 20px;
+  --ad-space-6: 24px;
+  --ad-space-8: 32px;
+  --ad-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ad-text-large-title: 2.125rem;
+  --ad-text-title-1: 1.75rem;
+  --ad-text-title-2: 1.375rem;
+  --ad-text-title-3: 1.25rem;
+  --ad-text-headline: 1.0625rem;
+  --ad-text-body: 1.0625rem;
+  --ad-text-callout: 1rem;
+  --ad-text-subhead: 0.9375rem;
+  --ad-text-footnote: 0.8125rem;
+  --ad-text-caption: 0.75rem;
+  --ad-ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ad-dur-base: 0.35s;
+  --ad-dur-fast: 0.15s;
+  /* Aliases used by the foundation batch, mapped onto the scale above. */
+  --ad-space-10: 40px;
+  --ad-space-12: 48px;
+  --ad-text-xs: var(--ad-text-caption);
+  --ad-text-sm: var(--ad-text-footnote);
+  --ad-text-md: var(--ad-text-subhead);
+  --ad-text-lg: var(--ad-text-headline);
+  --ad-leading-xs: 16px;
+  --ad-leading-sm: 20px;
+  --ad-leading-md: 24px;
+  --ad-leading-lg: 24px;
+  --ad-duration: 180ms;
+  --ad-glass-blur: 20px;
+  --ad-glass-saturate: 160%;
+  --ad-layer: 1000;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ad-bg: #000000;
+  --ad-surface: #1c1c1e;
+  --ad-surface-muted: #2c2c2e;
+  --ad-text: #ffffff;
+  --ad-muted: rgba(235, 235, 245, 0.6);
+  --ad-faint: rgba(235, 235, 245, 0.3);
+  --ad-border: rgba(84, 84, 88, 0.6);
+  --ad-fill: rgba(120, 120, 128, 0.24);
+  --ad-accent: #0a84ff;
+  --ad-accent-fill: #0974df;
+  --ad-accent-text: #3f9eff;
+  --ad-up: #ff6961;
+  --ad-up-fill: #ff453a;
+  --ad-down: #30d158;
+  --ad-down-fill: #30d158;
+  --ad-warning: #ff9f0a;
+  --ad-warning-fill: #ff9f0a;
+  --ad-danger: #ff6961;
+  --ad-gold: #ffd60a;
+  --ad-silver: #aeaeb2;
+  --ad-glass-bg: rgba(30, 30, 32, 0.62);
+  --ad-glass-border: rgba(255, 255, 255, 0.14);
+  --ad-glass-highlight: rgba(255, 255, 255, 0.12);
+  --ad-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --ad-glass-bg: var(--ad-surface); }
+}

@@ -1,0 +1,114 @@
+# Apple Design
+
+Universal React + TypeScript components for phone, tablet and desktop.
+One component, one parameter set on every form. Form differences are
+handled inside the component, never by separate mobile and desktop entries.
+
+## Install
+
+```bash
+npm install @liusize/apple-design
+```
+
+```tsx
+import { AppShell, Sidebar, TabBar, Drawer, Table } from "@liusize/apple-design";
+import "@liusize/apple-design/style.css";
+```
+
+The same JSX runs on phone and desktop:
+
+```tsx
+<Drawer open={open} onClose={close} title="板块详情">
+  ...
+</Drawer>
+```
+
+On a phone the drawer is a bottom sheet with handle and swipe-down close.
+On desktop it is a right panel with mask, Esc and close button.
+
+## Components
+
+40 components so far, all with plain names and no prefix.
+
+- Shell and overlay: `AppShell`, `Sidebar`, `TabBar`, `Toolbar`,
+  `Drawer`, `Dialog`
+- Data and controls: `Table`, `Menu`, `Select`, `NumberInput`,
+  `Tooltip`, `Popover`
+- Market and decision: `PriceText`, `PercentText`, `AmountText`,
+  `Sparkline`, `SignalBadge`, `YangGauge`, `FingerMark`, `PositionBar`,
+  `RiskBanner`, `ProbabilityCard`
+- Foundation: `Button`, `Card`, `List`, `Segmented`, `Tabs`,
+  `SearchField`, `Input`, `Toggle`, `Checkbox`, `Tag`, `Badge`,
+  `Avatar`, `Progress`, `Skeleton`, `EmptyState`, `Loading`, `Toast`,
+  `Alert`
+
+## 入参规范
+
+- Parameter names in lower camelCase. One function, one name, every form.
+- Boolean state props use state words: `open`, `disabled`, `selected`, `loading`.
+- Value is always `value`, default value is always `defaultValue`.
+  Controlled and uncontrolled usage are both supported.
+- `size` is only `sm | md | lg`.
+- `variant` is only `primary | secondary | plain | destructive`.
+- `tone` is only `neutral | up | down | warning | danger`.
+- Required props are marked in the type comments. Every other prop has a
+  documented default.
+- Content slots are `children`, `header`, `footer`, `actions`.
+- No platform names in props. Field importance uses `priority`:
+  `primary | secondary | detail`.
+
+## 出参规范
+
+- Events are `on` plus action: `onClick`, `onClose`, `onChange`,
+  `onSelect`, `onSortChange`, `onRowClick`.
+- Simple events return the value directly. Complex events return one
+  object with documented fields, for example `onSortChange` returns
+  `key` and `direction`.
+- Close events return a reason: `mask | escape | button | swipe`.
+- Components never mutate external data. They notify through outputs and
+  the page owns the data.
+- Async failure pattern: `loading` input plus `onRetry` output.
+
+## 设计规范
+
+- Semantic tokens only, no hard-coded colors in components.
+  Light appearance is default. Dark values are reserved in tokens, so
+  enabling dark later needs a `data-theme` switch, not component changes.
+- Red up, green down, the A-share convention, always with a sign.
+  Color is never the only information carrier.
+- Liquid Glass only on floating layers: navigation, toolbar, drawer,
+  dialog, menu, popover. Content cards stay solid.
+- Mobile touch targets at least 44px. Desktop hover and keyboard focus.
+- Layout form resolves from container width at runtime. No build-time
+  mobile or desktop flag. Root override: `<AppShell form="auto">` with
+  `auto | compact | regular`.
+- Reduced motion and reduced transparency are respected.
+
+## Boundary
+
+Basic components are public. Algorithms stay on the private backend.
+Components only render values passed in. No formulas, thresholds,
+holdings or secrets belong in this library or in a frontend bundle.
+
+## Develop
+
+```bash
+npm install
+npm run dev          # demo site
+npm run typecheck
+npm run build        # demo site to dist, for GitHub Pages
+npm run build:lib    # library to dist-lib with type declarations
+```
+
+## GitHub Pages
+
+Push to `main`. The workflow in `.github/workflows/pages.yml` installs,
+builds the demo site and deploys `dist` to GitHub Pages. Vite uses a
+relative base, so the project site path works without configuration.
+In the repository settings, set Pages source to GitHub Actions.
+
+## License
+
+MIT. This project is not affiliated with Apple Inc. Apple, iPhone, iPad
+and Mac are trademarks of Apple Inc. The design follows public human
+interface guidelines; no Apple assets, icons or copy are included.
