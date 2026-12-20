@@ -1,25 +1,169 @@
-import { StrictMode, useState } from "react";
+import { StrictMode, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
+import type { ComponentType } from "react";
 import {
-  AppShell, Sidebar, TabBar, Toolbar, Drawer, Dialog, Table, Menu, Select,
-  NumberInput, Tooltip, Popover, PriceText, PercentText, AmountText,
-  Sparkline, SignalBadge, YangGauge, FingerMark, PositionBar, RiskBanner,
-  ProbabilityCard,
-  Button, Card, List, Segmented, Tabs, SearchField, Input, Toggle, Checkbox,
-  Tag, Badge, Avatar, Progress, Skeleton, EmptyState, Loading, Toast, Alert,
+  AmountText, Button, Drawer, FingerMark, PercentText, PositionBar,
+  PriceText, ProbabilityCard, RiskBanner, SearchField, Select, SignalBadge,
+  Sparkline, Table, Tooltip, YangGauge,
 } from "../src";
 import type { SortState, TableColumn } from "../src";
+import { CodeBlock, Row } from "./ui";
+import {
+  AlertPage, AvatarPage, BadgePage, ButtonPage, CardPage, CheckboxPage,
+  EmptyStatePage, InputPage, ListPage, LoadingPage, ProgressPage,
+  SearchFieldPage, SegmentedPage, SkeletonPage, TabsPage, TagPage,
+  ToastPage, TogglePage,
+} from "./foundation";
+import {
+  AppShellPage, DialogPage, DrawerPage, MenuPage, NumberInputPage,
+  PopoverPage, SelectPage, SidebarPage, TabBarPage, TablePage, ToolbarPage,
+  TooltipPage,
+} from "./core";
+import {
+  AmountTextPage, FingerMarkPage, PercentTextPage, PositionBarPage,
+  PriceTextPage, ProbabilityCardPage, RiskBannerPage, SignalBadgePage,
+  SparklinePage, YangGaugePage,
+} from "./market";
 import "./demo.css";
 
-/* Example data only. No real quotes, holdings, formulas or thresholds. */
+/* Ant Design style documentation site. Hash routing keeps GitHub Pages
+   working without server rewrites. Example data only. */
 
-const NAV = [
-  { key: "dianjin", label: "智能点金" },
-  { key: "panorama", label: "市场全景" },
-  { key: "radar", label: "板块雷达" },
-  { key: "hotspot", label: "热点轮动" },
-  { key: "strategy", label: "策略选股" },
-];
+interface NavEntry {
+  slug: string;
+  label: string;
+  page: ComponentType;
+}
+
+interface NavGroup {
+  title: string;
+  entries: NavEntry[];
+}
+
+function IntroPage() {
+  return (
+    <article className="doc-page">
+      <h1 className="doc-h1">Apple Design</h1>
+      <p className="doc-lead">
+        手机、平板、桌面通用的一套 React 组件。一个组件，一套参数，
+        形态差异在组件内部处理，不分移动版与桌面版入口。
+      </p>
+      <h2 className="doc-h2">特点</h2>
+      <ul className="doc-list">
+        <li>组件纯名字，无前缀，如 Button、Card、Drawer、Table</li>
+        <li>同一份代码跑手机与桌面，Drawer 与 Table 自动换形态</li>
+        <li>浅色默认，深色只预留语义令牌，切换不改组件代码</li>
+        <li>红涨绿跌带正负号，颜色不单独传达信息</li>
+        <li>玻璃只上导航、工具栏、弹窗等浮层，内容卡片实底</li>
+        <li>基础组件公开，算法在后端，组件只渲染传入的值</li>
+      </ul>
+      <h2 className="doc-h2">组件总览</h2>
+      <p className="doc-text">
+        共 40 个组件。基础组件 30 个，行情组件 4 个，决策组件 6 个。
+        左侧导航逐个查看演示、代码与 API。
+      </p>
+      <Row>
+        <Button onPress={() => { window.location.hash = "#/quick-start"; }}>快速上手</Button>
+        <Button variant="secondary" onPress={() => { window.location.hash = "#/button"; }}>看 Button</Button>
+        <Button variant="plain" onPress={() => { window.location.hash = "#/example"; }}>智能点金示例</Button>
+      </Row>
+    </article>
+  );
+}
+
+function QuickStartPage() {
+  return (
+    <article className="doc-page">
+      <h1 className="doc-h1">快速上手</h1>
+      <p className="doc-lead">安装、引入样式、写第一个页面。</p>
+      <h2 className="doc-h2">安装</h2>
+      <CodeBlock code="npm install @liusize/apple-design" />
+      <h2 className="doc-h2">引入</h2>
+      <CodeBlock code={`import { AppShell, Sidebar, TabBar, Drawer, Table } from "@liusize/apple-design";
+import "@liusize/apple-design/style.css";`} />
+      <h2 className="doc-h2">最小示例</h2>
+      <p className="doc-text">同一份 JSX 跑手机与桌面，抽屉形态自动切换。</p>
+      <CodeBlock code={`import { useState } from "react";
+import { Button, Drawer } from "@liusize/apple-design";
+import "@liusize/apple-design/style.css";
+
+export function Page() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onPress={() => setOpen(true)}>打开抽屉</Button>
+      <Drawer open={open} onClose={() => setOpen(false)} title="板块详情">
+        示例内容
+      </Drawer>
+    </>
+  );
+}`} />
+      <h2 className="doc-h2">形态判定</h2>
+      <p className="doc-text">
+        AppShell 按容器宽度判定 compact 与 regular，不看设备型号，
+        不用构建时标记。预览或测试时可用 form 手动指定。
+      </p>
+      <CodeBlock code={`<AppShell form="auto">页面内容</AppShell>`} />
+    </article>
+  );
+}
+
+function PropsSpecPage() {
+  return (
+    <article className="doc-page">
+      <h1 className="doc-h1">入参规范</h1>
+      <p className="doc-lead">一个功能一个名字，手机桌面完全一致。</p>
+      <ul className="doc-list">
+        <li>参数名小驼峰，如 defaultValue、onSortChange</li>
+        <li>布尔状态用状态词，如 open、disabled、selected、loading</li>
+        <li>值统一叫 value，默认值统一叫 defaultValue</li>
+        <li>受控与非受控都支持</li>
+        <li>size 只用 sm、md、lg 三档</li>
+        <li>variant 只用 primary、secondary、plain、destructive</li>
+        <li>tone 只用 neutral、up、down、warning、danger</li>
+        <li>必填参数在类型注释标明，其余都有文档化默认值</li>
+        <li>内容插槽统一叫 children、header、footer、actions</li>
+        <li>参数名不带平台名，字段重要性用 priority 表达</li>
+      </ul>
+    </article>
+  );
+}
+
+function EventsSpecPage() {
+  return (
+    <article className="doc-page">
+      <h1 className="doc-h1">出参规范</h1>
+      <p className="doc-lead">组件不改外部数据，只通过事件通知页面。</p>
+      <ul className="doc-list">
+        <li>事件名是 on 加动作，如 onChange、onClose、onSelect</li>
+        <li>简单事件直接返回新值</li>
+        <li>复杂事件返回一个对象，如排序返回 key 与 direction</li>
+        <li>关闭事件返回原因，区分 mask、escape、button、swipe</li>
+        <li>数据归页面持有，组件只渲染与通知</li>
+        <li>异步失败用 loading 入参与重试事件配合</li>
+      </ul>
+    </article>
+  );
+}
+
+function DesignSpecPage() {
+  return (
+    <article className="doc-page">
+      <h1 className="doc-h1">设计规范</h1>
+      <p className="doc-lead">遵循 Apple 人机界面规范，数值走语义令牌。</p>
+      <ul className="doc-list">
+        <li>颜色只走语义令牌，组件不写死色值</li>
+        <li>浅色默认，深色预留在令牌里，启用只切 data-theme</li>
+        <li>红涨绿跌带正负号，颜色不单独传达信息</li>
+        <li>玻璃只上导航、工具栏、抽屉、弹窗、菜单、气泡面板</li>
+        <li>内容卡片实底</li>
+        <li>手机触控目标至少 44px，桌面有悬停与键盘焦点</li>
+        <li>形态按容器宽度运行时判定，无构建时平台标记</li>
+        <li>尊重减弱动态与减弱透明度设置</li>
+      </ul>
+    </article>
+  );
+}
 
 interface SectorRow {
   name: string;
@@ -54,26 +198,10 @@ const COLUMNS: TableColumn<SectorRow>[] = [
   },
 ];
 
-function Demo() {
-  const [page, setPage] = useState("dianjin");
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [dialogOpen, setDialogOpen] = useState(false);
+function ExamplePage() {
   const [sort, setSort] = useState<SortState>({ key: "change", direction: "desc" });
   const [rows, setRows] = useState(SECTORS);
   const [range, setRange] = useState("3m");
-  const [cap, setCap] = useState<number | null>(20);
-  const [dark, setDark] = useState(false);
-  /* Foundation gallery state, example data only. */
-  const [seg, setSeg] = useState("1m");
-  const [tab, setTab] = useState("overview");
-  const [keyword, setKeyword] = useState("");
-  const [note, setNote] = useState("");
-  const [notify, setNotify] = useState(true);
-  const [onlyWatch, setOnlyWatch] = useState(false);
-  const [toastOpen, setToastOpen] = useState(false);
-  const [alertOpen, setAlertOpen] = useState(true);
-  const [picked, setPicked] = useState<string | string[] | null>("power");
-
   const applySort = (next: SortState) => {
     setSort(next);
     const sorted = [...rows].sort((a, b) => {
@@ -83,6 +211,184 @@ function Demo() {
     });
     setRows(sorted);
   };
+  return (
+    <article className="doc-page">
+      <p className="doc-text">示例数据，数值由后端传入，组件只负责显示。</p>
+      <h1 className="doc-h1">智能点金</h1>
+      <section className="doc-example-card doc-example-decision">
+        <div>
+          <SignalBadge state="observe" detail="总仓上限 20%" />
+          <p className="doc-text">短线空头，中线多头。翻转条件示例：阳谱站上中枢且量能放大。</p>
+          <PositionBar value={18} cap={20} label="示例总仓" />
+          <Row>
+            <FingerMark kind="gold2" detail="示例日期" />
+            <Tooltip label="银手指出现时只提示危险">
+              <span className="doc-hint">银手指说明</span>
+            </Tooltip>
+          </Row>
+        </div>
+        <ProbabilityCard value={62} detail="示例值，后端计算" />
+      </section>
+      <RiskBanner>危险窗口示例：未来两日波动放大，控制仓位。</RiskBanner>
+      <section className="doc-example-card">
+        <YangGauge value={89.5} background="红背景" />
+        <Row>
+          <span>上证指数 <PriceText value={3412.36} change={0.42} /></span>
+          <PercentText value={0.42} />
+          <Sparkline data={[3380, 3395, 3388, 3402, 3408, 3412]} width={110} height={36} />
+          <Select label="时间范围示例" value={range} onChange={setRange} options={[
+            { value: "1m", label: "近1月" },
+            { value: "2m", label: "近2月" },
+            { value: "3m", label: "近3月" },
+            { value: "6m", label: "近6月" },
+          ]} />
+        </Row>
+      </section>
+      <h2 className="doc-h2">热门板块</h2>
+      <Table columns={COLUMNS} data={rows} rowKey={(row) => row.name}
+        sort={sort} onSortChange={applySort} />
+    </article>
+  );
+}
+
+const GROUPS: NavGroup[] = [
+  {
+    title: "开始",
+    entries: [
+      { slug: "intro", label: "介绍", page: IntroPage },
+      { slug: "quick-start", label: "快速上手", page: QuickStartPage },
+      { slug: "props-spec", label: "入参规范", page: PropsSpecPage },
+      { slug: "events-spec", label: "出参规范", page: EventsSpecPage },
+      { slug: "design-spec", label: "设计规范", page: DesignSpecPage },
+    ],
+  },
+  {
+    title: "基础组件",
+    entries: [
+      { slug: "button", label: "Button 按钮", page: ButtonPage },
+      { slug: "card", label: "Card 卡片", page: CardPage },
+      { slug: "list", label: "List 列表", page: ListPage },
+      { slug: "segmented", label: "Segmented 分段器", page: SegmentedPage },
+      { slug: "tabs", label: "Tabs 页签", page: TabsPage },
+      { slug: "search-field", label: "SearchField 搜索框", page: SearchFieldPage },
+      { slug: "input", label: "Input 输入框", page: InputPage },
+      { slug: "toggle", label: "Toggle 开关", page: TogglePage },
+      { slug: "checkbox", label: "Checkbox 复选框", page: CheckboxPage },
+      { slug: "tag", label: "Tag 标签", page: TagPage },
+      { slug: "badge", label: "Badge 角标", page: BadgePage },
+      { slug: "avatar", label: "Avatar 头像", page: AvatarPage },
+      { slug: "progress", label: "Progress 进度条", page: ProgressPage },
+      { slug: "skeleton", label: "Skeleton 骨架屏", page: SkeletonPage },
+      { slug: "empty-state", label: "EmptyState 空状态", page: EmptyStatePage },
+      { slug: "loading", label: "Loading 加载", page: LoadingPage },
+      { slug: "toast", label: "Toast 轻提示", page: ToastPage },
+      { slug: "alert", label: "Alert 提示条", page: AlertPage },
+      { slug: "app-shell", label: "AppShell 应用框架", page: AppShellPage },
+      { slug: "sidebar", label: "Sidebar 侧边栏", page: SidebarPage },
+      { slug: "tab-bar", label: "TabBar 底部导航", page: TabBarPage },
+      { slug: "toolbar", label: "Toolbar 工具栏", page: ToolbarPage },
+      { slug: "drawer", label: "Drawer 抽屉", page: DrawerPage },
+      { slug: "dialog", label: "Dialog 弹窗", page: DialogPage },
+      { slug: "table", label: "Table 表格", page: TablePage },
+      { slug: "menu", label: "Menu 菜单", page: MenuPage },
+      { slug: "select", label: "Select 选择器", page: SelectPage },
+      { slug: "number-input", label: "NumberInput 数字输入", page: NumberInputPage },
+      { slug: "tooltip", label: "Tooltip 文字提示", page: TooltipPage },
+      { slug: "popover", label: "Popover 气泡面板", page: PopoverPage },
+    ],
+  },
+  {
+    title: "行情组件",
+    entries: [
+      { slug: "price-text", label: "PriceText 价格", page: PriceTextPage },
+      { slug: "percent-text", label: "PercentText 涨跌幅", page: PercentTextPage },
+      { slug: "amount-text", label: "AmountText 金额", page: AmountTextPage },
+      { slug: "sparkline", label: "Sparkline 迷你走势", page: SparklinePage },
+    ],
+  },
+  {
+    title: "决策组件",
+    entries: [
+      { slug: "signal-badge", label: "SignalBadge 状态徽标", page: SignalBadgePage },
+      { slug: "yang-gauge", label: "YangGauge 阳谱仪表", page: YangGaugePage },
+      { slug: "finger-mark", label: "FingerMark 金银手指", page: FingerMarkPage },
+      { slug: "position-bar", label: "PositionBar 仓位条", page: PositionBarPage },
+      { slug: "risk-banner", label: "RiskBanner 风险横幅", page: RiskBannerPage },
+      { slug: "probability-card", label: "ProbabilityCard 概率卡", page: ProbabilityCardPage },
+    ],
+  },
+  {
+    title: "示例",
+    entries: [
+      { slug: "example", label: "智能点金", page: ExamplePage },
+    ],
+  },
+];
+
+const ALL = GROUPS.flatMap((g) => g.entries);
+
+function slugFromHash(): string {
+  const raw = window.location.hash.replace(/^#\/?/, "");
+  return ALL.some((e) => e.slug === raw) ? raw : "intro";
+}
+
+function NavList({ current, query, onNavigate }: {
+  current: string;
+  query: string;
+  onNavigate: () => void;
+}) {
+  const q = query.trim().toLowerCase();
+  return (
+    <nav className="doc-nav" aria-label="文档导航">
+      {GROUPS.map((group) => {
+        const entries = q
+          ? group.entries.filter((e) => e.label.toLowerCase().includes(q) || e.slug.includes(q))
+          : group.entries;
+        if (entries.length === 0) return null;
+        return (
+          <div key={group.title} className="doc-nav-group">
+            <p className="doc-nav-title">{group.title}</p>
+            <ul>
+              {entries.map((entry) => (
+                <li key={entry.slug}>
+                  <a
+                    href={`#/${entry.slug}`}
+                    aria-current={current === entry.slug ? "page" : undefined}
+                    data-selected={current === entry.slug || undefined}
+                    onClick={onNavigate}
+                  >
+                    {entry.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+      {q && ALL.every((e) => !e.label.toLowerCase().includes(q) && !e.slug.includes(q)) ? (
+        <p className="doc-text">没有匹配的组件</p>
+      ) : null}
+    </nav>
+  );
+}
+
+function Docs() {
+  const [slug, setSlug] = useState(slugFromHash);
+  const [query, setQuery] = useState("");
+  const [dark, setDark] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
+
+  useEffect(() => {
+    const onHash = () => {
+      setSlug(slugFromHash());
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  const entry = useMemo(() => ALL.find((e) => e.slug === slug) ?? ALL[0], [slug]);
+  const Page = entry.page;
 
   const toggleTheme = () => {
     const next = !dark;
@@ -91,222 +397,44 @@ function Demo() {
   };
 
   return (
-    <AppShell
-      sidebar={<Sidebar items={NAV} value={page} onSelect={setPage} header="潮汐" footer="示例数据" />}
-      tabBar={<TabBar items={NAV} value={page} onSelect={setPage} />}
-      toolbar={
-        <Toolbar
-          title="智能点金"
-          actions={
-            <>
-              <button type="button" className="demo-chip" onClick={toggleTheme}>
-                {dark ? "浅色" : "深色预览"}
-              </button>
-              <Menu
-                trigger="更多"
-                items={[
-                  { key: "detail", label: "板块详情" },
-                  { key: "confirm", label: "确认弹窗" },
-                ]}
-                onSelect={(key) => {
-                  if (key === "detail") setDrawerOpen(true);
-                  if (key === "confirm") setDialogOpen(true);
-                }}
-              />
-            </>
-          }
-        />
-      }
-    >
-      <p className="demo-date">12月20日 星期日 · 示例数据</p>
-      <h1 className="demo-title">智能点金</h1>
-
-      <section className="demo-card demo-decision">
-        <div>
-          <SignalBadge state="observe" detail="总仓上限 20%" />
-          <p className="demo-note">短线空头，中线多头。翻转条件示例：阳谱站上中枢且量能放大。</p>
-          <PositionBar value={18} cap={cap ?? undefined} label="示例总仓" />
-          <div className="demo-row">
-            <FingerMark kind="gold2" detail="示例日期" />
-            <Tooltip label="银手指出现时只提示危险">
-              <span className="demo-hint">银手指说明</span>
-            </Tooltip>
-          </div>
+    <div className="doc-shell">
+      <header className="doc-topbar">
+        <button type="button" className="doc-menu-button" aria-label="打开导航"
+          onClick={() => setNavOpen(true)}>
+          菜单
+        </button>
+        <a className="doc-brand" href="#/intro">Apple Design</a>
+        <div className="doc-search">
+          <SearchField label="搜索组件" placeholder="搜索组件"
+            value={query} onChange={setQuery} onClear={() => setQuery("")} />
         </div>
-        <ProbabilityCard value={62} detail="示例值，后端计算" />
-      </section>
-
-      <RiskBanner>危险窗口示例：未来两日波动放大，控制仓位。</RiskBanner>
-
-      <section className="demo-card">
-        <YangGauge value={89.5} background="红背景" />
-        <div className="demo-row demo-index">
-          <span>上证指数 <PriceText value={3412.36} change={0.42} /></span>
-          <PercentText value={0.42} />
-          <Sparkline data={[3380, 3395, 3388, 3402, 3408, 3412]} width={110} height={36} />
-          <Select
-            label="时间范围"
-            value={range}
-            onChange={setRange}
-            options={[
-              { value: "1m", label: "近1月" },
-              { value: "2m", label: "近2月" },
-              { value: "3m", label: "近3月" },
-              { value: "6m", label: "近6月" },
-            ]}
-          />
-        </div>
-      </section>
-
-      <h2 className="demo-section">热门板块</h2>
-      <Table columns={COLUMNS} data={rows} rowKey={(row) => row.name} sort={sort}
-        onSortChange={applySort} onRowClick={() => setDrawerOpen(true)} />
-
-      <h2 className="demo-section">组件画廊</h2>
-      <section className="demo-card demo-gallery">
-        <SignalBadge state="open" />
-        <SignalBadge state="strong" />
-        <SignalBadge state="danger" />
-        <FingerMark kind="silver" />
-        <AmountText value={123456789} signed />
-        <NumberInput label="仓位上限" value={cap} min={0} max={100} step={5} onChange={setCap} />
-        <Popover trigger="说明">
-          组件只显示传入的值，算法在后端。
-        </Popover>
-        <button type="button" className="demo-chip" onClick={() => setDrawerOpen(true)}>打开抽屉</button>
-        <button type="button" className="demo-chip" onClick={() => setDialogOpen(true)}>打开弹窗</button>
-      </section>
-
-
-      <h2 className="demo-section">基础组件画廊</h2>
-      <p className="demo-note">豆包编写的基础组件，共 18 件，全部示例数据。</p>
-
-      <section className="demo-card">
-        <div className="demo-row">
-          <Button onPress={() => setToastOpen(true)}>主要按钮</Button>
-          <Button variant="secondary">次要按钮</Button>
-          <Button variant="plain">文字按钮</Button>
-          <Button variant="destructive">危险按钮</Button>
-          <Button loading>加载中</Button>
-          <Button disabled>禁用</Button>
-        </div>
-        <div className="demo-row">
-          <Segmented
-            ariaLabel="时间范围示例"
-            value={seg}
-            onChange={setSeg}
-            items={[
-              { value: "1m", label: "近1月" },
-              { value: "3m", label: "近3月" },
-              { value: "6m", label: "近6月" },
-            ]}
-          />
-          <Tag tone="up" value={2.84} formatValue={(v) => `${v > 0 ? "+" : ""}${v}%`}>电力</Tag>
-          <Tag tone="down" value={-0.86} formatValue={(v) => `${v}%`}>旅游酒店</Tag>
-          <Tag selected onPress={() => setToastOpen(true)}>可点标签</Tag>
-          <Badge value={3} formatValue={(v) => `${v}`}>
-            <span>提醒</span>
-          </Badge>
-          <Avatar name="示例用户" />
-          <Avatar name="刘" selected />
-        </div>
-      </section>
-
-      <section className="demo-card">
-        <Tabs
-          ariaLabel="示例页签"
-          value={tab}
-          onChange={setTab}
-          items={[
-            { value: "overview", label: "概览", content: <p className="demo-note">概览示例内容，数值由后端传入。</p> },
-            { value: "fund", label: "资金", content: <p className="demo-note">资金示例内容，红涨绿跌带正负号。</p> },
-            { value: "risk", label: "风险", content: <p className="demo-note">风险示例内容，危险窗口提前提示。</p> },
-          ]}
-        />
-        <div className="demo-row">
-          <SearchField label="搜索示例" placeholder="搜索板块" value={keyword} onChange={setKeyword} />
-          <Input label="备注示例" placeholder="输入备注" value={note} onChange={setNote} helperText="示例辅助文字" />
-        </div>
-        <div className="demo-row">
-          <Toggle label="危险提醒" description="示例开关" value={notify} onChange={setNotify} />
-          <Checkbox label="只看自选" description="示例勾选" value={onlyWatch} onChange={setOnlyWatch} />
-        </div>
-      </section>
-
-      <Card title="卡片示例" subtitle="示例副标题" footer={<Button variant="plain" onPress={() => setToastOpen(true)}>查看详情</Button>}>
-        卡片内容示例，实底不使用玻璃效果。
-      </Card>
-
-      <section className="demo-card">
-        <List
-          ariaLabel="板块示例列表"
-          selectionMode="single"
-          value={picked}
-          onSelect={setPicked}
-          items={SECTORS.map((row) => ({
-            id: row.name === "电力" ? "power" : row.name,
-            title: row.name,
-            subtitle: `领涨 ${row.leader} · 涨停 ${row.limitUp} 家`,
-            trailing: <PercentText value={row.change} />,
-            tone: row.change >= 0 ? "up" : "down",
-          }))}
-        />
-      </section>
-
-      <section className="demo-card">
-        <Progress label="示例进度" value={62} showValue valueFormatter={(v) => `${v}%`} />
-        <div className="demo-row">
-          <Loading label="加载示例" />
-          <Skeleton shape="text" lines={2} ariaLabel="骨架示例" />
-        </div>
-        <EmptyState
-          title="暂无示例数据"
-          description="这里演示空状态排版"
-          action={<Button variant="secondary" onPress={() => setToastOpen(true)}>重新加载</Button>}
-        />
-      </section>
-
-      {alertOpen ? (
-        <Alert
-          tone="warning"
-          title="提醒示例"
-          description="这是警告提示示例，可关闭"
-          onDismiss={() => setAlertOpen(false)}
-        />
-      ) : (
-        <div className="demo-row">
-          <Button variant="plain" onPress={() => setAlertOpen(true)}>恢复提示示例</Button>
-        </div>
-      )}
-
-      <Toast
-        open={toastOpen}
-        message="操作完成示例"
-        description="这是轻提示示例"
-        actionLabel="知道了"
-        onAction={() => setToastOpen(false)}
-        onDismiss={() => setToastOpen(false)}
-      />
-
-      <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} title="板块详情">
-        <p>示例内容。手机上是底部抽屉，桌面上是右侧面板，代码和参数完全一样。</p>
-        <YangGauge value={72.4} background="红背景" />
+        <button type="button" className="doc-chip" onClick={toggleTheme}>
+          {dark ? "浅色" : "深色预览"}
+        </button>
+        <a className="doc-github" href="https://github.com/liusize1993/apple-design"
+          target="_blank" rel="noreferrer">
+          GitHub
+        </a>
+      </header>
+      <aside className="doc-sidebar">
+        <NavList current={slug} query={query} onNavigate={() => setQuery("")} />
+      </aside>
+      <main className="doc-main">
+        <Page />
+        <footer className="doc-footer">
+          Apple Design 组件库，示例数据。基础组件公开，算法在后端。
+        </footer>
+      </main>
+      <Drawer open={navOpen} onClose={() => setNavOpen(false)} title="文档导航" placement="left">
+        <NavList current={slug} query={query}
+          onNavigate={() => { setNavOpen(false); setQuery(""); }} />
       </Drawer>
-      <Dialog
-        open={dialogOpen}
-        onClose={() => setDialogOpen(false)}
-        title="确认示例"
-        confirmLabel="确定"
-        onConfirm={() => setDialogOpen(false)}
-      >
-        手机上是底部弹窗，桌面上是居中弹窗。
-      </Dialog>
-    </AppShell>
+    </div>
   );
 }
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Demo />
+    <Docs />
   </StrictMode>,
 );
