@@ -27,6 +27,11 @@ import {
 /* MiSans loads from CDN in index.html, subsetted woff2 with
    unicode-range so browsers download only the slices a page uses.
    Apple devices keep native SF/PingFang via the --ad-font stack. */
+/* Library styles imported explicitly: the package sideEffects field
+   lets bundlers drop the css imports inside src/index.ts. */
+import "../src/tokens.css";
+import "../src/core.css";
+import "../src/foundation/foundation.css";
 import "./demo.css";
 
 /* Ant Design style documentation site. Hash routing keeps GitHub Pages

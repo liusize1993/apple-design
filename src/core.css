@@ -1,6 +1,9 @@
 /* Apple Design core styles. Colors come only from semantic tokens.
-   Glass is limited to floating layers: sidebar, tab bar, toolbar,
-   drawer, dialog, menu and popover. Content cards stay solid. */
+   iOS 26 Liquid Glass only on floating layers: sidebar, tab bar,
+   toolbar, drawer, dialog, menu, popover and toast. Refraction is an
+   edge highlight, top bright and bottom dark, plus a soft shadow so
+   the capsule keeps its shape on a white canvas. Content stays solid
+   with no shadow, grouped by background difference and hairlines. */
 
 .ad-shell {
   display: flex;
@@ -29,15 +32,16 @@
   padding: var(--ad-space-4) var(--ad-space-3);
   box-sizing: border-box;
   background: var(--ad-glass-bg);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
+  backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
   border-right: 0.5px solid var(--ad-separator);
+  box-shadow: inset 0 1px 0 var(--ad-glass-highlight), inset 0 -1px 0 var(--ad-glass-edge-dark);
 }
 .ad-sidebar-header { font-size: var(--ad-text-title-3); font-weight: 600; letter-spacing: -0.01em; padding: 0 var(--ad-space-2); }
 .ad-sidebar-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .ad-sidebar-item {
   display: flex; align-items: center; gap: var(--ad-space-3);
-  width: 100%; min-height: 36px; padding: 0 var(--ad-space-3);
+  width: 100%; min-height: 44px; padding: 0 var(--ad-space-3);
   border: 0; border-radius: var(--ad-radius-sm);
   background: transparent; color: var(--ad-text);
   font: inherit; font-size: var(--ad-text-callout); text-align: left; cursor: pointer;
@@ -50,7 +54,7 @@
 .ad-nav-label { flex: 1; }
 .ad-nav-badge {
   min-width: 20px; padding: 1px 6px; border-radius: var(--ad-radius-pill);
-  background: var(--ad-up-fill); color: var(--ad-on-accent);
+  background: var(--ad-up-strong); color: var(--ad-on-accent);
   font-size: var(--ad-text-caption); font-weight: 600; text-align: center;
 }
 
@@ -60,29 +64,37 @@
   z-index: 40; display: flex; gap: 2px; padding: 6px;
   border-radius: var(--ad-radius-pill);
   background: var(--ad-glass-bg);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
+  backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
   border: 1px solid var(--ad-glass-border);
-  box-shadow: var(--ad-shadow), inset 0 1px 0 var(--ad-glass-highlight);
+  box-shadow: var(--ad-shadow), inset 0 1px 0 var(--ad-glass-highlight), inset 0 -1px 0 var(--ad-glass-edge-dark);
   max-width: calc(100vw - 24px);
 }
 .ad-tabbar-item {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px;
-  min-width: 60px; min-height: 48px; padding: 5px 10px;
+  min-width: 64px; min-height: 48px; padding: 5px 8px; white-space: nowrap;
   border: 0; border-radius: var(--ad-radius-pill);
   background: transparent; color: var(--ad-muted);
   font: inherit; font-size: var(--ad-text-caption); cursor: pointer;
 }
-.ad-tabbar-item[data-selected] { background: var(--ad-fill); color: var(--ad-accent-text); font-weight: 500; }
+.ad-tabbar-item > * { position: relative; z-index: 1; }
+.ad-tabbar-item[data-selected] { color: var(--ad-accent-text); font-weight: 500; }
+.ad-tabbar-item[data-selected]::before {
+  content: ""; position: absolute; inset: 4px 9px;
+  border-radius: var(--ad-radius-pill);
+  background: var(--ad-glass-selected);
+  box-shadow: inset 0 1px 0 var(--ad-glass-highlight), inset 0 -1px 0 var(--ad-glass-edge-dark);
+}
 .ad-tabbar-item .ad-nav-badge { position: absolute; top: 2px; right: 6px; }
 
 .ad-toolbar {
   position: sticky; top: 0; z-index: 30;
   padding: 0 var(--ad-space-4);
   background: var(--ad-glass-bg);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
+  backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
   border-bottom: 0.5px solid var(--ad-separator);
+  box-shadow: inset 0 1px 0 var(--ad-glass-highlight), inset 0 -1px 0 var(--ad-glass-edge-dark);
 }
 .ad-toolbar-row { display: flex; align-items: center; gap: var(--ad-space-3); min-height: 52px; }
 .ad-toolbar-title { flex: 1; font-weight: 600; font-size: var(--ad-text-body); letter-spacing: -0.01em; }
@@ -106,9 +118,9 @@
 .ad-drawer {
   position: relative; display: flex; flex-direction: column;
   background: var(--ad-glass-bg); color: var(--ad-text);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
-  box-shadow: var(--ad-shadow); box-sizing: border-box;
+  -webkit-backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
+  backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
+  box-shadow: var(--ad-shadow), inset 0 1px 0 var(--ad-glass-highlight), inset 0 -1px 0 var(--ad-glass-edge-dark); box-sizing: border-box;
   animation: ad-slide var(--ad-dur-base) var(--ad-ease-sheet);
 }
 .ad-overlay[data-placement="right"] .ad-drawer,
@@ -137,10 +149,11 @@
 .ad-dialog {
   position: relative; width: min(380px, calc(100vw - 40px));
   background: var(--ad-glass-bg); color: var(--ad-text);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
+  backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
   border: 0.5px solid var(--ad-glass-border);
-  border-radius: var(--ad-radius-lg); box-shadow: var(--ad-shadow);
+  border-radius: var(--ad-radius-lg);
+  box-shadow: var(--ad-shadow), inset 0 1px 0 var(--ad-glass-highlight), inset 0 -1px 0 var(--ad-glass-edge-dark);
   padding: var(--ad-space-5) var(--ad-space-5) var(--ad-space-4);
   box-sizing: border-box; text-align: center;
   animation: ad-pop var(--ad-dur-fast) var(--ad-ease-sheet);
@@ -164,13 +177,25 @@
   }
 }
 
-.ad-table-wrap { overflow-x: auto; background: var(--ad-surface); border-radius: var(--ad-radius-lg); box-shadow: var(--ad-card-shadow); }
+.ad-table-wrap { overflow-x: auto; background: var(--ad-surface); border-radius: var(--ad-radius-lg); }
 .ad-table { width: 100%; border-collapse: collapse; font-size: var(--ad-text-subhead); }
 .ad-table th, .ad-table td {
   padding: 12px var(--ad-space-4); text-align: left; white-space: nowrap;
   border-bottom: 0.5px solid var(--ad-separator);
 }
 .ad-table th { color: var(--ad-muted); font-weight: 500; font-size: var(--ad-text-footnote); }
+/* Frozen first column: solid grouping background, above scrolling
+   cells, right hairline always and a faint shadow once scrolled, so
+   content never shows through. */
+.ad-table th:first-child, .ad-table td:first-child {
+  position: sticky; left: 0; z-index: 2;
+  background: var(--ad-surface);
+  border-right: 0.5px solid var(--ad-separator);
+}
+.ad-table-wrap[data-scrolled] th:first-child,
+.ad-table-wrap[data-scrolled] td:first-child {
+  box-shadow: 6px 0 8px -6px rgba(0, 0, 0, 0.18);
+}
 .ad-table [data-align="right"] { text-align: right; }
 .ad-table [data-align="center"] { text-align: center; }
 .ad-table tbody tr[data-clickable] { cursor: pointer; }
@@ -186,11 +211,11 @@
 .ad-table-cards { display: grid; gap: var(--ad-space-3); }
 .ad-table-sortbar { display: flex; gap: var(--ad-space-2); flex-wrap: wrap; }
 .ad-sort-chip {
-  min-height: 36px; padding: 0 var(--ad-space-3); border: 0;
+  min-height: 44px; padding: 0 var(--ad-space-3); border: 0;
   border-radius: var(--ad-radius-pill); background: var(--ad-fill);
   color: var(--ad-text); font: inherit; font-size: var(--ad-text-footnote); cursor: pointer;
 }
-.ad-table-card { background: var(--ad-surface); border-radius: var(--ad-radius-lg); box-shadow: var(--ad-card-shadow); padding: var(--ad-space-3) var(--ad-space-4); }
+.ad-table-card { background: var(--ad-surface); border-radius: var(--ad-radius-lg); padding: var(--ad-space-3) var(--ad-space-4); }
 .ad-table-card-main {
   display: flex; justify-content: space-between; gap: var(--ad-space-3);
   width: 100%; min-height: 44px; padding: 0; border: 0;
@@ -202,7 +227,7 @@
   color: var(--ad-muted); font-size: var(--ad-text-footnote);
 }
 .ad-table-expand {
-  min-height: 36px; padding: 0; border: 0; background: transparent;
+  min-height: 44px; padding: 0; border: 0; background: transparent;
   color: var(--ad-accent-text); font: inherit; font-size: var(--ad-text-footnote); cursor: pointer;
 }
 .ad-table-detail { margin: 0; display: grid; gap: 6px; font-size: var(--ad-text-subhead); }
@@ -220,10 +245,10 @@
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 50;
   min-width: 220px; padding: 6px; border-radius: var(--ad-radius-lg);
   background: var(--ad-glass-bg);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
+  backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
   border: 1px solid var(--ad-glass-border);
-  box-shadow: var(--ad-shadow), inset 0 1px 0 var(--ad-glass-highlight);
+  box-shadow: var(--ad-shadow), inset 0 1px 0 var(--ad-glass-highlight), inset 0 -1px 0 var(--ad-glass-edge-dark);
   color: var(--ad-text);
 }
 .ad-menu-item {
@@ -287,7 +312,7 @@
   background: var(--ad-fill); color: var(--ad-muted);
 }
 .ad-signal[data-state="open"] { background: var(--ad-up-tint); color: var(--ad-up); }
-.ad-signal[data-state="strong"] { background: var(--ad-up-fill); color: var(--ad-on-accent); }
+.ad-signal[data-state="strong"] { background: var(--ad-up-strong); color: var(--ad-on-accent); }
 .ad-signal[data-state="danger"] { background: var(--ad-fill-strong); color: var(--ad-silver); }
 .ad-signal-detail { font-weight: 500; font-size: var(--ad-text-footnote); }
 
@@ -334,7 +359,7 @@
 .ad-risk-text { flex: 1; }
 
 .ad-probability { text-align: center; }
-.ad-probability-value { font-size: 3.5rem; font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; }
+.ad-probability-value { font-size: var(--ad-text-large-title); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .ad-probability-label { color: var(--ad-muted); font-size: var(--ad-text-subhead); }
 .ad-probability-detail { color: var(--ad-muted-strong); font-size: var(--ad-text-caption); margin-top: 2px; }
 

@@ -57,6 +57,25 @@ import "misans/lib/Normal/MiSans-Demibold.min.css"; /* 600 */
 Apple devices still render SF/PingFang because they come first in the
 stack. The MiSans slices are only downloaded where the font is used.
 
+## Design spec
+
+iOS 26 Liquid Glass on the floating layer only: tab bar, toolbar,
+sidebar, drawer, dialog, menu, popover and toast. Glass is about
+25 percent white with blur 28 and saturation 180 percent, refraction
+highlight on the edge only. Content is solid systemBackground with
+secondarySystemBackground grouping and hairlines, no card shadow.
+Search is a solid secondary fill capsule, segmented is a grey track
+with a white capsule thumb, table first column stays frozen with a
+solid background. Semantic label tiers, up and down text, fill and
+strong tiers, white-labelled buttons in deep blue, amber for warning
+only, text contrast at least 4.5 to 1. Light by default, dark reserved
+through tokens.
+
+## Changelog
+
+0.2.0: Liquid Glass spec pass across library and demo. No component
+names or props changed.
+
 ## Components
 
 40 components so far, all with plain names and no prefix.

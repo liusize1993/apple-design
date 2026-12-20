@@ -56,6 +56,7 @@ export function Table<T>({
 }: TableProps<T>) {
   const form = useForm();
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
 
   const toggleSort = (key: string) => {
     const direction = sort?.key === key && sort.direction === "asc" ? "desc" : "asc";
@@ -127,7 +128,11 @@ export function Table<T>({
   }
 
   return (
-    <div className="ad-table-wrap">
+    <div
+      className="ad-table-wrap"
+      data-scrolled={scrolled ? true : undefined}
+      onScroll={(e) => setScrolled(e.currentTarget.scrollLeft > 2)}
+    >
       <table className="ad-table">
         <thead>
           <tr>
