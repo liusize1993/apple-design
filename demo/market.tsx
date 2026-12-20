@@ -1,6 +1,6 @@
 import { useState } from "react";
 import {
-  AmountText, FingerMark, PercentText, PositionBar, PriceText,
+  AmountText, Button, FingerMark, PercentText, PositionBar, PriceText,
   ProbabilityCard, RiskBanner, SignalBadge, Sparkline, YangGauge,
 } from "../src";
 import { ComponentPage, DemoBlock, Row } from "./ui";
@@ -119,8 +119,8 @@ export function YangGaugePage() {
       <DemoBlock title="红背景示例" code={`<YangGauge value={89.5} background="红背景" />`}>
         <YangGauge value={value} background="红背景" />
         <Row>
-          <button type="button" className="doc-chip" onClick={() => setValue(35.2)}>切到低位示例</button>
-          <button type="button" className="doc-chip" onClick={() => setValue(89.5)}>切到高位示例</button>
+          <Button variant="secondary" size="sm" onPress={() => setValue(35.2)}>切到低位示例</Button>
+          <Button variant="secondary" size="sm" onPress={() => setValue(89.5)}>切到高位示例</Button>
         </Row>
         <p className="doc-text">示例数值，后端计算</p>
       </DemoBlock>
@@ -158,8 +158,8 @@ export function PositionBarPage() {
       <DemoBlock title="带上限刻度" code={`<PositionBar value={18} cap={20} label="示例总仓" />`}>
         <PositionBar value={value} cap={20} label="示例总仓" />
         <Row>
-          <button type="button" className="doc-chip" onClick={() => setValue(18)}>上限内示例</button>
-          <button type="button" className="doc-chip" onClick={() => setValue(32)}>超上限示例</button>
+          <Button variant="secondary" size="sm" onPress={() => setValue(18)}>上限内示例</Button>
+          <Button variant="secondary" size="sm" onPress={() => setValue(32)}>超上限示例</Button>
         </Row>
       </DemoBlock>
       <DemoBlock title="无上限" code={`<PositionBar value={45} />`}>
@@ -181,7 +181,7 @@ export function RiskBannerPage() {
   银手指示例：停止开仓与加仓。
 </RiskBanner>`}>
         <RiskBanner tone="danger"
-          actions={<button type="button" className="doc-chip">查看详情</button>}>
+          actions={<Button variant="plain" size="sm">查看详情</Button>}>
           银手指示例：停止开仓与加仓。
         </RiskBanner>
       </DemoBlock>

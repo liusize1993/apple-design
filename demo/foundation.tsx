@@ -175,15 +175,15 @@ export function SearchFieldPage() {
       <DemoBlock title="受控搜索" desc="onChange 实时返回，onSearch 提交返回。" code={`const [keyword, setKeyword] = useState("");
 <SearchField placeholder="搜索板块" value={keyword}
   onChange={setKeyword} onSearch={setSubmitted} />`}>
-        <SearchField label="搜索示例" placeholder="搜索板块" value={keyword}
+        <SearchField placeholder="搜索板块" value={keyword}
           onChange={setKeyword} onSearch={setSubmitted} onClear={() => setSubmitted("")} />
         <p className="doc-text">{submitted ? `已搜索 ${submitted}` : "输入后回车提交示例"}</p>
       </DemoBlock>
       <DemoBlock title="禁用与加载" code={`<SearchField placeholder="禁用示例" disabled />
 <SearchField placeholder="加载示例" loading />`}>
         <Row>
-          <SearchField label="禁用示例" placeholder="禁用示例" disabled />
-          <SearchField label="加载示例" placeholder="加载示例" loading />
+          <SearchField placeholder="禁用示例" disabled />
+          <SearchField placeholder="加载示例" loading />
         </Row>
       </DemoBlock>
     </ComponentPage>
@@ -195,19 +195,19 @@ export function InputPage() {
   return (
     <ComponentPage slug="input" title="Input 输入框" desc="文本输入，带标签、辅助文字与清除。">
       <DemoBlock title="基础输入" code={`const [note, setNote] = useState("");
-<Input label="备注" placeholder="输入备注" value={note}
+<Input placeholder="输入备注" value={note}
   onChange={setNote} helperText="示例辅助文字" />`}>
-        <Input label="备注示例" placeholder="输入备注" value={note} onChange={setNote} helperText="示例辅助文字" />
+        <Input placeholder="输入备注" value={note} onChange={setNote} helperText="示例辅助文字" />
       </DemoBlock>
-      <DemoBlock title="色调与类型" desc="tone warning 表示提醒，type 决定键盘类型。" code={`<Input label="提醒示例" tone="warning" helperText="请核对输入" />
-<Input label="密码示例" type="password" placeholder="输入密码" />`}>
+      <DemoBlock title="色调与类型" desc="tone warning 表示提醒，type 决定键盘类型。" code={`<Input tone="warning" helperText="请核对输入" />
+<Input type="password" placeholder="输入密码" />`}>
         <Row>
-          <Input label="提醒示例" tone="warning" placeholder="提醒状态" helperText="请核对输入示例" />
-          <Input label="密码示例" type="password" placeholder="输入密码" />
+          <Input tone="warning" placeholder="提醒状态" helperText="请核对输入示例" />
+          <Input type="password" placeholder="输入密码" />
         </Row>
       </DemoBlock>
-      <DemoBlock title="禁用" code={`<Input label="禁用示例" disabled placeholder="不可输入" />`}>
-        <Input label="禁用示例" disabled placeholder="不可输入" />
+      <DemoBlock title="禁用" code={`<Input disabled placeholder="不可输入" />`}>
+        <Input disabled placeholder="不可输入" />
       </DemoBlock>
     </ComponentPage>
   );

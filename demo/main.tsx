@@ -40,6 +40,30 @@ interface NavGroup {
   entries: NavEntry[];
 }
 
+/* Small SF-symbol-like inline icons, stroke style, currentColor. */
+const ICON_PATHS: Record<string, string> = {
+  intro: "M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z M12 10v6 M12 7.2v.3",
+  bolt: "M13 2 5 13h5l-1 9 8-11h-5z",
+  doc: "M7 3h7l4 4v14H7z M14 3v4h4",
+  sliders: "M5 7h9 M18 7h1 M5 12h3 M12 12h7 M5 17h11 M20 17h-1 M16 5v4 M10 10v4 M18 15v4",
+  chart: "M4 20V10 M10 20V4 M16 20v-8 M21 20H3",
+  target: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 12h.3",
+  grid: "M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z",
+  spark: "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z",
+};
+function NavIcon({ name }: { name: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={ICON_PATHS[name] ?? ICON_PATHS.grid} />
+    </svg>
+  );
+}
+const GROUP_ICONS: Record<string, string> = {
+  "开始": "intro", "基础组件": "grid", "行情组件": "chart",
+  "决策组件": "target", "示例": "spark",
+};
+
 function IntroPage() {
   return (
     <article className="doc-page">
@@ -49,14 +73,21 @@ function IntroPage() {
         形态差异在组件内部处理，不分移动版与桌面版入口。
       </p>
       <h2 className="doc-h2">特点</h2>
-      <ul className="doc-list">
-        <li>组件纯名字，无前缀，如 Button、Card、Drawer、Table</li>
-        <li>同一份代码跑手机与桌面，Drawer 与 Table 自动换形态</li>
-        <li>浅色默认，深色只预留语义令牌，切换不改组件代码</li>
-        <li>红涨绿跌带正负号，颜色不单独传达信息</li>
-        <li>玻璃只上导航、工具栏、弹窗等浮层，内容卡片实底</li>
-        <li>基础组件公开，算法在后端，组件只渲染传入的值</li>
-      </ul>
+      <div className="doc-grouped">
+        {[
+          ["grid", "纯名字组件", "无前缀，如 Button、Card、Drawer、Table"],
+          ["sliders", "一套参数", "同一份代码跑手机与桌面，形态自动切换"],
+          ["spark", "浅色默认", "深色只预留语义令牌，切换不改组件代码"],
+          ["chart", "红涨绿跌", "带正负号，颜色不单独传达信息"],
+          ["doc", "玻璃浮层", "导航与弹窗用玻璃，内容卡片实底"],
+          ["target", "算法在后端", "基础组件公开，组件只渲染传入的值"],
+        ].map(([icon, title, sub]) => (
+          <div className="doc-grouped-row" key={title}>
+            <span className="doc-grouped-icon"><NavIcon name={icon} /></span>
+            <span>{title}<small>{sub}</small></span>
+          </div>
+        ))}
+      </div>
       <h2 className="doc-h2">组件总览</h2>
       <p className="doc-text">
         共 40 个组件。基础组件 30 个，行情组件 4 个，决策组件 6 个。
@@ -357,6 +388,7 @@ function NavList({ current, query, onNavigate }: {
                     data-selected={current === entry.slug || undefined}
                     onClick={onNavigate}
                   >
+                    <NavIcon name={GROUP_ICONS[group.title] ?? "grid"} />
                     {entry.label}
                   </a>
                 </li>
@@ -399,21 +431,31 @@ function Docs() {
   return (
     <div className="doc-shell">
       <header className="doc-topbar">
-        <button type="button" className="doc-menu-button" aria-label="打开导航"
+        <button type="button" className="doc-icon-button doc-menu-button" aria-label="打开导航"
           onClick={() => setNavOpen(true)}>
-          菜单
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+            strokeLinecap="round" aria-hidden="true">
+            <path d="M4 7h16 M4 12h16 M4 17h16" />
+          </svg>
         </button>
         <a className="doc-brand" href="#/intro">Apple Design</a>
         <div className="doc-search">
-          <SearchField label="搜索组件" placeholder="搜索组件"
+          <SearchField placeholder="搜索组件"
             value={query} onChange={setQuery} onClear={() => setQuery("")} />
         </div>
-        <button type="button" className="doc-chip" onClick={toggleTheme}>
-          {dark ? "浅色" : "深色预览"}
+        <button type="button" className="doc-icon-button" onClick={toggleTheme}
+          aria-label={dark ? "切到浅色" : "深色预览"}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
+            strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" />
+          </svg>
         </button>
-        <a className="doc-github" href="https://github.com/liusize1993/apple-design"
-          target="_blank" rel="noreferrer">
-          GitHub
+        <a className="doc-icon-button" href="https://github.com/liusize1993/apple-design"
+          target="_blank" rel="noreferrer" aria-label="GitHub 仓库">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
+            strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M8 6 3.5 12 8 18 M16 6l4.5 6L16 18" />
+          </svg>
         </a>
       </header>
       <aside className="doc-sidebar">
