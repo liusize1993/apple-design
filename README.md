@@ -26,6 +26,37 @@ The same JSX runs on phone and desktop:
 On a phone the drawer is a bottom sheet with handle and swipe-down close.
 On desktop it is a right panel with mask, Esc and close button.
 
+## Font
+
+The `--ad-font` stack is SF Pro and PingFang SC first, so Apple devices
+use their native fonts. Android and Windows have neither and would fall
+back to their system sans, which looks nothing like Apple. The demo
+loads MiSans from CDN, free for commercial use, subsetted woff2 with
+unicode-range slices, so browsers download only the slices a page uses:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@5.0.0/lib/Normal/MiSans-Regular.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@5.0.0/lib/Normal/MiSans-Medium.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@5.0.0/lib/Normal/MiSans-Demibold.min.css" />
+```
+
+The library itself does not bundle font files. `style.css` only names
+the font family. Apps that should look Apple-like on non-Apple
+platforms import the weights they use:
+
+```bash
+npm install misans
+```
+
+```tsx
+import "misans/lib/Normal/MiSans-Regular.min.css";  /* 400 */
+import "misans/lib/Normal/MiSans-Medium.min.css";   /* 500 */
+import "misans/lib/Normal/MiSans-Demibold.min.css"; /* 600 */
+```
+
+Apple devices still render SF/PingFang because they come first in the
+stack. The MiSans slices are only downloaded where the font is used.
+
 ## Components
 
 40 components so far, all with plain names and no prefix.

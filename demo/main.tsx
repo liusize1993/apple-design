@@ -24,6 +24,9 @@ import {
   PriceTextPage, ProbabilityCardPage, RiskBannerPage, SignalBadgePage,
   SparklinePage, YangGaugePage,
 } from "./market";
+/* MiSans loads from CDN in index.html, subsetted woff2 with
+   unicode-range so browsers download only the slices a page uses.
+   Apple devices keep native SF/PingFang via the --ad-font stack. */
 import "./demo.css";
 
 /* Ant Design style documentation site. Hash routing keeps GitHub Pages
