@@ -1,6 +1,5 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { Button } from "../src";
 import { API } from "./api";
 
 /* Shared documentation building blocks, antd style: live demo, code, API. */
@@ -34,12 +33,23 @@ export function DemoBlock({ title, desc, code, children }: {
         <h3>{title}</h3>
         {desc ? <p>{desc}</p> : null}
         <div className="doc-demo-actions">
-          <Button variant="plain" size="sm" onPress={() => setShowCode(!showCode)}>
+          <button type="button" className="doc-code-action"
+            aria-expanded={showCode} onClick={() => setShowCode(!showCode)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+              strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
+              className={showCode ? "doc-chevron doc-chevron-open" : "doc-chevron"}>
+              <path d="m9 6 6 6-6 6" />
+            </svg>
             {showCode ? "收起代码" : "查看代码"}
-          </Button>
-          <Button variant="plain" size="sm" onPress={copy}>
+          </button>
+          <button type="button" className="doc-code-action" onClick={copy}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+              strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2.5" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
             {copied ? "已复制" : "复制代码"}
-          </Button>
+          </button>
         </div>
       </div>
       {showCode ? <pre className="doc-code"><code>{code}</code></pre> : null}
@@ -56,7 +66,9 @@ export function CodeBlock({ code }: { code: string }) {
   };
   return (
     <div className="doc-code-wrap">
-      <Button variant="plain" size="sm" onPress={copy}>{copied ? "已复制" : "复制"}</Button>
+      <button type="button" className="doc-code-action doc-code-copy" onClick={copy}>
+        {copied ? "已复制" : "复制"}
+      </button>
       <pre className="doc-code"><code>{code}</code></pre>
     </div>
   );

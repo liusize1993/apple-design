@@ -414,6 +414,7 @@ function Docs() {
   const [navOpen, setNavOpen] = useState(false);
 
   useEffect(() => {
+    window.scrollTo({ top: 0 });
     const onHash = () => {
       setSlug(slugFromHash());
       window.scrollTo({ top: 0 });
