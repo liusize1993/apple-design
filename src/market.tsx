@@ -78,8 +78,11 @@ export function Sparkline({ data, width = 72, height = 28, tone }: SparklineProp
     .join(" ");
   const resolved = tone ?? toneOf(data[data.length - 1] - data[0]);
   return (
-    <svg className="ad-sparkline" width={width} height={height} data-tone={resolved} aria-hidden="true">
-      <polyline points={points} fill="none" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
+    <svg className="ad-sparkline" width={width} height={height}
+      viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none"
+      data-tone={resolved} aria-hidden="true">
+      <polyline points={points} fill="none" strokeWidth="1.5" vectorEffect="non-scaling-stroke"
+        strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }

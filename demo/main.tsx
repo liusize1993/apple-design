@@ -8,6 +8,7 @@ import {
 } from "../src";
 import type { SortState, TableColumn } from "../src";
 import { CodeBlock, Row } from "./ui";
+import { ShowcasePage } from "./showcase";
 import {
   AlertPage, AvatarPage, BadgePage, ButtonPage, CardPage, CheckboxPage,
   EmptyStatePage, InputPage, ListPage, LoadingPage, ProgressPage,
@@ -108,44 +109,6 @@ function NavIcon({ name }: { name: string }) {
       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={ICON_PATHS[name] ?? ICON_PATHS.grid} />
     </svg>
-  );
-}
-
-function IntroPage() {
-  return (
-    <article className="doc-page">
-      <h1 className="doc-h1">Apple Design</h1>
-      <p className="doc-lead">
-        手机、平板、桌面通用的一套 React 组件。一个组件，一套参数，
-        形态差异在组件内部处理，不分移动版与桌面版入口。
-      </p>
-      <h2 className="doc-h2">特点</h2>
-      <div className="doc-grouped">
-        {[
-          ["grid", "纯名字组件", "无前缀，如 Button、Card、Drawer、Table"],
-          ["sliders", "一套参数", "同一份代码跑手机与桌面，形态自动切换"],
-          ["spark", "浅色默认", "深色只预留语义令牌，切换不改组件代码"],
-          ["chart", "红涨绿跌", "带正负号，颜色不单独传达信息"],
-          ["doc", "玻璃浮层", "导航与弹窗用玻璃，内容卡片实底"],
-          ["target", "算法在后端", "基础组件公开，组件只渲染传入的值"],
-        ].map(([icon, title, sub]) => (
-          <div className="doc-grouped-row" key={title}>
-            <span className="doc-grouped-icon"><NavIcon name={icon} /></span>
-            <span>{title}<small>{sub}</small></span>
-          </div>
-        ))}
-      </div>
-      <h2 className="doc-h2">组件总览</h2>
-      <p className="doc-text">
-        共 40 个组件。基础组件 30 个，行情组件 4 个，决策组件 6 个。
-        左侧导航逐个查看演示、代码与 API。
-      </p>
-      <Row>
-        <Button onPress={() => { window.location.hash = "#/quick-start"; }}>快速上手</Button>
-        <Button variant="secondary" onPress={() => { window.location.hash = "#/button"; }}>看 Button</Button>
-        <Button variant="plain" onPress={() => { window.location.hash = "#/example"; }}>智能点金示例</Button>
-      </Row>
-    </article>
   );
 }
 
@@ -333,7 +296,7 @@ const GROUPS: NavGroup[] = [
   {
     title: "开始",
     entries: [
-      { slug: "intro", icon: "intro", label: "介绍", page: IntroPage },
+      { slug: "intro", icon: "intro", label: "组件展示", page: ShowcasePage },
       { slug: "quick-start", icon: "bolt", label: "快速上手", page: QuickStartPage },
       { slug: "props-spec", icon: "sliders", label: "入参规范", page: PropsSpecPage },
       { slug: "events-spec", icon: "events", label: "出参规范", page: EventsSpecPage },
@@ -476,8 +439,12 @@ function Docs() {
     document.documentElement.dataset.theme = next ? "dark" : "light";
   };
 
+  const showcase = slug === "intro";
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   return (
-    <div className="doc-shell">
+    <div className={showcase ? "doc-shell doc-shell--showcase" : "doc-shell"}>
       <header className="doc-topbar">
         <button type="button" className="doc-icon-button doc-menu-button" aria-label="打开导航"
           onClick={() => setNavOpen(true)}>
@@ -487,6 +454,13 @@ function Docs() {
           </svg>
         </button>
         <a className="doc-brand" href="#/intro">Apple Design</a>
+        {showcase ? (
+          <nav className="doc-top-links" aria-label="展示页导航">
+            <button type="button" onClick={() => scrollTo("show-components")}>组件</button>
+            <button type="button" onClick={() => scrollTo("show-apps")}>应用组合</button>
+            <a href="#/quick-start">快速上手</a>
+          </nav>
+        ) : null}
         <div className="doc-search">
           <SearchField placeholder="搜索组件"
             value={query} onChange={setQuery} onClear={() => setQuery("")} />
