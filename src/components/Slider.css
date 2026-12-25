@@ -87,3 +87,11 @@ Slider Knob 20×16、按下 25×20；容器高 Global 24。轨道高未读，保
   .ad-slider__thumb { width: var(--ad-mac-slider-knob-width); height: var(--ad-mac-slider-knob-height); border-radius: var(--ad-radius-capsule); }
   .ad-slider--dragging .ad-slider__thumb { width: var(--ad-mac-slider-knob-pressed-width); height: var(--ad-mac-slider-knob-pressed-height); transform: translate(-50%, -50%); }
 }
+
+/* macOS 逐页读数：Slider 示例 100×24（桌面档最小宽100，高已24）。 */
+@media (min-width: 1024px) {
+  .ad-slider { min-width: min(var(--ad-mac-slider-width), 100%); }
+}
+@container (min-width: 1024px) {
+  .ad-slider { min-width: min(var(--ad-mac-slider-width), 100%); }
+}

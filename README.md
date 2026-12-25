@@ -47,7 +47,7 @@ export function Settings() {
 
 Controls: `Button`, `Toggle`, `SegmentedControl`, `Slider`,
 `Stepper`, `PageControl`, `ProgressIndicator`, `Picker`,
-`PopUpButton`.
+`PopUpButton`, `Checkbox`, `Radio`, `ComboBox`.
 
 Lists and fields: `List`, `ListSection`, `ListRow`, `TextField`,
 `SearchField`, `Table`.
@@ -78,6 +78,11 @@ The package version follows the Apple design generation:
 will use 28.0.0.
 
 ## Changelog
+
+27.0.1: calibration pass from further iOS/iPadOS 27 and macOS 27
+kit readings (progress, sheet grabber, button label, tab bar,
+window, sidebar, notification, menu, table and desktop tokens),
+plus new `Checkbox`, `Radio` and `ComboBox` components.
 
 27.0.0: ground-up rebuild. All previous components were removed
 and rebuilt 1:1 from the Figma iOS/iPadOS 27 and macOS 27 UI

@@ -16,3 +16,12 @@
 .ad-table-row--selected td { background: var(--ad-tint); color: var(--ad-on-tint); }
 .ad-table--center { text-align: center; }
 .ad-table--end { text-align: right; }
+
+/* macOS 逐页读数：Table Row 高20（已对齐），选中 Tables Selected #0165E2/#0158D2。 */
+.ad-table-row--selected td { background: var(--ad-mac-table-selected); }
+@media (min-width: 1024px) {
+  .ad-table { font: var(--ad-mac-text-body); }
+}
+@container (min-width: 1024px) {
+  .ad-table { font: var(--ad-mac-text-body); }
+}

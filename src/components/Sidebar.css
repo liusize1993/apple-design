@@ -154,3 +154,22 @@
   .ad-sidebar-row { border-radius: var(--ad-mac-radius); }
   .ad-sidebar-row-label { font-size: var(--ad-mac-font-size); line-height: 18px; }
 }
+
+/* macOS 逐页读数：Sidebar Small 宽240，Item Small 高24 / Medium 高32，圆角5，
+   选中底 Sidebar BG Active。桌面默认 Medium 行，.ad-sidebar--small 为 Small 行。 */
+@media (min-width: 1024px) {
+  .ad-sidebar { width: var(--ad-mac-sidebar-width-small); background: var(--ad-mac-sidebar-bg-inactive); }
+  .ad-sidebar-row { height: var(--ad-mac-sidebar-item-height); border-radius: var(--ad-mac-sidebar-item-radius); }
+  .ad-sidebar--small .ad-sidebar-row { height: var(--ad-mac-sidebar-item-height-small); }
+  .ad-sidebar-row-label { line-height: 16px; }
+  .ad-sidebar-row-selected, .ad-sidebar-row-selected:hover { background: var(--ad-mac-sidebar-bg-active); }
+}
+@container (min-width: 1024px) {
+  .ad-sidebar { width: var(--ad-mac-sidebar-width-small); background: var(--ad-mac-sidebar-bg-inactive); }
+  .ad-sidebar-row { height: var(--ad-mac-sidebar-item-height); border-radius: var(--ad-mac-sidebar-item-radius); }
+  .ad-sidebar--small .ad-sidebar-row { height: var(--ad-mac-sidebar-item-height-small); }
+  .ad-sidebar-row-label { line-height: 16px; }
+}
+@container (min-width: 1024px) {
+  .ad-sidebar-row-selected, .ad-sidebar-row-selected:hover { background: var(--ad-mac-sidebar-bg-active); }
+}

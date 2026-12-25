@@ -163,3 +163,13 @@ Global 高24 字号13 圆角6、Segmented Margins 10、分隔高14。Large 档�
   .ad-segmented__segment:not(:first-child)::before { height: var(--ad-mac-segmented-divider-height); }
   .ad-segmented__segment::after { top: 0; bottom: 0; }
 }
+
+/* macOS 逐页读数：Segmented 267×24 圆角6 gap-1 填充 Quinary 黑2%（桌面档）。 */
+@media (min-width: 1024px) {
+  .ad-segmented:not(.ad-segmented--large) { background: var(--ad-mac-segmented-fill); }
+  .ad-segmented:not(.ad-segmented--large) .ad-segmented__segment + .ad-segmented__segment { margin-left: -1px; }
+}
+@container (min-width: 1024px) {
+  .ad-segmented:not(.ad-segmented--large) { background: var(--ad-mac-segmented-fill); }
+  .ad-segmented:not(.ad-segmented--large) .ad-segmented__segment + .ad-segmented__segment { margin-left: -1px; }
+}

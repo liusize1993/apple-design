@@ -41,6 +41,8 @@ export interface SidebarProps {
   header?: ReactNode;
   /** Optional content pinned below the sections (e.g. an account row). */
   footer?: ReactNode;
+  /** Row size on desktop: macOS Item Small 24 / Medium 32. Default "medium". */
+  size?: "small" | "medium";
   /** Accessible name for the navigation landmark. Defaults to "Sidebar". */
   ariaLabel?: string;
   /** Extra class name merged onto the root element. */
@@ -56,13 +58,14 @@ export function Sidebar({
   onChange,
   header,
   footer,
+  size = "medium",
   ariaLabel = "Sidebar",
   className,
   style,
 }: SidebarProps): ReactNode {
   return (
     <aside
-      className={`ad-sidebar ad-material-regular${
+      className={`ad-sidebar ad-material-regular${size === "small" ? " ad-sidebar--small" : ""}${
         className ? ` ${className}` : ""
       }`}
       style={style}

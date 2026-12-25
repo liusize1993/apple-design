@@ -1,4 +1,5 @@
-/* ActionSheet — iOS 26: floating glass cards, 8pt inset, radius 26. */
+/* ActionSheet — iOS 27 读数：Actions 区 272×160、间距8。
+   卡圆角/行高/字号待读（图层锁定），现值为待读占位。 */
 .ad-actionsheet-scrim {
   position: fixed;
   inset: 0;
@@ -16,7 +17,7 @@
   margin-bottom: max(8px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 8px; /* Actions 间距8 读数 */
   animation: ad-actionsheet-in 0.35s cubic-bezier(0.32, 0.72, 0.35, 1);
 }
 

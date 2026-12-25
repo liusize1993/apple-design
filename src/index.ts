@@ -59,5 +59,12 @@ export type { SidebarProps, SidebarSection, SidebarItem } from "./components/Sid
 export { Window } from "./components/Window";
 export type { WindowProps } from "./components/Window";
 
+export { Checkbox } from "./components/Checkbox";
+export type { CheckboxProps } from "./components/Checkbox";
+export { Radio } from "./components/Radio";
+export type { RadioProps } from "./components/Radio";
+export { ComboBox } from "./components/ComboBox";
+export type { ComboBoxProps, ComboBoxOption } from "./components/ComboBox";
+
 export { Table } from "./components/Table";
 export type { TableProps, TableColumn } from "./components/Table";

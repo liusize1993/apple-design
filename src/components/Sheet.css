@@ -1,5 +1,5 @@
-/* Sheet — iOS 27: top corner radius 38 (Dimensions Sheet Corner Radius
-   reading), grabber 待读占位, grouped background. */
+/* Sheet — iOS 27 读数：圆角38（Dimensions Sheet Corner Radius）、
+   Grabber 60×4 圆角100。抓手区内边距待读。 */
 .ad-sheet-scrim {
   position: fixed;
   inset: 0;
@@ -37,8 +37,8 @@
 }
 
 .ad-sheet-grabber {
-  width: 36px;
-  height: 5px;
+  width: 60px;
+  height: 4px;
   margin: 0 auto;
   border-radius: var(--ad-radius-capsule);
   background: var(--ad-gray3);
@@ -78,4 +78,12 @@
 @media (min-width: 768px) {
   .ad-sheet-scrim { align-items: center; padding: 24px; }
   .ad-sheet { width: min(560px, 100%); border-radius: var(--ad-sheet-radius); max-height: calc(100dvh - 48px); }
+}
+
+/* macOS 逐页读数：Sheet 圆角16（桌面档；300×300 为示例尺寸不锁宽高）。 */
+@media (min-width: 1024px) {
+  .ad-sheet { border-radius: var(--ad-mac-sheet-radius); }
+}
+@container (min-width: 1024px) {
+  .ad-sheet { border-radius: var(--ad-mac-sheet-radius); }
 }

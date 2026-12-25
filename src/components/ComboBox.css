@@ -1,0 +1,89 @@
+/* ComboBox — macOS 逐页读数 100×24，Sizes Combo 高24 圆角6 Inset8。
+   展开钮分隔与菜单圆角锁定读不到，待读占位。 */
+.ad-combo-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ad-font);
+  color: var(--ad-label);
+}
+.ad-combo-box__label { font: var(--ad-text-body); }
+.ad-combo-box__field {
+  display: flex;
+  align-items: center;
+  min-width: var(--ad-mac-combo-width);
+  height: 44px;
+  padding: 0 4px 0 var(--ad-mac-combo-inset);
+  border-radius: 12px;
+  border: 0.5px solid var(--ad-separator);
+  background: var(--ad-background);
+}
+.ad-combo-box__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  padding: 0;
+  font: var(--ad-text-body);
+  color: var(--ad-label);
+}
+.ad-combo-box__input::placeholder { color: var(--ad-placeholder); }
+.ad-combo-box__toggle {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ad-tertiary-fill);
+  color: var(--ad-secondary-label);
+  cursor: pointer;
+}
+.ad-combo-box__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1200;
+  min-width: 160px;
+  padding: 6px;
+  border-radius: var(--ad-radius-md);
+  background: var(--ad-secondary-grouped-background);
+  box-shadow: var(--ad-glass-shadow);
+}
+.ad-combo-box__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--ad-touch-target);
+  padding: 0 10px;
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: var(--ad-text-body);
+  color: var(--ad-label);
+  text-align: left;
+  cursor: pointer;
+}
+.ad-combo-box__item:hover:not(:disabled) { background: var(--ad-tertiary-fill); }
+.ad-combo-box__item:disabled { opacity: 0.4; cursor: default; }
+@media (min-width: 1024px) {
+  .ad-combo-box__label { font: var(--ad-mac-text-body); }
+  .ad-combo-box__field { height: var(--ad-mac-combo-height); border-radius: var(--ad-mac-combo-radius); }
+  .ad-combo-box__input { font: var(--ad-mac-text-body); }
+  .ad-combo-box__toggle { width: 20px; height: 20px; border-radius: 4px; }
+  .ad-combo-box__menu { width: min(var(--ad-mac-menu-width), calc(100vw - 16px)); padding: var(--ad-mac-menu-inset-y) 6px; }
+  .ad-combo-box__item { height: var(--ad-mac-menu-height); padding: 0 var(--ad-mac-menu-inset-x); font: var(--ad-mac-text-body); }
+}
+@container (min-width: 1024px) {
+  .ad-combo-box__label { font: var(--ad-mac-text-body); }
+  .ad-combo-box__field { height: var(--ad-mac-combo-height); border-radius: var(--ad-mac-combo-radius); }
+  .ad-combo-box__input { font: var(--ad-mac-text-body); }
+  .ad-combo-box__toggle { width: 20px; height: 20px; border-radius: 4px; }
+  .ad-combo-box__item { height: var(--ad-mac-menu-height); padding: 0 var(--ad-mac-menu-inset-x); font: var(--ad-mac-text-body); }
+}

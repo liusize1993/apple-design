@@ -182,6 +182,54 @@
   --ad-mac-toggle-knob-pressed-width: 50px;
   --ad-mac-toggle-knob-pressed-height: 31px;
   --ad-mac-field-inset: 8px;
+  /* macOS 逐页读数（2026-12-25 晚云浏览器，figma-27-readings.md） */
+  --ad-mac-window-radius: 16px;
+  --ad-mac-titlebar-height: 31px;
+  --ad-mac-titlebar-inset-x: 8px;
+  --ad-mac-titlebar-gap: 16px;
+  --ad-mac-sidebar-width-small: 240px;
+  --ad-mac-sidebar-item-height-small: 24px;
+  --ad-mac-sidebar-item-height: 32px; /* Medium Item */
+  --ad-mac-sidebar-item-radius: 5px;
+  --ad-mac-sidebar-bg-active: #dae6f2;
+  --ad-mac-sidebar-bg-inactive: #edf4fa;
+  --ad-mac-notification-width: 344px;
+  --ad-mac-notification-height: 77px;
+  --ad-mac-sheet-radius: 16px;
+  --ad-mac-dialog-radius: 16px;
+  --ad-mac-segmented-fill: rgb(0 0 0 / 0.02); /* Quinary 黑2% */
+  --ad-mac-progress-height: 10px;
+  --ad-mac-progress-border: rgb(0 0 0 / 0.07);
+  --ad-mac-popup-width: 100px;
+  --ad-mac-form-radius: 12px;
+  --ad-mac-form-fill: rgb(0 0 0 / 0.03);
+  --ad-mac-form-inset-x: 10px;
+  --ad-mac-combo-width: 100px;
+  --ad-mac-stepper-inside-width: 62px; /* Stepper Inside 组合件 62×24，非步进器本体宽 */
+  --ad-mac-slider-width: 100px;
+  --ad-mac-tooltip-padding: 6px 6px 3px 2px; /* 顺序照读数 6/6/3/2，待核 */
+  --ad-mac-scrollbar-width: 12px;
+  --ad-mac-scrollbar-thumb: rgb(0 0 0 / 0.5);
+  --ad-mac-material-blur: 60px; /* Materials Background Blur */
+  --ad-mac-menu-width: 244px; /* Menu Medium */
+  --ad-mac-menu-inset-x: 12px;
+  --ad-mac-menu-inset-y: 5px;
+  --ad-mac-table-selected: #0165e2;
+  --ad-mac-brown: #a98d72;
+  --ad-mac-gray: #8e8e93;
+  --ad-mac-radio-size: 16px;
+  /* macOS Text Styles SF Pro Size/Leading；Emphasized 字重读不到，字重沿用 iOS 档标注待读 */
+  --ad-mac-text-large-title: 700 26px/32px var(--ad-font);
+  --ad-mac-text-title1: 700 22px/28px var(--ad-font);
+  --ad-mac-text-title2: 700 20px/25px var(--ad-font);
+  --ad-mac-text-title3: 600 17px/22px var(--ad-font);
+  --ad-mac-text-headline: 600 13px/16px var(--ad-font);
+  --ad-mac-text-body: 400 13px/16px var(--ad-font);
+  --ad-mac-text-callout: 400 12px/15px var(--ad-font);
+  --ad-mac-text-subhead: 400 11px/14px var(--ad-font);
+  --ad-mac-text-footnote: 400 10px/13px var(--ad-font);
+  --ad-mac-text-caption1: 400 10px/13px var(--ad-font);
+  --ad-mac-text-caption2: 400 9px/11px var(--ad-font);
 }
 
 /* Dark appearance (Figma Colors, Dark mode) */
@@ -232,6 +280,12 @@
   --ad-toggle-knob: #ffffff;
     --ad-sidebar-selection: #ffffff1a;
   --ad-sidebar-icon: #0091ff;
+  --ad-mac-sidebar-bg-active: #141517;
+  --ad-mac-sidebar-bg-inactive: #131414;
+  --ad-mac-table-selected: #0158d2;
+  --ad-mac-brown: #b38f6e;
+  --ad-mac-gray: #98989d;
+  --ad-mac-scrollbar-thumb: rgb(255 255 255 / 0.55);
   --ad-glass-regular: rgb(40 40 42 / 0.72);
   --ad-glass-clear: rgb(30 30 32 / 0.28);
   --ad-glass-border: rgb(255 255 255 / 0.22);
@@ -284,6 +338,12 @@
   --ad-toggle-knob: #ffffff;
     --ad-sidebar-selection: #ffffff1a;
   --ad-sidebar-icon: #0091ff;
+  --ad-mac-sidebar-bg-active: #141517;
+  --ad-mac-sidebar-bg-inactive: #131414;
+  --ad-mac-table-selected: #0158d2;
+  --ad-mac-brown: #b38f6e;
+  --ad-mac-gray: #98989d;
+  --ad-mac-scrollbar-thumb: rgb(255 255 255 / 0.55);
   --ad-glass-regular: rgb(40 40 42 / 0.72);
     --ad-glass-clear: rgb(30 30 32 / 0.28);
     --ad-glass-border: rgb(255 255 255 / 0.22);
@@ -313,4 +373,9 @@
     --ad-home-indicator-height: 20px;
     --ad-keyboard-height: 378px;
   }
+}
+
+/* 桌面档 Materials Background Blur 60 读数 */
+@media (min-width: 1024px) {
+  :root { --ad-material-blur: var(--ad-mac-material-blur); }
 }

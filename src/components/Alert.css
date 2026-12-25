@@ -97,3 +97,11 @@
     animation: none;
   }
 }
+
+/* macOS 逐页读数：Dialog 圆角16（桌面档）。 */
+@media (min-width: 1024px) {
+  .ad-alert { border-radius: var(--ad-mac-dialog-radius); }
+}
+@container (min-width: 1024px) {
+  .ad-alert { border-radius: var(--ad-mac-dialog-radius); }
+}

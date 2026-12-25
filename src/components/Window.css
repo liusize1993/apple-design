@@ -131,3 +131,9 @@
 
 /* Responsive: window never overflows its container. */
 .ad-window { max-width: 100%; }
+
+/* macOS 逐页读数：Window 圆角16，Title Bar 高31 gap16 左右内边距8。
+   阴影数值锁定读不到，保留待读。 */
+.ad-window { border-radius: var(--ad-mac-window-radius); }
+.ad-window-titlebar { height: var(--ad-mac-titlebar-height); padding: 0 var(--ad-mac-titlebar-inset-x); gap: var(--ad-mac-titlebar-gap); }
+.ad-window-title { font: var(--ad-mac-text-headline); }

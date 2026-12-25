@@ -1,9 +1,9 @@
 import { StrictMode, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  ActionSheet, ActivityView, Alert, Button, EmptyState, List, ListRow,
+  ActionSheet, ActivityView, Alert, Button, Checkbox, ComboBox, EmptyState, List, ListRow,
   ListSection, Menu, NavigationBar, Notification, PageControl, Picker,
-  PopUpButton, Popover, ProgressIndicator, SearchField, SegmentedControl,
+  PopUpButton, Popover, ProgressIndicator, Radio, SearchField, SegmentedControl,
   Sheet, Sidebar, Slider, Stepper, TabBar, TextField, Toggle, Toolbar,
   Window,
 } from "../src";
@@ -51,6 +51,9 @@ function Demo(): ReactNode {
   const [sort, setSort] = useState("new");
   const [fruit, setFruit] = useState("apple");
   const [side, setSide] = useState("home");
+  const [agree, setAgree] = useState(true);
+  const [choice, setChoice] = useState("a");
+  const [combo, setCombo] = useState("");
 
   return (
     <div className="demo ad-container">
@@ -122,6 +125,28 @@ function Demo(): ReactNode {
           <PageControl count={5} currentIndex={page} onChange={setPage} />
           <ProgressIndicator variant="linear" value={0.65} />
           <div className="row"><ProgressIndicator variant="circular" /><ProgressIndicator variant="circular" size={28} /><ProgressIndicator variant="linear" /></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Checkbox / Radio / ComboBox</h2>
+        <div className="card">
+          <div className="row">
+            <Checkbox label="自动备份" checked={agree} onChange={setAgree} />
+            <Checkbox label="半选" indeterminate />
+            <Checkbox label="禁用" disabled />
+          </div>
+          <div className="row">
+            <Radio label="选项一" value="a" checked={choice === "a"} onChange={setChoice} />
+            <Radio label="选项二" value="b" checked={choice === "b"} onChange={setChoice} />
+            <Radio label="禁用" value="c" disabled />
+          </div>
+          <div className="row">
+            <ComboBox label="城市" placeholder="输入或选择" value={combo} onChange={setCombo} options={[
+              { label: "北京", value: "bj" }, { label: "上海", value: "sh" },
+              { label: "广州", value: "gz" }, { label: "深圳", value: "sz" },
+            ]} />
+          </div>
         </div>
       </section>
 

@@ -1,6 +1,6 @@
-/* TabBar — iOS 27 floating Liquid Glass capsule; height 62 is the
-   Dimensions Tab Bar Height reading, side margin is Layout Margin.
-   Single capsule geometry not yet read (待读). */
+/* TabBar — iOS 27 读数：高62（Dimensions Tab Bar Height）、iPhone 变体
+   内边距 25/16/25、Buttons 352×54 gap-8 padding左右2。
+   胶囊圆角/图标/文字尺寸待读。 */
 
 .ad-tabbar {
   display: flex;
@@ -13,7 +13,7 @@
   flex: 1 1 auto;
   display: flex;
   height: var(--ad-tabbar-height);
-  padding: 4px;
+  padding: 4px 2px; /* Buttons 高54（62-上下4）、padding左右2 读数 */
   border-radius: var(--ad-radius-capsule);
 }
 
@@ -28,7 +28,7 @@
   background: none;
   border: 0;
   padding: 0;
-  margin: 0;
+  margin: 0 -4px; /* Buttons gap-8 读数：相邻 tab 各让 4 */
   cursor: pointer;
   font-family: var(--ad-font);
   color: var(--ad-secondary-label);

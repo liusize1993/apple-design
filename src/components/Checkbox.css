@@ -1,0 +1,42 @@
+/* Checkbox — macOS 27 Sizes Medium 读数：16×16 圆角4。
+   未勾边框/底色与对勾线宽锁定读不到，待读占位。 */
+.ad-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font-family: var(--ad-font);
+  color: var(--ad-label);
+  -webkit-tap-highlight-color: transparent;
+}
+.ad-checkbox__box {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ad-mac-checkbox-size);
+  height: var(--ad-mac-checkbox-size);
+  border-radius: var(--ad-mac-checkbox-radius);
+  border: 0.5px solid var(--ad-separator);
+  background: var(--ad-background);
+  color: var(--ad-on-tint);
+  transition: background-color 0.15s ease;
+}
+.ad-checkbox__box--on {
+  background: var(--ad-tint);
+  border-color: transparent;
+}
+.ad-checkbox__label { font: var(--ad-text-body); }
+.ad-checkbox:focus-visible { outline: 2px solid var(--ad-tint); outline-offset: 2px; border-radius: 4px; }
+.ad-checkbox:disabled { cursor: default; opacity: 0.4; pointer-events: none; }
+@media (min-width: 1024px) {
+  .ad-checkbox__label { font: var(--ad-mac-text-body); }
+}
+@container (min-width: 1024px) {
+  .ad-checkbox__label { font: var(--ad-mac-text-body); }
+}

@@ -1,4 +1,5 @@
-/* ProgressIndicator — linear 高 4 轨道；circular 12 辐条菊花。 */
+/* ProgressIndicator — iOS 27 读数：Track 高4 圆角100 填充 Fills/Primary；
+   circular 尺寸待读。 */
 .ad-progress {
   --ad-progress-tint: var(--ad-tint);
 }
@@ -10,7 +11,7 @@
   max-width: 100%;
   height: 4px;
   border-radius: var(--ad-radius-capsule);
-  background: var(--ad-gray5);
+  background: var(--ad-fill); /* Fills/Primary 读数 */
   overflow: hidden;
 }
 
@@ -68,4 +69,12 @@
   .ad-progress__spinner {
     animation-duration: 2s;
   }
+}
+
+/* macOS 逐页读数：Progress Medium 高10 圆角100 描边0.5 黑7% 填充蓝（桌面档线性）。 */
+@media (min-width: 1024px) {
+  .ad-progress--linear { height: var(--ad-mac-progress-height); border: 0.5px solid var(--ad-mac-progress-border); }
+}
+@container (min-width: 1024px) {
+  .ad-progress--linear { height: var(--ad-mac-progress-height); border: 0.5px solid var(--ad-mac-progress-border); }
 }

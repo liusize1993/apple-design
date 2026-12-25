@@ -139,3 +139,11 @@ Global 高24 字号13 圆角6、Popup Inset-Left 12；菜单项 Menu 高24 字�
   .ad-pop-up-button__button { height: var(--ad-mac-height); border-radius: var(--ad-mac-radius); padding: 0 8px 0 var(--ad-mac-popup-inset-left); font-size: var(--ad-mac-font-size); line-height: 18px; }
   .ad-pop-up-button__item { height: var(--ad-mac-menu-height); font-size: var(--ad-mac-font-size); line-height: 18px; }
 }
+
+/* macOS 逐页读数：PopUp 100×24 圆角6 左内边距12（桌面档最小宽100）。 */
+@media (min-width: 1024px) {
+  .ad-pop-up-button__button { min-width: var(--ad-mac-popup-width); }
+}
+@container (min-width: 1024px) {
+  .ad-pop-up-button__button { min-width: var(--ad-mac-popup-width); }
+}
