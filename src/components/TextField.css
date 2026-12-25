@@ -1,0 +1,104 @@
+/* TextField — iOS 26, 52pt tall, 12pt radius, no focus ring. */
+
+.ad-text-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--ad-row-height);
+  padding: 0 16px;
+  border-radius: 12px;
+  color: var(--ad-label);
+}
+
+.ad-text-field--filled {
+  background: var(--ad-tertiary-fill);
+}
+
+.ad-text-field--plain {
+  background: transparent;
+}
+
+.ad-text-field--disabled {
+  color: var(--ad-tertiary-label);
+}
+
+.ad-text-field__label {
+  flex: none;
+  font: var(--ad-text-body);
+  letter-spacing: -0.43px;
+  white-space: nowrap;
+}
+
+.ad-text-field__leading-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  color: var(--ad-secondary-label);
+}
+
+.ad-text-field__leading-icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.ad-text-field__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: var(--ad-text-body);
+  letter-spacing: -0.43px;
+  color: inherit;
+  caret-color: var(--ad-tint);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ad-text-field__input::placeholder {
+  color: var(--ad-placeholder);
+  opacity: 1;
+}
+
+.ad-text-field__input:disabled {
+  color: var(--ad-tertiary-label);
+  -webkit-text-fill-color: var(--ad-tertiary-label);
+}
+
+/* Gray circle with a white ✕, as in iOS clear buttons. */
+.ad-text-field__clear {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--ad-radius-capsule);
+  display: grid;
+  place-items: center;
+  background: var(--ad-gray3);
+  color: var(--ad-on-tint);
+  cursor: pointer;
+  outline: none;
+}
+
+.ad-text-field__clear:active {
+  background: var(--ad-gray2);
+}
+
+/* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
+Global 高24 字号13 圆角6、Fields Inset 左右8。 */
+@media (min-width: 1024px) {
+  .ad-text-field { height: var(--ad-mac-height); border-radius: var(--ad-mac-radius); padding: 0 var(--ad-mac-field-inset); gap: 6px; }
+  .ad-text-field__label, .ad-text-field__input { font-size: var(--ad-mac-font-size); line-height: 18px; }
+  .ad-text-field__leading-icon svg { width: 14px; height: 14px; }
+  .ad-text-field__clear { width: 14px; height: 14px; }
+}
+@container (min-width: 1024px) {
+  .ad-text-field { height: var(--ad-mac-height); border-radius: var(--ad-mac-radius); padding: 0 var(--ad-mac-field-inset); gap: 6px; }
+  .ad-text-field__label, .ad-text-field__input { font-size: var(--ad-mac-font-size); line-height: 18px; }
+}

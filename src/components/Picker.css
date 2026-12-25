@@ -1,0 +1,87 @@
+/* Picker — iOS 26 wheel: center band, faded rows, scroll-snap. */
+
+.ad-picker {
+  position: relative;
+  color: var(--ad-label);
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ad-picker--disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Highlighted selection band behind the center row. */
+.ad-picker__band {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 50%;
+  height: var(--ad-picker-row-height, 34px);
+  transform: translateY(-50%);
+  border-radius: 10px;
+  background: var(--ad-tertiary-fill);
+  pointer-events: none;
+}
+
+.ad-picker__scroller {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  /* Top/bottom padding lets the first and last rows reach the band. */
+  padding: var(--ad-picker-pad, 68px) 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  /* Fade rows out toward the top and bottom edges. */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--ad-label) 32%,
+    var(--ad-label) 68%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--ad-label) 32%,
+    var(--ad-label) 68%,
+    transparent
+  );
+}
+
+.ad-picker__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.ad-picker--dragging .ad-picker__scroller {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+.ad-picker__row {
+  height: var(--ad-picker-row-height, 34px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  font: 400 20px/25px var(--ad-font);
+  letter-spacing: -0.45px;
+  color: var(--ad-secondary-label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 16px;
+  transition: color 0.15s ease;
+}
+
+.ad-picker__row--selected {
+  color: var(--ad-label);
+}
+
+.ad-picker__row--disabled {
+  color: var(--ad-tertiary-label);
+}

@@ -1,0 +1,73 @@
+/* PageControl — iOS 27 kit 读数（get_design_context 549:30555）：高44、点8、gap8、胶囊 padding 12/8 圆角50、当前 Labels/Primary、其余 Labels/Tertiary、背景 blur50。 */
+.ad-page-control {
+  --ad-page-control-tint: var(--ad-label);
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 按钮 15×15 排布即得 7 点 + 8 间距；触控区上下撑到 44 */
+.ad-page-control__dot {
+  position: relative;
+  /* 页数多/容器窄时点距可压缩，不溢出 */
+  flex: 0 1 16px;
+  min-width: 9px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ad-page-control__dot::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--ad-touch-target);
+  transform: translateY(-50%);
+}
+
+.ad-page-control__pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ad-tertiary-label);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ad-page-control__dot--current .ad-page-control__pip {
+  background: var(--ad-page-control-tint);
+}
+
+.ad-page-control__dot:active:not(:disabled) .ad-page-control__pip {
+  transform: scale(1.3);
+}
+
+.ad-page-control__dot:focus-visible {
+  outline: 2px solid var(--ad-tint);
+  outline-offset: 1px;
+  border-radius: 50%;
+}
+
+/* 无 onChange 时纯指示：禁用态不降透明度、不可点 */
+.ad-page-control__dot:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .ad-page-control__dot:hover:not(:disabled):not(.ad-page-control__dot--current)
+    .ad-page-control__pip {
+    background: var(--ad-gray2);
+  }
+}

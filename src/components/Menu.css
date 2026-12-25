@@ -1,0 +1,126 @@
+/* Menu — iOS 27: width 250 (Dimensions Menu Width reading, tsx default),
+   glass card radius 待读, 44pt rows, icon trailing. */
+.ad-menu-trigger {
+  display: inline-flex;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ad-menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+}
+
+.ad-menu {
+  position: fixed;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 6px 0;
+  color: var(--ad-label);
+  transform-origin: top left;
+  animation: ad-menu-in 0.22s cubic-bezier(0.32, 0.72, 0.35, 1);
+}
+
+.ad-menu-above {
+  transform-origin: bottom left;
+}
+
+.ad-menu-section {
+  min-height: 29px; /* Section Title symbol 高29 */
+  padding: 7px 16px 4px;
+  font: 600 13px/18px var(--ad-font);
+  letter-spacing: -0.08px;
+  color: var(--ad-secondary-label);
+}
+
+.ad-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px; /* Menu Items symbol 190x40 读数 */
+  padding: 6px 16px;
+  border: 0;
+  background: transparent;
+  font: 400 17px/22px var(--ad-font);
+  letter-spacing: -0.43px;
+  color: var(--ad-label);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ad-menu-item:active:not(:disabled) {
+  background: var(--ad-fill);
+}
+
+.ad-menu-item:disabled {
+  color: var(--ad-tertiary-label);
+  cursor: default;
+}
+
+.ad-menu-item-destructive {
+  color: var(--ad-red);
+}
+
+.ad-menu-check {
+  flex: none;
+  width: 18px;
+  display: inline-flex;
+  justify-content: center;
+  color: var(--ad-label);
+}
+
+.ad-menu-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.ad-menu-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  font-size: 19px;
+}
+
+.ad-menu-icon > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ad-menu-separator {
+  height: 0.5px;
+  margin: 10.25px 0; /* Separator symbol 高21 读数 */
+  background: var(--ad-separator);
+}
+
+@keyframes ad-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-menu {
+    animation: none;
+  }
+}
+
+/* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
+Menu 高24 字号13。菜单圆角与内边距未读，待第五批。 */
+@media (min-width: 1024px) {
+  .ad-menu { padding: 5px 0; } /* macOS Items 区上下内缩5 推算 */
+  .ad-menu-separator { margin: 5.25px 0; } /* macOS Separator 高11 */
+  .ad-menu-item { min-height: var(--ad-mac-menu-height); padding: 0 12px; font-size: var(--ad-mac-font-size); line-height: 18px; }
+  .ad-menu-section { font-size: var(--ad-mac-font-size); }
+}
+@container (min-width: 1024px) {
+  .ad-menu { padding: 5px 0; }
+  .ad-menu-separator { margin: 5.25px 0; }
+  .ad-menu-item { min-height: var(--ad-mac-menu-height); padding: 0 12px; font-size: var(--ad-mac-font-size); line-height: 18px; }
+}

@@ -1,0 +1,121 @@
+/* Toolbar — iOS 27: bar height 54 (Dimensions Toolbar Height reading),
+   glass capsule groups, 44pt touch targets. Capsule height 待读. */
+
+.ad-toolbar {
+  min-height: var(--ad-toolbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-left: var(--ad-margin);
+  margin-right: var(--ad-margin);
+}
+
+.ad-toolbar-bottom {
+  margin-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+.ad-toolbar-top {
+  margin-top: calc(12px + env(safe-area-inset-top, 0px));
+}
+
+.ad-toolbar-capsule {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 2px 4px;
+  border-radius: 24px;
+}
+
+.ad-toolbar-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--ad-touch-target);
+  height: var(--ad-touch-target);
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0 10px;
+  margin: 0;
+  border-radius: var(--ad-radius-capsule);
+  cursor: pointer;
+  font-family: var(--ad-font);
+  color: var(--ad-label);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.ad-toolbar-item:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.ad-toolbar-item:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ad-toolbar-item:focus-visible {
+  outline: 2px solid var(--ad-tint);
+  outline-offset: 1px;
+}
+
+.ad-toolbar-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.ad-toolbar-item-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.ad-toolbar-item-label {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: -0.24px;
+  white-space: nowrap;
+}
+
+/* Prominent: the primary action, filled with the tint color. */
+.ad-toolbar-item-prominent {
+  background: var(--ad-tint);
+  color: var(--ad-on-tint);
+  padding: 0 16px;
+}
+
+.ad-toolbar-item-prominent .ad-toolbar-item-label {
+  font-weight: 600;
+}
+
+.ad-toolbar-item-destructive {
+  color: var(--ad-red);
+}
+
+.ad-toolbar-separator {
+  flex: 0 0 auto;
+  width: 0.5px;
+  height: 24px;
+  margin: 0 4px;
+  background: var(--ad-separator);
+}
+
+.ad-toolbar-spacer {
+  flex: 1 1 auto;
+  min-width: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-toolbar-item {
+    transition: none;
+  }
+}
+
+/* Responsive: toolbar caps and centers on wide screens. */
+@media (min-width: 768px) {
+  .ad-toolbar { max-width: var(--ad-readable-width); margin-inline: auto; }
+}

@@ -1,0 +1,148 @@
+/* NavigationBar — iOS 27: bar height 54 (Dimensions reading), large title
+   or inline title, 40pt glass (待读)
+   circle controls, transparent or regular-material background. */
+
+.ad-navbar {
+  position: relative;
+  padding-top: env(safe-area-inset-top, 0px);
+  color: var(--ad-label);
+}
+
+.ad-navbar-material {
+  box-shadow: 0 0.5px 0 var(--ad-separator);
+}
+
+.ad-navbar-row {
+  display: flex;
+  align-items: center;
+  height: var(--ad-navbar-height);
+  padding: 0 var(--ad-margin);
+}
+
+.ad-navbar-side {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.ad-navbar-side-trailing {
+  justify-content: flex-end;
+}
+
+/* Back: 40pt glass circle, or a labeled glass capsule. */
+.ad-navbar-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  font-family: var(--ad-font);
+  color: var(--ad-label);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease;
+}
+
+.ad-navbar-back-labeled {
+  width: auto;
+  border-radius: var(--ad-radius-capsule);
+  padding: 0 14px 0 10px;
+  gap: 2px;
+  color: var(--ad-tint);
+}
+
+.ad-navbar-back:active {
+  transform: scale(0.92);
+}
+
+.ad-navbar-back:focus-visible,
+.ad-navbar-action:focus-visible {
+  outline: 2px solid var(--ad-tint);
+  outline-offset: 2px;
+}
+
+.ad-navbar-back-label {
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.43px;
+  white-space: nowrap;
+}
+
+/* Trailing actions: a row of 40pt glass circles. */
+.ad-navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ad-navbar-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  font-family: var(--ad-font);
+  color: var(--ad-label);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease;
+}
+
+.ad-navbar-action:active {
+  transform: scale(0.92);
+}
+
+.ad-navbar-action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.ad-navbar-action-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Titles. */
+.ad-navbar-title-large {
+  font: var(--ad-text-large-title);
+  letter-spacing: 0.4px;
+  color: var(--ad-label);
+  margin: 0;
+  padding: 2px var(--ad-margin-large) 10px;
+}
+
+.ad-navbar-title-inline {
+  flex: 0 1 auto;
+  font: var(--ad-text-headline);
+  letter-spacing: -0.43px;
+  color: var(--ad-label);
+  text-align: center;
+  margin: 0;
+  padding: 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-navbar-back,
+  .ad-navbar-action {
+    transition: none;
+  }
+}
+
+/* Responsive: nav content caps and centers on wide screens. */
+@media (min-width: 1024px) {
+  .ad-navbar { max-width: 1024px; margin-inline: auto; }
+}

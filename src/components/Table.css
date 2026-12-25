@@ -1,0 +1,18 @@
+/* Table — macOS 27 读数：Row 高20、Column Header 高28、单列头高19、行内 Icon 18。字号/分隔未读。 */
+.ad-table-wrap { overflow-x: auto; max-width: 100%; border-radius: var(--ad-radius-sm); }
+.ad-table {
+  width: 100%; border-collapse: collapse;
+  font: 400 13px/18px var(--ad-font); color: var(--ad-label);
+  background: var(--ad-background);
+}
+.ad-table th {
+  text-align: left; font-weight: 600; color: var(--ad-secondary-label);
+  height: 28px; padding: 0 10px; border-bottom: 0.5px solid var(--ad-separator);
+  background: var(--ad-material-regular); white-space: nowrap;
+}
+.ad-table td { height: 20px; padding: 0 10px; white-space: nowrap; }
+.ad-table--alternating tbody tr:nth-child(even) { background: var(--ad-quaternary-fill); }
+.ad-table tbody tr { cursor: default; }
+.ad-table-row--selected td { background: var(--ad-tint); color: var(--ad-on-tint); }
+.ad-table--center { text-align: center; }
+.ad-table--end { text-align: right; }

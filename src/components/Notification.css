@@ -1,0 +1,98 @@
+/* Notification — iOS 27 读数：本体 386x66.33（Stack=1 symbol）；圆角/内边距/图标未读待 design_context。 */
+.ad-notification {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1200;
+  width: min(386px, calc(100vw - 16px));
+  min-height: 66.33px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 24px;
+  color: var(--ad-label);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  animation: ad-notification-in 0.45s cubic-bezier(0.32, 0.72, 0.35, 1);
+}
+
+.ad-notification-icon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--ad-gray5);
+  color: var(--ad-on-tint);
+  font-size: 20px;
+}
+
+.ad-notification-icon > svg,
+.ad-notification-icon > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ad-notification-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ad-notification-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ad-notification-title {
+  flex: 1;
+  min-width: 0;
+  font: 600 15px/20px var(--ad-font);
+  letter-spacing: -0.24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ad-notification-time {
+  flex: none;
+  font: 400 13px/18px var(--ad-font);
+  letter-spacing: -0.08px;
+  color: var(--ad-secondary-label);
+}
+
+.ad-notification-message {
+  font: 400 15px/20px var(--ad-font);
+  letter-spacing: -0.24px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@keyframes ad-notification-in {
+  from {
+    opacity: 0;
+    transform: translateY(-130%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-notification {
+    animation: none;
+  }
+}
+
+/* Responsive: banner caps width; right-aligned on desktop. */
+@media (min-width: 1024px) {
+  .ad-notification { max-width: 420px; margin-left: auto; margin-right: 16px; }
+}

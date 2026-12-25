@@ -1,0 +1,133 @@
+/* Window — 20pt radius frame, 52pt material title bar, traffic lights.
+   Traffic-light colors are the fixed macOS values, not theme tokens. */
+
+.ad-window {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--ad-radius-lg);
+  overflow: hidden;
+  background: var(--ad-background);
+  color: var(--ad-label);
+  border: 0.5px solid var(--ad-separator);
+  box-shadow:
+    0 24px 70px rgb(0 0 0 / 0.28),
+    0 4px 16px rgb(0 0 0 / 0.16);
+}
+
+.ad-window-titlebar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 16px;
+  box-shadow: 0 0.5px 0 var(--ad-separator);
+}
+
+.ad-window-lights {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 52px;
+}
+
+.ad-window-light {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  appearance: none;
+  border: 0.5px solid rgb(0 0 0 / 0.12);
+  border-radius: 50%;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font-family: var(--ad-font);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ad-window-light-close { background: #ff5f57; }
+.ad-window-light-minimize { background: #febc2e; }
+.ad-window-light-zoom { background: #28c840; }
+
+.ad-window-light:active {
+  filter: brightness(0.88);
+}
+
+.ad-window-light:focus-visible {
+  outline: 2px solid var(--ad-tint);
+  outline-offset: 2px;
+}
+
+/* Glyphs reveal while hovering the group, as on macOS. */
+.ad-window-light-glyph {
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 700;
+  color: rgb(0 0 0 / 0.55);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  pointer-events: none;
+}
+
+.ad-window-lights:hover .ad-window-light-glyph,
+.ad-window-light:focus-visible .ad-window-light-glyph {
+  opacity: 1;
+}
+
+.ad-window-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: -0.08px;
+  color: var(--ad-label);
+  text-align: center;
+  margin: 0;
+  padding: 0 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ad-window-title-left {
+  text-align: left;
+  padding-left: 16px;
+}
+
+.ad-window-titlebar-spacer {
+  flex: 0 0 auto;
+  width: 52px;
+}
+
+.ad-window-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Inactive window: gray lights, dimmed title. */
+.ad-window-inactive {
+  box-shadow:
+    0 12px 40px rgb(0 0 0 / 0.18),
+    0 2px 8px rgb(0 0 0 / 0.1);
+}
+
+.ad-window-inactive .ad-window-light {
+  background: var(--ad-gray4);
+}
+
+.ad-window-inactive .ad-window-title {
+  color: var(--ad-secondary-label);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-window-light-glyph {
+    transition: none;
+  }
+}
+
+/* Responsive: window never overflows its container. */
+.ad-window { max-width: 100%; }

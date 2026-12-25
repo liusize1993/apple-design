@@ -1,5 +1,5 @@
 {
-  "description": "Universal phone, tablet and desktop React components with one parameter set.",
+  "description": "iOS 27 components for React 19, rebuilt 1:1 from Apple Design Resources.",
   "devDependencies": {
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
@@ -26,8 +26,8 @@
   "module": "./dist-lib/apple-design.js",
   "name": "@liusize1993/apple-design",
   "peerDependencies": {
-    "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "private": false,
   "scripts": {
@@ -40,7 +40,7 @@
   },
   "type": "module",
   "types": "./dist-lib/types/index.d.ts",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publishConfig": {
     "access": "public"
   },

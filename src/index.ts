@@ -1,62 +1,63 @@
-import "./tokens.css";
-import "./core.css";
-import "./foundation/foundation.css";
+/**
+ * Apple Design — iOS/iPadOS 27 and macOS 27 components for React 19.
+ * Rebuilt 1:1 from Apple Design Resources (Figma iOS/iPadOS 27 and macOS 27 UI Kits).
+ * Import the stylesheet once: `import "@liusize1993/apple-design/style.css"`.
+ */
+import "./base.css";
 
-export type { Size, Variant, Tone, CloseReason, Form, ResolvedForm } from "./types";
-export { AppShell, Sidebar, TabBar, Toolbar, useForm } from "./shell";
-export type { AppShellProps, SidebarProps, TabBarProps, ToolbarProps, NavItem } from "./shell";
-export { Drawer, Dialog } from "./overlay";
-export type { DrawerProps, DialogProps } from "./overlay";
-export { Table } from "./table";
-export type { TableProps, TableColumn, SortState, ColumnPriority } from "./table";
-export { Menu, Select, NumberInput, Tooltip, Popover } from "./controls";
-export type {
-  MenuProps, MenuItem, SelectProps, SelectOption, NumberInputProps, TooltipProps, PopoverProps,
-} from "./controls";
-export {
-  PriceText, PercentText, AmountText, Sparkline, SignalBadge, YangGauge,
-  FingerMark, PositionBar, RiskBanner, ProbabilityCard,
-} from "./market";
-export type {
-  PriceTextProps, PercentTextProps, AmountTextProps, SparklineProps,
-  SignalBadgeProps, SignalState, YangGaugeProps, FingerMarkProps,
-  PositionBarProps, RiskBannerProps, ProbabilityCardProps,
-} from "./market";
+export { Button } from "./components/Button";
+export type { ButtonProps } from "./components/Button";
+export { Toggle } from "./components/Toggle";
+export type { ToggleProps } from "./components/Toggle";
+export { SegmentedControl } from "./components/SegmentedControl";
+export type { SegmentedControlProps, Segment } from "./components/SegmentedControl";
+export { Slider } from "./components/Slider";
+export type { SliderProps } from "./components/Slider";
+export { Stepper } from "./components/Stepper";
+export type { StepperProps } from "./components/Stepper";
+export { PageControl } from "./components/PageControl";
+export type { PageControlProps } from "./components/PageControl";
+export { ProgressIndicator } from "./components/ProgressIndicator";
+export type { ProgressIndicatorProps } from "./components/ProgressIndicator";
 
-/* Foundation batch 1, written by Doubao, integrated and audited by Muse. */
-export { Button } from "./foundation/Button";
-export type { ButtonProps } from "./foundation/Button";
-export { Card } from "./foundation/Card";
-export type { CardProps } from "./foundation/Card";
-export { List } from "./foundation/List";
-export type { ListProps, ListItem, ListValue } from "./foundation/List";
-export { Segmented } from "./foundation/Segmented";
-export type { SegmentedProps, SegmentedItem } from "./foundation/Segmented";
-export { Tabs } from "./foundation/Tabs";
-export type { TabsProps, TabItem } from "./foundation/Tabs";
-export { SearchField } from "./foundation/SearchField";
-export type { SearchFieldProps } from "./foundation/SearchField";
-export { Input } from "./foundation/Input";
-export type { InputProps } from "./foundation/Input";
-export { Toggle } from "./foundation/Toggle";
-export type { ToggleProps } from "./foundation/Toggle";
-export { Checkbox } from "./foundation/Checkbox";
-export type { CheckboxProps } from "./foundation/Checkbox";
-export { Tag } from "./foundation/Tag";
-export type { TagProps } from "./foundation/Tag";
-export { Badge } from "./foundation/Badge";
-export type { BadgeProps } from "./foundation/Badge";
-export { Avatar } from "./foundation/Avatar";
-export type { AvatarProps } from "./foundation/Avatar";
-export { Progress } from "./foundation/Progress";
-export type { ProgressProps } from "./foundation/Progress";
-export { Skeleton } from "./foundation/Skeleton";
-export type { SkeletonProps } from "./foundation/Skeleton";
-export { EmptyState } from "./foundation/EmptyState";
-export type { EmptyStateProps } from "./foundation/EmptyState";
-export { Loading } from "./foundation/Loading";
-export type { LoadingProps } from "./foundation/Loading";
-export { Toast } from "./foundation/Toast";
-export type { ToastProps } from "./foundation/Toast";
-export { Alert } from "./foundation/Alert";
-export type { AlertProps } from "./foundation/Alert";
+export { List, ListSection, ListRow } from "./components/List";
+export type { ListProps, ListSectionProps, ListRowProps } from "./components/List";
+export { TextField } from "./components/TextField";
+export type { TextFieldProps } from "./components/TextField";
+export { SearchField } from "./components/SearchField";
+export type { SearchFieldProps } from "./components/SearchField";
+export { Picker } from "./components/Picker";
+export type { PickerProps, PickerOption } from "./components/Picker";
+export { PopUpButton } from "./components/PopUpButton";
+export type { PopUpButtonProps } from "./components/PopUpButton";
+
+export { Alert } from "./components/Alert";
+export type { AlertProps, AlertAction } from "./components/Alert";
+export { ActionSheet } from "./components/ActionSheet";
+export type { ActionSheetProps } from "./components/ActionSheet";
+export { Sheet } from "./components/Sheet";
+export type { SheetProps } from "./components/Sheet";
+export { Menu } from "./components/Menu";
+export type { MenuProps, MenuItem } from "./components/Menu";
+export { Popover } from "./components/Popover";
+export type { PopoverProps } from "./components/Popover";
+export { Notification } from "./components/Notification";
+export type { NotificationProps } from "./components/Notification";
+export { EmptyState } from "./components/EmptyState";
+export type { EmptyStateProps } from "./components/EmptyState";
+export { ActivityView } from "./components/ActivityView";
+export type { ActivityViewProps } from "./components/ActivityView";
+
+export { TabBar } from "./components/TabBar";
+export type { TabBarProps, TabItem } from "./components/TabBar";
+export { Toolbar } from "./components/Toolbar";
+export type { ToolbarProps, ToolbarItem } from "./components/Toolbar";
+export { NavigationBar } from "./components/NavigationBar";
+export type { NavigationBarProps } from "./components/NavigationBar";
+export { Sidebar } from "./components/Sidebar";
+export type { SidebarProps, SidebarSection, SidebarItem } from "./components/Sidebar";
+export { Window } from "./components/Window";
+export type { WindowProps } from "./components/Window";
+
+export { Table } from "./components/Table";
+export type { TableProps, TableColumn } from "./components/Table";

@@ -1,0 +1,71 @@
+/* ProgressIndicator — linear 高 4 轨道；circular 12 辐条菊花。 */
+.ad-progress {
+  --ad-progress-tint: var(--ad-tint);
+}
+
+/* linear */
+.ad-progress--linear {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 4px;
+  border-radius: var(--ad-radius-capsule);
+  background: var(--ad-gray5);
+  overflow: hidden;
+}
+
+.ad-progress__fill {
+  height: 100%;
+  border-radius: var(--ad-radius-capsule);
+  background: var(--ad-progress-tint);
+  transition: width 0.3s ease;
+}
+
+/* 不定态：40% 宽的条在轨道内来回滑动 */
+.ad-progress--indeterminate .ad-progress__fill {
+  width: 40%;
+  transition: none;
+  animation: ad-progress-slide 1.4s ease-in-out infinite;
+}
+@keyframes ad-progress-slide {
+  0% {
+    transform: translateX(-110%);
+  }
+  55% {
+    transform: translateX(160%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+/* circular */
+.ad-progress--circular {
+  display: inline-flex;
+  flex: none;
+  max-width: 100%;
+  color: var(--ad-secondary-label);
+}
+.ad-progress--circular svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.ad-progress__spinner {
+  display: block;
+  animation: ad-progress-spin 1s steps(12) infinite;
+}
+@keyframes ad-progress-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-progress--indeterminate .ad-progress__fill {
+    animation-duration: 2.8s;
+  }
+  .ad-progress__spinner {
+    animation-duration: 2s;
+  }
+}

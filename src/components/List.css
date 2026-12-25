@@ -1,0 +1,242 @@
+/* List / ListSection / ListRow — iOS 27 Settings list. Row height 52,
+   separator 0.5, margin and readable width from Dimensions readings;
+   card radius and icon square 待读占位。 */
+
+.ad-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 16px 0 32px;
+  color: var(--ad-label);
+}
+
+.ad-list--grouped,
+.ad-list--insetGrouped {
+  background: var(--ad-grouped-background);
+}
+
+.ad-list--plain {
+  background: var(--ad-background);
+  gap: 0;
+  padding: 0 0 32px;
+}
+
+/* Section */
+
+.ad-list-section__header,
+.ad-list-section__footer {
+  font: var(--ad-text-footnote);
+  letter-spacing: -0.08px;
+  color: var(--ad-secondary-label);
+  padding: 0 20px;
+}
+
+.ad-list-section__header {
+  margin-bottom: 6px;
+}
+
+.ad-list-section__footer {
+  margin-top: 6px;
+}
+
+.ad-list--grouped .ad-list-section,
+.ad-list--insetGrouped .ad-list-section {
+  margin: 0 var(--ad-margin);
+}
+
+.ad-list--grouped .ad-list-section__card,
+.ad-list--insetGrouped .ad-list-section__card {
+  background: var(--ad-secondary-grouped-background);
+  border-radius: var(--ad-radius-lg);
+  overflow: hidden;
+}
+
+.ad-list--plain .ad-list-section__card {
+  background: var(--ad-background);
+}
+
+.ad-list--plain .ad-list-section__header {
+  padding-top: 24px;
+  padding-bottom: 6px;
+  margin-bottom: 0;
+}
+
+.ad-list--plain .ad-list-section__footer {
+  padding-top: 6px;
+  margin-top: 0;
+}
+
+/* Row */
+
+.ad-list-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px; /* List Row 内边距左右16 读数 */
+  color: var(--ad-label);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ad-list-row--regular {
+  min-height: var(--ad-row-height);
+}
+
+.ad-list-row--tall {
+  min-height: var(--ad-row-height-tall);
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* Hairline separator, indented to the title; hidden on the last row. */
+.ad-list-row::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 0;
+  bottom: 0;
+  height: var(--ad-separator-height);
+  background: var(--ad-separator);
+}
+
+.ad-list-row--has-icon::after {
+  left: 57px; /* 16 内边距 + 29 图标 + 12 gap */
+}
+
+.ad-list-section__card > .ad-list-row:last-child::after {
+  display: none;
+}
+
+.ad-list-row--interactive {
+  cursor: pointer;
+  outline: none;
+}
+
+.ad-list-row--interactive:active {
+  background: var(--ad-gray5);
+}
+
+.ad-list-row--disabled {
+  color: var(--ad-tertiary-label);
+  pointer-events: none;
+}
+
+/* Icon square: 29pt, white glyph on a caller-provided color. */
+.ad-list-row__icon {
+  flex: none;
+  width: 29px;
+  height: 29px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  color: var(--ad-on-tint);
+  background: var(--ad-gray);
+  overflow: hidden;
+}
+
+.ad-list-row__icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.ad-list-row__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+}
+
+.ad-list-row__title {
+  font: var(--ad-text-body);
+  letter-spacing: -0.43px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ad-list-row--tall .ad-list-row__title {
+  white-space: normal;
+}
+
+.ad-list-row__subtitle {
+  font: var(--ad-text-subhead);
+  letter-spacing: -0.24px;
+  color: var(--ad-secondary-label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ad-list-row__value {
+  flex: none;
+  font: var(--ad-text-body);
+  letter-spacing: -0.43px;
+  color: var(--ad-secondary-label);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ad-list-row__trailing {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+.ad-list-row__accessory {
+  flex: none;
+  display: flex;
+  align-items: center;
+  color: var(--ad-tertiary-label);
+}
+
+.ad-list-row__accessory-icon {
+  display: block;
+}
+
+.ad-list-row__accessory-icon--check {
+  color: var(--ad-tint);
+}
+
+.ad-list-row__accessory-icon--detail {
+  color: var(--ad-tint);
+}
+
+/* Destructive + button variants */
+
+.ad-list-row--destructive .ad-list-row__title,
+.ad-list-row--destructive .ad-list-row__button-title {
+  color: var(--ad-red);
+}
+
+.ad-list-row--button {
+  justify-content: center;
+  padding: 0 16px;
+}
+
+.ad-list-row__button-title {
+  font: var(--ad-text-body);
+  letter-spacing: -0.43px;
+  color: var(--ad-tint);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ad-list-row--disabled .ad-list-row__subtitle,
+.ad-list-row--disabled .ad-list-row__value,
+.ad-list-row--disabled .ad-list-row__button-title {
+  color: var(--ad-tertiary-label);
+}
+
+/* Responsive: grouped list caps width and centers on iPad/desktop. */
+@container (min-width: 768px) {
+  .ad-list { max-width: var(--ad-readable-width); margin-inline: auto; width: 100%; }
+}
+@media (min-width: 768px) {
+  .ad-list { max-width: var(--ad-readable-width); margin-inline: auto; }
+}

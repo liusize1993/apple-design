@@ -1,0 +1,179 @@
+/**
+ * Sheet — iOS 26 sheet (UISheetPresentationController).
+ * Bottom drawer with 28pt top corners and a 36x5 grabber. Supports
+ * medium (50%) and large detents; dragging the grabber snaps between
+ * detents, and dragging down past the smallest detent dismisses.
+ */
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
+import { createPortal } from "react-dom";
+import "./Sheet.css";
+
+/** Resting height of a {@link Sheet}. */
+export type SheetDetent = "medium" | "large";
+
+/** Props for {@link Sheet}. */
+export interface SheetProps {
+  /** Whether the sheet is presented. */
+  open: boolean;
+  /** Called when the sheet should dismiss (Esc, scrim, drag down). */
+  onClose: () => void;
+  /** Allowed resting heights. Default `["large"]`. */
+  detents?: SheetDetent[];
+  /** Detent shown first; must be in `detents`. Default: the largest. */
+  initialDetent?: SheetDetent;
+  /** Optional centered title, 17 semibold, in the grabber bar. */
+  title?: ReactNode;
+  /** Sheet content; scrolls when it exceeds the detent height. */
+  children?: ReactNode;
+  /** Whether tapping the dimmed scrim dismisses. Default `true`. */
+  dismissOnScrim?: boolean;
+  /** Show the grabber pill. Default `true`. */
+  showGrabber?: boolean;
+  /** Extra class on the sheet card. */
+  className?: string;
+}
+
+/** Height in px for a detent at the current viewport size. */
+function detentHeight(detent: SheetDetent): number {
+  const vh = window.innerHeight;
+  return detent === "medium" ? vh * 0.5 : vh - 12;
+}
+
+/** Bottom sheet presented in a portal on `document.body`. */
+export function Sheet({
+  open,
+  onClose,
+  detents = ["large"],
+  initialDetent,
+  title,
+  children,
+  dismissOnScrim = true,
+  showGrabber = true,
+  className,
+}: SheetProps) {
+  const sorted = [...detents].sort(
+    (a, b) => (a === "medium" ? 0 : 1) - (b === "medium" ? 0 : 1),
+  );
+  const start: SheetDetent =
+    initialDetent && sorted.includes(initialDetent)
+      ? initialDetent
+      : sorted[sorted.length - 1];
+
+  const [detent, setDetent] = useState<SheetDetent>(start);
+  /** Live height while dragging; null when resting on a detent. */
+  const [dragHeight, setDragHeight] = useState<number | null>(null);
+  const drag = useRef<{ startY: number; startHeight: number } | null>(null);
+
+  // Reset to the initial detent each time the sheet is presented.
+  useEffect(() => {
+    if (open) {
+      setDetent(start);
+      setDragHeight(null);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  const onGrabberDown = useCallback(
+    (e: ReactPointerEvent<HTMLDivElement>) => {
+      drag.current = {
+        startY: e.clientY,
+        startHeight: detentHeight(detent),
+      };
+      e.currentTarget.setPointerCapture(e.pointerId);
+    },
+    [detent],
+  );
+
+  const onGrabberMove = useCallback((e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!drag.current) return;
+    const dy = e.clientY - drag.current.startY;
+    const max = detentHeight("large");
+    setDragHeight(
+      Math.min(max, Math.max(0, drag.current.startHeight - dy)),
+    );
+  }, []);
+
+  const onGrabberUp = useCallback(() => {
+    if (!drag.current || dragHeight == null) {
+      drag.current = null;
+      return;
+    }
+    drag.current = null;
+    const smallest = detentHeight(sorted[0]);
+    // Dragged well below the smallest detent: dismiss.
+    if (dragHeight < smallest - 110) {
+      setDragHeight(null);
+      onClose();
+      return;
+    }
+    // Otherwise snap to the nearest detent.
+    const nearest = sorted.reduce((best, d) =>
+      Math.abs(detentHeight(d) - dragHeight) <
+      Math.abs(detentHeight(best) - dragHeight)
+        ? d
+        : best,
+    );
+    setDetent(nearest);
+    setDragHeight(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dragHeight, onClose, sorted.join(",")]);
+
+  if (!open) return null;
+
+  const height =
+    dragHeight != null
+      ? `${dragHeight}px`
+      : detent === "medium"
+        ? "50dvh"
+        : "calc(100dvh - 12px)";
+
+  return createPortal(
+    <div
+      className="ad-sheet-scrim"
+      onClick={dismissOnScrim ? onClose : undefined}
+    >
+      <div
+        className={`ad-sheet${className ? ` ${className}` : ""}`}
+        role="dialog"
+        aria-modal="true"
+        style={{
+          height,
+          transition:
+            dragHeight != null
+              ? "none"
+              : "height 0.38s cubic-bezier(0.32, 0.72, 0.35, 1)",
+        }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div
+          className="ad-sheet-grabber-zone"
+          onPointerDown={onGrabberDown}
+          onPointerMove={onGrabberMove}
+          onPointerUp={onGrabberUp}
+          onPointerCancel={onGrabberUp}
+        >
+          {showGrabber && <div className="ad-sheet-grabber" />}
+          {title != null && <div className="ad-sheet-title">{title}</div>}
+        </div>
+        <div className="ad-sheet-content">{children}</div>
+      </div>
+    </div>,
+    document.body,
+  );
+}

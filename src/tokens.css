@@ -1,181 +1,316 @@
-/* Apple Design semantic tokens, iOS 26 Liquid Glass spec.
-   Light is the default appearance. Dark values are reserved here so
-   enabling dark later only needs a data-theme switch; component code
-   and parameters never change.
-   Content layer is solid: systemBackground canvas, secondarySystem-
-   Background grouping, hairlines. No shadow on content cards, HIG
-   defines none. Glass and shadow live only on the floating layer. */
+/**
+ * Apple Design tokens — 1:1 from Apple iOS/iPadOS 27 UI Kit (Figma, Apple Design Resources,
+ * updated 2026-10-28) Colors / Text Styles pages. Color and type values
+ * are read from the kit Variables panel (see figma-27-readings.md);
+ * Materials blur/shadow and component geometry are placeholders pending
+ * the second reading round — do not treat them as kit values.
+ * Light is the default; dark values apply under [data-ad-appearance="dark"]
+ * or prefers-color-scheme when the app opts in with data-ad-appearance="auto".
+ * Increased-contrast values apply under [data-ad-contrast="increased"].
+ */
 :root {
-  color-scheme: light dark;
-  --ad-bg: #ffffff;
-  --ad-surface: #f2f2f7;
-  --ad-surface-muted: #e9e9ee;
-  --ad-text: #000000;
-  --ad-muted: rgba(60, 60, 67, 0.76);
-  --ad-muted-strong: rgba(60, 60, 67, 0.84);
-  --ad-placeholder: rgba(60, 60, 67, 0.82);
-  --ad-faint: rgba(60, 60, 67, 0.3);
-  --ad-border: rgba(60, 60, 67, 0.29);
-  --ad-fill: rgba(120, 120, 128, 0.12);
-  --ad-fill-strong: rgba(120, 120, 128, 0.2);
-  --ad-separator: rgba(60, 60, 67, 0.16);
-  --ad-grouped-bg: #f2f2f7;
-  /* Three label tiers. Label-3 is decorative only, never body text. */
-  --ad-label: var(--ad-text);
-  --ad-label-2: var(--ad-muted);
-  --ad-label-3: var(--ad-faint);
-  --ad-accent: #007aff;
-  --ad-accent-fill: #0062ce;
-  --ad-accent-text: #0062ce;
-  --ad-accent-tint: rgba(0, 122, 255, 0.09);
-  --ad-on-accent: #ffffff;
-  --ad-danger-tint: rgba(255, 59, 48, 0.10);
-  --ad-up-tint: rgba(255, 59, 48, 0.12);
-  --ad-down-tint: rgba(52, 199, 89, 0.11);
-  --ad-warning-tint: rgba(255, 149, 0, 0.10);
-  --ad-switch-on: #34c759;
-  --ad-segmented-track: rgba(120, 120, 128, 0.14);
-  --ad-segmented-thumb: #ffffff;
-  --ad-toast-bg: rgba(28, 28, 30, 0.88);
-  --ad-toast-text: #ffffff;
-  --ad-toast-muted: rgba(255, 255, 255, 0.82);
-  --ad-toast-action: #7cc4ff;
-  --ad-code-bg: #1c1c1e;
-  --ad-code-text: #f2f2f7;
-  --ad-card-shadow: none;
-  --ad-disabled-fill: rgba(120, 120, 128, 0.12);
-  --ad-disabled-text: rgba(60, 60, 67, 0.68);
-  /* A-share convention: red up, green down. Always paired with a sign. */
-  /* Up/down three tiers: text, graphic fill, strong fill for white
-     labels. Amber is warning only. All text pairs pass 4.5:1. */
-  --ad-up: #c40011;
-  --ad-up-fill: #ff3b30;
-  --ad-up-strong: #c91f16;
-  --ad-down: #166b2e;
-  --ad-down-fill: #34c759;
-  --ad-down-strong: #1e7e34;
-  --ad-warning: #8a4a00;
-  --ad-warning-strong: #8a4a00;
-  --ad-warning-fill: #ff9500;
-  --ad-danger: #c40011;
-  --ad-gold: #8a4a00;
-  --ad-gold-fill: #ff9500;
-  --ad-silver: #636366;
-  --ad-silver-fill: #8e8e93;
-  /* Liquid Glass: about 25 percent white so content shows through,
-     refraction highlight on the edge only, never a full-pane sheen. */
-  --ad-glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.18));
-  --ad-glass-border: rgba(255, 255, 255, 0.55);
-  --ad-glass-highlight: rgba(255, 255, 255, 0.85);
-  --ad-glass-edge-dark: rgba(0, 0, 0, 0.08);
-  --ad-glass-selected: linear-gradient(180deg, rgba(0, 122, 255, 0.14), rgba(0, 122, 255, 0.08));
-  --ad-search-bg: #f2f2f7;
-  --ad-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
+  /* Accents (Figma Colors / Accents, Light) */
+  --ad-red: #ff383c;
+  --ad-orange: #ff8d28;
+  --ad-yellow: #ffcc00;
+  --ad-green: #34c759;
+  --ad-mint: #00c8b3;
+  --ad-teal: #00c3d0;
+  --ad-cyan: #00c0e8;
+  --ad-blue: #0088ff;
+  --ad-indigo: #6155f5;
+  --ad-purple: #cb30e0;
+  --ad-pink: #ff2d55;
+  --ad-brown: #ac7f5e;
+
+  /* Grays (Figma Colors / Grays, Light) */
+  --ad-gray: #8e8e93;
+  --ad-gray2: #aeaeb2;
+  --ad-gray3: #c7c7cc;
+  --ad-gray4: #d1d1d6;
+  --ad-gray5: #e5e5ea;
+  --ad-gray6: #f2f2f7;
+
+  /* Labels */
+  --ad-label: #000000;
+  --ad-secondary-label: #3c3c4399;
+  --ad-tertiary-label: #3c3c434d;
+  --ad-quaternary-label: #3c3c432e;
+  --ad-placeholder: var(--ad-tertiary-label); /* 待读: not in 27 readings yet */
+
+  /* Separators */
+  --ad-separator: #3c3c432e;
+  --ad-opaque-separator: #c6c6c8;
+
+  /* Fills */
+  --ad-fill: #78788033;
+  --ad-secondary-fill: #78788029;
+  --ad-tertiary-fill: #7676801f;
+  --ad-quaternary-fill: #74748014;
+
+  /* Backgrounds — system set */
+  --ad-background: #ffffff;
+  --ad-secondary-background: #f2f2f7;
+  --ad-tertiary-background: #ffffff;
+
+  /* Backgrounds — grouped set */
+  --ad-grouped-background: #f2f2f7;
+  --ad-secondary-grouped-background: #ffffff;
+  --ad-tertiary-grouped-background: #f2f2f7;
+
+  /* Miscellaneous (Figma Colors / Miscellaneous, Light) */
+  --ad-buttons-tinted: #0088ff26;
+  --ad-toggle-knob: #ffffff;
+  --ad-sidebar-selection: #00000014;
+  --ad-sidebar-icon: #0088ff;
+
+  /* Tint: system blue is the default accent */
+  --ad-tint: var(--ad-blue);
+  --ad-on-tint: #ffffff;
+
+  /* Materials — 待读占位: blur/shadow values not yet read from the 27 kit
+     (only Liquid Glass Regular Medium fill #000 10% / stroke #000 40% 1px
+     is read). Liquid Glass is the functional
+     layer only: bars, floating controls, sheets, popovers, menus. */
+  --ad-glass-regular: rgb(250 250 250 / 0.72);
+  --ad-glass-clear: rgb(255 255 255 / 0.18);
+  --ad-glass-border: rgb(255 255 255 / 0.65);
+  --ad-glass-highlight: rgb(255 255 255 / 0.9);
+  --ad-glass-shadow: 0 8px 32px rgb(0 0 0 / 0.14), 0 1px 4px rgb(0 0 0 / 0.08);
+  --ad-material-ultra-thin: rgb(255 255 255 / 0.44);
+  --ad-material-thin: rgb(255 255 255 / 0.6);
+  --ad-material-regular: rgb(250 250 250 / 0.78);
+  --ad-material-thick: rgb(250 250 250 / 0.92);
+  --ad-material-blur: 24px;
+  --ad-scrim: rgb(0 0 0 / 0.32);
+
+  /* Typography — SF on Apple devices, MiSans fallback elsewhere.
+     SF itself is not redistributable, so it is only named, never bundled. */
+  --ad-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "MiSans", "Helvetica Neue", Arial, sans-serif;
+  --ad-font-rounded: ui-rounded, "SF Pro Rounded", var(--ad-font);
+
+  /* Text styles, Dynamic Type default size (Figma 27 Text Styles;
+     sizes/leading read, weights pending full reading) */
+  --ad-text-large-title: 700 34px/41px var(--ad-font);
+  --ad-text-title1: 700 28px/34px var(--ad-font);
+  --ad-text-title2: 700 22px/28px var(--ad-font);
+  --ad-text-title3: 600 20px/25px var(--ad-font);
+  --ad-text-headline: 600 17px/22px var(--ad-font);
+  --ad-text-body: 400 17px/22px var(--ad-font);
+  --ad-text-callout: 400 16px/21px var(--ad-font);
+  --ad-text-subhead: 400 15px/20px var(--ad-font);
+  --ad-text-footnote: 400 13px/18px var(--ad-font);
+  --ad-text-caption1: 400 12px/16px var(--ad-font);
+  --ad-text-caption2: 400 11px/13px var(--ad-font);
+
+  /* Dimensions — Figma 27 Dimensions variables (iPhone values;
+     iPad overrides below). Read 2026-12-25, see figma-27-readings.md. */
+  /* Corner Radius XS/S/M/L/XL/XXL/Full */
   --ad-radius-xs: 6px;
   --ad-radius-sm: 10px;
-  --ad-radius-md: 12px;
-  --ad-radius-lg: 16px;
-  --ad-radius-pill: 999px;
-  --ad-space-1: 4px;
-  --ad-space-2: 8px;
-  --ad-space-3: 12px;
-  --ad-space-4: 16px;
-  --ad-space-5: 20px;
-  --ad-space-6: 24px;
-  --ad-space-8: 32px;
-  /* Apple devices use native SF/PingFang. Other platforms fall to
-     MiSans when the app imports it, see README font section. */
-  --ad-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "MiSans", "Helvetica Neue", Arial, sans-serif;
-  --ad-text-large-title: 2.125rem;
-  --ad-text-title-1: 1.75rem;
-  --ad-text-title-2: 1.375rem;
-  --ad-text-title-3: 1.25rem;
-  --ad-text-headline: 1.0625rem;
-  --ad-text-body: 1.0625rem;
-  --ad-text-callout: 1rem;
-  --ad-text-subhead: 0.9375rem;
-  --ad-text-footnote: 0.8125rem;
-  --ad-text-caption: 0.75rem;
-  --ad-text-caption-2: 0.6875rem;
-  --ad-ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
-  --ad-dur-base: 0.35s;
-  --ad-dur-fast: 0.15s;
-  /* Aliases used by the foundation batch, mapped onto the scale above. */
-  --ad-space-10: 40px;
-  --ad-space-12: 48px;
-  --ad-text-xs: var(--ad-text-caption);
-  --ad-text-sm: var(--ad-text-footnote);
-  --ad-text-md: var(--ad-text-subhead);
-  --ad-text-lg: var(--ad-text-headline);
-  --ad-leading-xs: 16px;
-  --ad-leading-sm: 20px;
-  --ad-leading-md: 24px;
-  --ad-leading-lg: 24px;
-  --ad-duration: 180ms;
-  --ad-glass-blur: 28px;
-  --ad-glass-saturate: 180%;
-  --ad-layer: 1000;
+  --ad-radius-md: 16px;
+  --ad-radius-lg: 20px;
+  --ad-radius-xl: 28px;
+  --ad-radius-xxl: 34px;
+  --ad-radius-capsule: 1000px;
+  /* Spacing 2XS/XS/S/M/L/XL/2XL/3XL/4XL */
+  --ad-spacing-2xs: 2px;
+  --ad-spacing-xs: 4px;
+  --ad-spacing-s: 8px;
+  --ad-spacing-m: 12px;
+  --ad-spacing-l: 16px;
+  --ad-spacing-xl: 20px;
+  --ad-spacing-2xl: 24px;
+  --ad-spacing-3xl: 32px;
+  --ad-spacing-4xl: 40px;
+  /* Layout */
+  --ad-margin: 20px;
+  --ad-margin-large: 20px;
+  --ad-readable-width: 672px;
+  --ad-sidebar-width: 320px;
+  --ad-tabbar-height: 62px;
+  --ad-toolbar-height: 54px;
+  --ad-navbar-height: 54px;
+  --ad-statusbar-height: 54px;
+  --ad-home-indicator-height: 34px;
+  --ad-keyboard-height: 336px;
+  --ad-sheet-radius: 38px;
+  --ad-alert-width: 270px;
+  --ad-menu-width: 250px;
+  --ad-popover-width: 320px;
+  --ad-touch-target: 44px;
+  --ad-row-height: 52px;
+  --ad-row-height-tall: 68px; /* List Row Tall 读数（第二批） */
+  --ad-separator-height: 0.5px;
+  --ad-icon-size: 24px;
+  --ad-avatar-size: 40px;
+  /* Tab Bar iPhone 变体内边距（第二批读数）：左25 右25 上16 下25 */
+  --ad-tabbar-inset-x: 25px;
+  --ad-tabbar-inset-top: 16px;
+  --ad-tabbar-inset-bottom: 25px;
+
+  /* macOS 27 Sizes 变量 Medium 档读数（figma-27-readings.md）。
+     桌面档组件用这组；未读项（各控件 Large/Small 档、内边距等）待第五批。 */
+  --ad-mac-height: 24px;          /* Global Height */
+  --ad-mac-font-size: 13px;       /* Global Font Size */
+  --ad-mac-radius: 6px;           /* Global Radius（Large/XL Radius 1000） */
+  --ad-mac-radius-large: 1000px;
+  --ad-mac-button-height: 24px;
+  --ad-mac-checkbox-size: 16px;
+  --ad-mac-checkbox-radius: 4px;
+  --ad-mac-colorwell-width: 32px;
+  --ad-mac-colorwell-height: 24px;
+  --ad-mac-combo-height: 24px;
+  --ad-mac-combo-radius: 6px;
+  --ad-mac-combo-inset: 8px;
+  --ad-mac-menu-height: 24px;
+  --ad-mac-popup-inset-left: 12px;
+  --ad-mac-segmented-margins: 10px;
+  --ad-mac-segmented-divider-height: 14px;
+  --ad-mac-slider-knob-width: 20px;
+  --ad-mac-slider-knob-height: 16px;
+  --ad-mac-slider-knob-pressed-width: 25px;
+  --ad-mac-slider-knob-pressed-height: 20px;
+  --ad-mac-stepper-width: 20px;
+  --ad-mac-stepper-radius: 6px;
+  --ad-mac-stepper-font-size: 12px;
+  --ad-mac-toggle-track-width: 54px;
+  --ad-mac-toggle-track-height: 24px;
+  --ad-mac-toggle-knob-width: 32px;
+  --ad-mac-toggle-knob-height: 20px;
+  --ad-mac-toggle-knob-pressed-width: 50px;
+  --ad-mac-toggle-knob-pressed-height: 31px;
+  --ad-mac-field-inset: 8px;
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --ad-bg: #000000;
-  --ad-surface: #1c1c1e;
-  --ad-surface-muted: #2c2c2e;
-  --ad-text: #ffffff;
-  --ad-muted: rgba(235, 235, 245, 0.68);
-  --ad-muted-strong: rgba(235, 235, 245, 0.82);
-  --ad-placeholder: rgba(235, 235, 245, 0.74);
-  --ad-faint: rgba(235, 235, 245, 0.3);
-  --ad-border: rgba(84, 84, 88, 0.6);
-  --ad-fill: rgba(120, 120, 128, 0.24);
-  --ad-fill-strong: rgba(120, 120, 128, 0.36);
-  --ad-separator: rgba(84, 84, 88, 0.45);
-  --ad-grouped-bg: #000000;
-  --ad-accent: #0a84ff;
-  --ad-accent-fill: #0a6edc;
-  --ad-accent-text: #3f9eff;
-  --ad-accent-tint: rgba(10, 132, 255, 0.18);
-  --ad-danger-tint: rgba(255, 69, 58, 0.18);
-  --ad-up-tint: rgba(255, 69, 58, 0.22);
-  --ad-down-tint: rgba(48, 209, 88, 0.22);
-  --ad-warning-tint: rgba(255, 159, 10, 0.22);
-  --ad-switch-on: #30d158;
-  --ad-segmented-track: #2c2c2e;
-  --ad-segmented-thumb: #636366;
-  --ad-toast-bg: rgba(44, 44, 46, 0.92);
-  --ad-toast-text: #ffffff;
-  --ad-toast-muted: rgba(255, 255, 255, 0.84);
-  --ad-toast-action: #8fd0ff;
-  --ad-code-bg: #2c2c2e;
-  --ad-code-text: #f2f2f7;
-  --ad-card-shadow: none;
-  --ad-disabled-fill: rgba(120, 120, 128, 0.24);
-  --ad-disabled-text: rgba(235, 235, 245, 0.62);
-  --ad-up: #ff8a80;
-  --ad-up-fill: #ff453a;
-  --ad-up-strong: #c91f16;
-  --ad-down: #5ee07a;
-  --ad-down-fill: #30d158;
-  --ad-down-strong: #1e7e34;
-  --ad-warning: #ffb340;
-  --ad-warning-strong: #8a4a00;
-  --ad-warning-fill: #ff9f0a;
-  --ad-danger: #ff8a80;
-  --ad-gold: #ffd60a;
-  --ad-silver: #aeaeb2;
-  --ad-glass-bg: linear-gradient(180deg, rgba(44, 44, 46, 0.42), rgba(28, 28, 30, 0.3));
-  --ad-glass-border: rgba(255, 255, 255, 0.18);
-  --ad-glass-highlight: rgba(255, 255, 255, 0.22);
-  --ad-glass-edge-dark: rgba(0, 0, 0, 0.4);
-  --ad-glass-selected: linear-gradient(180deg, rgba(10, 132, 255, 0.32), rgba(10, 132, 255, 0.2));
-  --ad-search-bg: #1c1c1e;
-  --ad-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+/* Dark appearance (Figma Colors, Dark mode) */
+[data-ad-appearance="dark"] {
+  --ad-red: #ff4245;
+  --ad-orange: #ff9230;
+  --ad-yellow: #ffd600;
+  --ad-green: #30d158;
+  --ad-mint: #00dac3;
+  --ad-teal: #00d2e0;
+  --ad-cyan: #3cd3fe;
+  --ad-blue: #0091ff;
+  --ad-indigo: #6d7cff;
+  --ad-purple: #db34f2;
+  --ad-pink: #ff375f;
+  --ad-brown: #b78a66;
+
+  --ad-gray: #8e8e93;
+  --ad-gray2: #636366;
+  --ad-gray3: #48484a;
+  --ad-gray4: #3a3a3c;
+  --ad-gray5: #2c2c2e;
+  --ad-gray6: #1c1c1e;
+
+  --ad-label: #ffffff;
+  --ad-secondary-label: #ebebf599;
+  --ad-tertiary-label: #ebebf54d;
+  --ad-quaternary-label: #ebebf52e;
+  --ad-placeholder: var(--ad-tertiary-label); /* 待读 */
+
+  --ad-separator: #54545899;
+  --ad-opaque-separator: #38383a;
+
+  --ad-fill: #7878805c;
+  --ad-secondary-fill: #78788052;
+  --ad-tertiary-fill: #7676803d;
+  --ad-quaternary-fill: #7676802e;
+
+  --ad-background: #000000;
+  --ad-secondary-background: #1c1c1e;
+  --ad-tertiary-background: #2c2c2e;
+
+  --ad-grouped-background: #000000;
+  --ad-secondary-grouped-background: #1c1c1e;
+  --ad-tertiary-grouped-background: #2c2c2e;
+
+  --ad-buttons-tinted: #0091ff33;
+  --ad-toggle-knob: #ffffff;
+    --ad-sidebar-selection: #ffffff1a;
+  --ad-sidebar-icon: #0091ff;
+  --ad-glass-regular: rgb(40 40 42 / 0.72);
+  --ad-glass-clear: rgb(30 30 32 / 0.28);
+  --ad-glass-border: rgb(255 255 255 / 0.22);
+  --ad-glass-highlight: rgb(255 255 255 / 0.28);
+  --ad-glass-shadow: 0 8px 32px rgb(0 0 0 / 0.5), 0 1px 4px rgb(0 0 0 / 0.4);
+  --ad-material-ultra-thin: rgb(28 28 30 / 0.44);
+  --ad-material-thin: rgb(28 28 30 / 0.6);
+  --ad-material-regular: rgb(30 30 32 / 0.78);
+  --ad-material-thick: rgb(30 30 32 / 0.92);
+  --ad-scrim: rgb(0 0 0 / 0.5);
 }
 
-@media (prefers-reduced-transparency: reduce) {
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] {
+    --ad-red: #ff4245;
+    --ad-orange: #ff9230;
+    --ad-yellow: #ffd600;
+    --ad-green: #30d158;
+    --ad-mint: #00dac3;
+    --ad-teal: #00d2e0;
+    --ad-cyan: #3cd3fe;
+    --ad-blue: #0091ff;
+    --ad-indigo: #6d7cff;
+    --ad-purple: #db34f2;
+    --ad-pink: #ff375f;
+    --ad-brown: #b78a66;
+    --ad-gray2: #636366;
+    --ad-gray3: #48484a;
+    --ad-gray4: #3a3a3c;
+    --ad-gray5: #2c2c2e;
+    --ad-gray6: #1c1c1e;
+    --ad-label: #ffffff;
+    --ad-secondary-label: #ebebf599;
+    --ad-tertiary-label: #ebebf54d;
+    --ad-quaternary-label: #ebebf52e;
+    --ad-placeholder: var(--ad-tertiary-label); /* 待读 */
+    --ad-separator: #54545899;
+    --ad-opaque-separator: #38383a;
+    --ad-fill: #7878805c;
+    --ad-secondary-fill: #78788052;
+    --ad-tertiary-fill: #7676803d;
+    --ad-quaternary-fill: #7676802e;
+    --ad-background: #000000;
+    --ad-secondary-background: #1c1c1e;
+    --ad-tertiary-background: #2c2c2e;
+    --ad-grouped-background: #000000;
+    --ad-secondary-grouped-background: #1c1c1e;
+    --ad-tertiary-grouped-background: #2c2c2e;
+    --ad-buttons-tinted: #0091ff33;
+  --ad-toggle-knob: #ffffff;
+    --ad-sidebar-selection: #ffffff1a;
+  --ad-sidebar-icon: #0091ff;
+  --ad-glass-regular: rgb(40 40 42 / 0.72);
+    --ad-glass-clear: rgb(30 30 32 / 0.28);
+    --ad-glass-border: rgb(255 255 255 / 0.22);
+    --ad-glass-highlight: rgb(255 255 255 / 0.28);
+    --ad-material-ultra-thin: rgb(28 28 30 / 0.44);
+    --ad-material-thin: rgb(28 28 30 / 0.6);
+    --ad-material-regular: rgb(30 30 32 / 0.78);
+    --ad-material-thick: rgb(30 30 32 / 0.92);
+    --ad-scrim: rgb(0 0 0 / 0.5);
+  }
+}
+
+/* Increased contrast — 待读: IC-Light/IC-Dark values not yet transcribed
+   from the 27 kit; no guessed values shipped. */
+[data-ad-contrast="increased"] {
+}
+
+/* Dimensions iPad values (Figma 27 Dimensions, iPad column):
+   Margin 28, Radius XXL 38, Status Bar 24, Home Indicator 20,
+   Keyboard 378. Desktop/macOS sizes pending macOS readings. */
+@media (min-width: 768px) {
   :root {
-    --ad-glass-bg: var(--ad-surface);
-    --ad-glass-selected: var(--ad-accent-tint);
+    --ad-margin: 28px;
+    --ad-margin-large: 28px;
+    --ad-radius-xxl: 38px;
+    --ad-statusbar-height: 24px;
+    --ad-home-indicator-height: 20px;
+    --ad-keyboard-height: 378px;
   }
 }

@@ -1,0 +1,186 @@
+/* TabBar — iOS 27 floating Liquid Glass capsule; height 62 is the
+   Dimensions Tab Bar Height reading, side margin is Layout Margin.
+   Single capsule geometry not yet read (待读). */
+
+.ad-tabbar {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin: var(--ad-tabbar-inset-top) var(--ad-tabbar-inset-x) calc(var(--ad-tabbar-inset-bottom) + env(safe-area-inset-bottom, 0px)); /* iPhone 变体内边距 25/16/25 读数 */
+}
+
+.ad-tabbar-capsule {
+  flex: 1 1 auto;
+  display: flex;
+  height: var(--ad-tabbar-height);
+  padding: 4px;
+  border-radius: var(--ad-radius-capsule);
+}
+
+.ad-tabbar-minimized .ad-tabbar-capsule {
+  flex: 0 1 auto;
+}
+
+.ad-tabbar-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font-family: var(--ad-font);
+  color: var(--ad-secondary-label);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ad-tabbar-minimized .ad-tabbar-tab {
+  flex: 0 1 auto;
+}
+
+.ad-tabbar-tab:focus-visible,
+.ad-tabbar-search:focus-visible {
+  outline: 2px solid var(--ad-tint);
+  outline-offset: 2px;
+}
+
+/* Inset selected capsule: tint at 12% over the glass. */
+.ad-tabbar-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  height: 100%;
+  padding: 0 4px;
+  border-radius: 20px;
+  transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+.ad-tabbar-tab:active .ad-tabbar-pill {
+  transform: scale(0.94);
+}
+
+.ad-tabbar-tab-selected {
+  color: var(--ad-tint);
+}
+
+.ad-tabbar-tab-selected .ad-tabbar-pill {
+  background: var(--ad-tertiary-fill);
+  background: color-mix(in srgb, var(--ad-tint) 12%, transparent);
+}
+
+.ad-tabbar-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  line-height: 0;
+}
+
+.ad-tabbar-icon svg {
+  width: var(--ad-icon-size);
+  height: var(--ad-icon-size);
+}
+
+.ad-tabbar-label {
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.ad-tabbar-tab-selected .ad-tabbar-label {
+  font-weight: 600;
+}
+
+/* Badge: red pill, white 11pt text, pinned to the icon's top-right. */
+.ad-tabbar-badge {
+  position: absolute;
+  top: -4px;
+  left: calc(50% + 6px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--ad-radius-capsule);
+  background: var(--ad-red);
+  color: var(--ad-on-tint);
+  font-size: 11px;
+  line-height: 18px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Minimized: selected tab only, icon and label side by side. */
+.ad-tabbar-minimized .ad-tabbar-pill {
+  flex-direction: row;
+  gap: 7px;
+  padding: 0 18px;
+  border-radius: 28px;
+}
+
+.ad-tabbar-minimized .ad-tabbar-label {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.24px;
+}
+
+/* Separate circular search button, same height as the capsule. */
+.ad-tabbar-search {
+  flex: 0 0 auto;
+  width: var(--ad-tabbar-height);
+  height: var(--ad-tabbar-height);
+  appearance: none;
+  padding: 4px;
+  margin: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  font-family: var(--ad-font);
+  color: var(--ad-label);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ad-tabbar-search-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+.ad-tabbar-search:active .ad-tabbar-search-pill {
+  transform: scale(0.92);
+}
+
+.ad-tabbar-search-selected {
+  color: var(--ad-tint);
+}
+
+.ad-tabbar-search-selected .ad-tabbar-search-pill {
+  background: var(--ad-tertiary-fill);
+  background: color-mix(in srgb, var(--ad-tint) 12%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-tabbar-pill,
+  .ad-tabbar-search-pill {
+    transition: none;
+  }
+}
+
+/* Responsive: floating tab bar caps width and centers on iPad;
+   on desktop it can sit as a centered floating bar (use Sidebar for
+   the full sidebar form factor). */
+@media (min-width: 768px) {
+  .ad-tabbar { max-width: 560px; margin-inline: auto; }
+}

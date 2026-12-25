@@ -1,0 +1,89 @@
+/* Slider — iOS 26 滑杆：6 高轨道、28 白滑块，触控区高 44。
+   轨道左右各内缩 14（滑块半径），滑块中心行程与值一一对应。 */
+.ad-slider {
+  --ad-slider-tint: var(--ad-tint);
+  position: relative;
+  height: var(--ad-touch-target);
+  width: 100%;
+  max-width: 100%;
+  min-width: min(120px, 100%);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ad-slider__track {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 50%;
+  height: 6px;
+  transform: translateY(-50%);
+  border-radius: var(--ad-radius-capsule);
+  background: var(--ad-gray5);
+  overflow: hidden;
+}
+
+.ad-slider__fill {
+  height: 100%;
+  border-radius: var(--ad-radius-capsule);
+  background: var(--ad-slider-tint);
+}
+
+.ad-slider__thumb {
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ad-on-tint);
+  box-shadow:
+    0 3px 8px color-mix(in srgb, var(--ad-label) 15%, transparent),
+    0 0 0 0.5px color-mix(in srgb, var(--ad-label) 4%, transparent);
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s cubic-bezier(0.32, 0.72, 0, 1);
+  pointer-events: none;
+}
+
+/* 拖动时滑块放大 1.15 */
+.ad-slider--dragging .ad-slider__thumb {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.ad-slider:focus-visible {
+  outline: 2px solid var(--ad-slider-tint);
+  outline-offset: 2px;
+  border-radius: var(--ad-radius-sm);
+}
+
+.ad-slider--disabled {
+  cursor: default;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* 桌面 hover：滑块微放大（拖动时 1.15 优先） */
+@media (hover: hover) {
+  .ad-slider:hover:not(.ad-slider--dragging):not(.ad-slider--disabled)
+    .ad-slider__thumb {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+/* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
+Slider Knob 20×16、按下 25×20；容器高 Global 24。轨道高未读，保持现值待第五批。 */
+@media (min-width: 1024px) {
+  .ad-slider { height: var(--ad-mac-height); }
+  .ad-slider__track { left: 10px; right: 10px; }
+  .ad-slider__thumb { width: var(--ad-mac-slider-knob-width); height: var(--ad-mac-slider-knob-height); border-radius: var(--ad-radius-capsule); }
+  .ad-slider--dragging .ad-slider__thumb { width: var(--ad-mac-slider-knob-pressed-width); height: var(--ad-mac-slider-knob-pressed-height); transform: translate(-50%, -50%); }
+  .ad-slider:hover:not(.ad-slider--dragging):not(.ad-slider--disabled) .ad-slider__thumb { transform: translate(-50%, -50%); }
+}
+@container (min-width: 1024px) {
+  .ad-slider { height: var(--ad-mac-height); }
+  .ad-slider__track { left: 10px; right: 10px; }
+  .ad-slider__thumb { width: var(--ad-mac-slider-knob-width); height: var(--ad-mac-slider-knob-height); border-radius: var(--ad-radius-capsule); }
+  .ad-slider--dragging .ad-slider__thumb { width: var(--ad-mac-slider-knob-pressed-width); height: var(--ad-mac-slider-knob-pressed-height); transform: translate(-50%, -50%); }
+}

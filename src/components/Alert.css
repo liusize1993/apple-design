@@ -1,0 +1,99 @@
+/* Alert — iOS 27: width 270 (Dimensions Alert Width reading), radius 待读,
+   Liquid Glass regular (.ad-glass). */
+.ad-alert-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--ad-scrim);
+  animation: ad-alert-fade 0.25s ease-out;
+}
+
+.ad-alert {
+  width: min(var(--ad-alert-width), 100%);
+  border-radius: 26px;
+  overflow: hidden;
+  color: var(--ad-label);
+  animation: ad-alert-in 0.3s cubic-bezier(0.32, 0.72, 0.35, 1);
+}
+
+.ad-alert-text {
+  padding: 20px 16px 18px;
+  text-align: center;
+}
+
+.ad-alert-title {
+  font: 600 17px/22px var(--ad-font);
+  letter-spacing: -0.43px;
+}
+
+.ad-alert-message {
+  margin-top: 4px;
+  font: 400 13px/18px var(--ad-font);
+  letter-spacing: -0.08px;
+  color: var(--ad-secondary-label);
+}
+
+.ad-alert-actions {
+  display: flex;
+  flex-direction: column;
+  border-top: 0.5px solid var(--ad-separator);
+}
+
+.ad-alert-actions-row {
+  flex-direction: row;
+}
+
+.ad-alert-button {
+  flex: 1;
+  min-height: 48px; /* _Buttons 变体 86x48 读数 */
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  font: 400 17px/22px var(--ad-font);
+  letter-spacing: -0.43px;
+  color: var(--ad-tint);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hairlines between stacked buttons / between the side-by-side pair. */
+.ad-alert-actions:not(.ad-alert-actions-row) .ad-alert-button + .ad-alert-button {
+  border-top: 0.5px solid var(--ad-separator);
+}
+
+.ad-alert-actions-row .ad-alert-button + .ad-alert-button {
+  border-left: 0.5px solid var(--ad-separator);
+}
+
+.ad-alert-button:active {
+  background: var(--ad-fill);
+}
+
+.ad-alert-button-emphasis {
+  font-weight: 600;
+}
+
+.ad-alert-button-destructive {
+  color: var(--ad-red);
+}
+
+@keyframes ad-alert-fade {
+  from { opacity: 0; }
+}
+
+@keyframes ad-alert-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-alert-scrim,
+  .ad-alert {
+    animation: none;
+  }
+}

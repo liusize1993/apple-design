@@ -1,0 +1,73 @@
+/**
+ * Base layer: font, text styles, Liquid Glass material utilities.
+ * Components import their own CSS; this file is pulled in by index.ts.
+ */
+@import "./tokens.css";
+
+.ad-root,
+[class^="ad-"],
+[class*=" ad-"] {
+  box-sizing: border-box;
+  font-family: var(--ad-font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Text styles (Figma Text Styles and Dynamic Type, Large size) */
+.ad-large-title { font: var(--ad-text-large-title); letter-spacing: 0.4px; color: var(--ad-label); }
+.ad-title1 { font: var(--ad-text-title1); letter-spacing: 0.38px; color: var(--ad-label); }
+.ad-title2 { font: var(--ad-text-title2); letter-spacing: -0.26px; color: var(--ad-label); }
+.ad-title3 { font: var(--ad-text-title3); letter-spacing: -0.45px; color: var(--ad-label); }
+.ad-headline { font: var(--ad-text-headline); letter-spacing: -0.43px; color: var(--ad-label); }
+.ad-body { font: var(--ad-text-body); letter-spacing: -0.43px; color: var(--ad-label); }
+.ad-callout { font: var(--ad-text-callout); letter-spacing: -0.32px; color: var(--ad-label); }
+.ad-subhead { font: var(--ad-text-subhead); letter-spacing: -0.24px; color: var(--ad-label); }
+.ad-footnote { font: var(--ad-text-footnote); letter-spacing: -0.08px; color: var(--ad-secondary-label); }
+.ad-caption1 { font: var(--ad-text-caption1); color: var(--ad-secondary-label); }
+.ad-caption2 { font: var(--ad-text-caption2); letter-spacing: 0.06px; color: var(--ad-secondary-label); }
+
+/**
+ * Liquid Glass — regular variant. Functional layer only (bars, floating
+ * controls, sheets, popovers, menus). Refraction is approximated with
+ * backdrop blur + saturation, a bright top highlight and a hairline border.
+ */
+.ad-glass {
+  background: var(--ad-glass-regular);
+  -webkit-backdrop-filter: blur(var(--ad-material-blur)) saturate(180%);
+  backdrop-filter: blur(var(--ad-material-blur)) saturate(180%);
+  border: 0.5px solid var(--ad-glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--ad-glass-highlight),
+    inset 0 -1px 0 rgb(0 0 0 / 0.04),
+    var(--ad-glass-shadow);
+}
+
+/* Liquid Glass — clear variant, for media-rich backgrounds only. */
+.ad-glass-clear {
+  background: var(--ad-glass-clear);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  border: 0.5px solid var(--ad-glass-border);
+  box-shadow: inset 0 1px 0 var(--ad-glass-highlight), var(--ad-glass-shadow);
+}
+
+/* Standard materials, content-layer separation. */
+.ad-material-ultra-thin { background: var(--ad-material-ultra-thin); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+.ad-material-thin { background: var(--ad-material-thin); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+.ad-material-regular { background: var(--ad-material-regular); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); }
+.ad-material-thick { background: var(--ad-material-thick); -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .ad-glass, .ad-glass-clear,
+  .ad-material-ultra-thin, .ad-material-thin,
+  .ad-material-regular, .ad-material-thick {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--ad-secondary-grouped-background);
+  }
+}
+
+/* Responsive: wrap a region in .ad-container and components inside adapt
+   to the container width, not just the viewport. Breakpoints follow
+   iPhone (<768), iPad (768-1023), desktop (>=1024) form factors. */
+.ad-container { container-type: inline-size; }

@@ -1,0 +1,68 @@
+/* Popover — iOS 27: width 320 (Dimensions Popover Width reading, tsx
+   default), glass card radius 待读, arrow toward the anchor. */
+.ad-popover-trigger {
+  display: inline-flex;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ad-popover-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+}
+
+.ad-popover {
+  position: fixed;
+  max-width: calc(100vw - 16px);
+  border-radius: 20px;
+  color: var(--ad-label);
+  transform-origin: top center;
+  animation: ad-popover-in 0.25s cubic-bezier(0.32, 0.72, 0.35, 1);
+}
+
+.ad-popover-above {
+  transform-origin: bottom center;
+}
+
+.ad-popover-content {
+  padding: 16px;
+  font: var(--ad-text-body);
+  letter-spacing: -0.43px;
+}
+
+/* Arrow: rotated square sharing the glass fill, pointing up by default. */
+.ad-popover-arrow {
+  position: absolute;
+  top: -7px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  background: var(--ad-glass-regular);
+  border-top: 0.5px solid var(--ad-glass-border);
+  border-left: 0.5px solid var(--ad-glass-border);
+  border-top-left-radius: 3px;
+  transform: rotate(45deg);
+}
+
+.ad-popover-above .ad-popover-arrow {
+  top: auto;
+  bottom: -7px;
+  border: 0;
+  border-bottom: 0.5px solid var(--ad-glass-border);
+  border-right: 0.5px solid var(--ad-glass-border);
+  border-bottom-right-radius: 3px;
+}
+
+@keyframes ad-popover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-popover {
+    animation: none;
+  }
+}

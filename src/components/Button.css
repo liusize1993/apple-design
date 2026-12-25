@@ -1,0 +1,184 @@
+/* Button — iOS 27 胶囊按钮（Liquid Glass Text 读数：Large 高50 内边距20/16、
+   Medium 高34 内边距12/8、Small 高28 内边距10/5、圆角全胶囊、gap 4；
+   字号字重未读，现有字号为待读占位）。颜色全部走 tokens 变量，tint 可由
+   --ad-button-tint（tint prop / destructive）覆盖，默认 --ad-tint。 */
+.ad-button {
+  --ad-button-tint: var(--ad-tint);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  border: none;
+  border-radius: var(--ad-radius-capsule);
+  font-family: var(--ad-font);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.15s ease;
+}
+
+/* 触控区扩展：视觉高度不足 44 时上下撑满（small 28→44，regular 34→44） */
+.ad-button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--ad-touch-target);
+  transform: translateY(-50%);
+}
+
+/* 尺寸 */
+.ad-button--small {
+  height: 28px;
+  padding: 5px 10px;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: -0.24px;
+  gap: 4px;
+}
+.ad-button--regular {
+  height: 34px;
+  padding: 8px 12px;
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.43px;
+}
+.ad-button--large {
+  height: 50px;
+  padding: 16px 20px;
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.43px;
+  gap: 4px;
+}
+
+.ad-button--full-width {
+  display: flex;
+  width: 100%;
+}
+
+/* 纯图标：正圆 */
+.ad-button--icon-only {
+  padding: 0;
+  aspect-ratio: 1;
+}
+
+/* 样式变体 */
+.ad-button--prominent {
+  background: var(--ad-button-tint);
+  color: var(--ad-on-tint);
+}
+.ad-button--tinted {
+  background: color-mix(in srgb, var(--ad-button-tint) 12%, transparent);
+  color: var(--ad-button-tint);
+}
+.ad-button--gray {
+  background: var(--ad-tertiary-fill);
+  color: var(--ad-label);
+}
+/* gray + destructive：底不变，字变红（--ad-button-tint 已被换成红） */
+.ad-button--gray[style*="--ad-button-tint"] {
+  color: var(--ad-button-tint);
+}
+.ad-button--plain {
+  background: transparent;
+  color: var(--ad-button-tint);
+  font-weight: 400;
+}
+/* glass 底色/模糊/描边来自 base.css 的 .ad-glass，这里只定文字色 */
+.ad-button--glass {
+  color: var(--ad-label);
+}
+/* glass + tint：tint 半透明底、白字，保留玻璃模糊与高光 */
+.ad-button.ad-button--glass-tinted {
+  background: color-mix(in srgb, var(--ad-button-tint) 75%, transparent);
+  color: var(--ad-on-tint);
+}
+
+/* 按压：opacity 0.6，不缩放 */
+.ad-button:active:not(:disabled) {
+  opacity: 0.6;
+}
+
+.ad-button:focus-visible {
+  outline: 2px solid var(--ad-button-tint);
+  outline-offset: 2px;
+}
+
+/* 禁用：实心/灰底退成灰底 + 三级字色，其余只降字色 */
+.ad-button:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+.ad-button--prominent:disabled,
+.ad-button--gray:disabled {
+  background: var(--ad-tertiary-fill);
+  color: var(--ad-tertiary-label);
+}
+.ad-button--tinted:disabled {
+  background: var(--ad-quaternary-fill);
+  color: var(--ad-tertiary-label);
+}
+.ad-button--plain:disabled {
+  color: var(--ad-tertiary-label);
+}
+.ad-button--glass:disabled {
+  opacity: 0.5;
+}
+
+.ad-button__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  font-size: 1.05em;
+  line-height: 0;
+}
+.ad-button__icon svg {
+  width: 1.05em;
+  height: 1.05em;
+}
+.ad-button__label {
+  display: inline-block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 响应式：窄容器（卡片/手机）收 padding 防溢出，文字省略；
+   桌面 hover 微降透明度。高度/字号三档一致（iOS 触控规格）。 */
+@container (max-width: 280px) {
+  .ad-button--regular {
+    padding: 0 12px;
+  }
+  .ad-button--large {
+    padding: 0 16px;
+  }
+}
+@media (hover: hover) {
+  .ad-button:hover:not(:disabled):not(:active) {
+    opacity: 0.85;
+  }
+}
+
+/* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
+Button 高24 字号13、Global Radius 6；Large Radius 1000 故 large 保持胶囊。
+   Small/Large 高度与内边距未读，待第五批，保持 iOS 值。 */
+@media (min-width: 1024px) {
+  .ad-button--regular { height: var(--ad-mac-button-height); border-radius: var(--ad-mac-radius); font-size: var(--ad-mac-font-size); line-height: 18px; padding: 0 12px; }
+  .ad-button--regular.ad-button--icon-only { padding: 0; }
+  .ad-button::after { height: 100%; }
+}
+@container (min-width: 1024px) {
+  .ad-button--regular { height: var(--ad-mac-button-height); border-radius: var(--ad-mac-radius); font-size: var(--ad-mac-font-size); line-height: 18px; padding: 0 12px; }
+  .ad-button--regular.ad-button--icon-only { padding: 0; }
+  .ad-button::after { height: 100%; }
+}

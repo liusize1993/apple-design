@@ -1,0 +1,165 @@
+/* SegmentedControl — iOS 27 读数：Large 高50、Small 高32、圆角100、
+   填充 Fills/Tertiary。字号未读，现有字号为待读占位。 */
+.ad-segmented {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  max-width: 100%;
+  height: 32px;
+  padding: 2px;
+  border-radius: var(--ad-radius-capsule);
+  background: var(--ad-tertiary-fill);
+  font-family: var(--ad-font);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ad-segmented__thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  border-radius: var(--ad-radius-capsule);
+  background: var(--ad-background);
+  box-shadow:
+    0 3px 8px color-mix(in srgb, var(--ad-label) 12%, transparent),
+    0 0 0 0.5px color-mix(in srgb, var(--ad-label) 4%, transparent);
+  transition:
+    transform 0.28s cubic-bezier(0.32, 0.72, 0, 1),
+    width 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* 深色下选中滑块为灰（iOS 深色 segmented 选中段），不是纯黑底色 */
+[data-ad-appearance="dark"] .ad-segmented__thumb {
+  background: var(--ad-gray2);
+}
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-segmented__thumb {
+    background: var(--ad-gray2);
+  }
+}
+
+.ad-segmented__segment {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--ad-radius-capsule);
+  background: transparent;
+  font-family: var(--ad-font);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: -0.08px;
+  color: var(--ad-secondary-label);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+/* 段间发丝分隔线（选中段及其右侧一段不显示） */
+.ad-segmented__segment:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.5px;
+  height: 16px;
+  transform: translateY(-50%);
+  background: var(--ad-separator);
+  transition: opacity 0.2s ease;
+}
+.ad-segmented__segment--no-divider::before {
+  opacity: 0;
+}
+
+/* 每段触控区上下撑到 44（轨高 32，上下各扩 6） */
+.ad-segmented__segment::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -8px;
+  bottom: -8px;
+}
+
+.ad-segmented__segment--selected {
+  font-weight: 600;
+  color: var(--ad-label);
+}
+
+.ad-segmented__segment:active:not(:disabled) {
+  opacity: 0.6;
+}
+
+.ad-segmented__segment:focus-visible {
+  outline: 2px solid var(--ad-tint);
+  outline-offset: -2px;
+}
+
+.ad-segmented--large {
+  height: 50px;
+}
+
+.ad-segmented--disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.ad-segmented__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 0;
+}
+.ad-segmented__icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* 窄容器：文字可压缩省略，图标先让位 */
+.ad-segmented__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@container (max-width: 360px) {
+  .ad-segmented__segment {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .ad-segmented__icon {
+    display: none;
+  }
+}
+@media (hover: hover) {
+  .ad-segmented__segment:hover:not(:disabled):not(.ad-segmented__segment--selected) {
+    background: var(--ad-quaternary-fill);
+  }
+}
+
+/* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
+Global 高24 字号13 圆角6、Segmented Margins 10、分隔高14。Large 档未读，保持 iOS 值待第五批。 */
+@media (min-width: 1024px) {
+  .ad-segmented:not(.ad-segmented--large) { height: var(--ad-mac-height); border-radius: var(--ad-mac-radius); }
+  .ad-segmented:not(.ad-segmented--large) .ad-segmented__thumb { border-radius: 4px; }
+  .ad-segmented__segment { padding: 0 var(--ad-mac-segmented-margins); font-size: var(--ad-mac-font-size); }
+  .ad-segmented__segment:not(:first-child)::before { height: var(--ad-mac-segmented-divider-height); }
+  .ad-segmented__segment::after { top: 0; bottom: 0; }
+}
+@container (min-width: 1024px) {
+  .ad-segmented:not(.ad-segmented--large) { height: var(--ad-mac-height); border-radius: var(--ad-mac-radius); }
+  .ad-segmented:not(.ad-segmented--large) .ad-segmented__thumb { border-radius: 4px; }
+  .ad-segmented__segment { padding: 0 var(--ad-mac-segmented-margins); font-size: var(--ad-mac-font-size); }
+  .ad-segmented__segment:not(:first-child)::before { height: var(--ad-mac-segmented-divider-height); }
+  .ad-segmented__segment::after { top: 0; bottom: 0; }
+}

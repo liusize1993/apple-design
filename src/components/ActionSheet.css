@@ -1,0 +1,109 @@
+/* ActionSheet — iOS 26: floating glass cards, 8pt inset, radius 26. */
+.ad-actionsheet-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--ad-scrim);
+  animation: ad-actionsheet-fade 0.25s ease-out;
+}
+
+.ad-actionsheet {
+  width: min(430px, 100%);
+  margin: 8px;
+  margin-bottom: max(8px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: ad-actionsheet-in 0.35s cubic-bezier(0.32, 0.72, 0.35, 1);
+}
+
+.ad-actionsheet-card {
+  border-radius: 26px;
+  overflow: hidden;
+  color: var(--ad-label);
+}
+
+.ad-actionsheet-header {
+  padding: 14px 16px 12px;
+  text-align: center;
+}
+
+.ad-actionsheet-title {
+  font: 600 13px/18px var(--ad-font);
+  letter-spacing: -0.08px;
+  color: var(--ad-secondary-label);
+}
+
+.ad-actionsheet-message {
+  font: 400 13px/18px var(--ad-font);
+  letter-spacing: -0.08px;
+  color: var(--ad-secondary-label);
+}
+
+.ad-actionsheet-row {
+  display: block;
+  width: 100%;
+  min-height: 57px;
+  padding: 10px 16px;
+  border: 0;
+  background: transparent;
+  font: 400 20px/25px var(--ad-font);
+  letter-spacing: -0.45px;
+  color: var(--ad-tint);
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hairline above every row (header and sibling rows alike). */
+.ad-actionsheet-header + .ad-actionsheet-row,
+.ad-actionsheet-row + .ad-actionsheet-row {
+  border-top: 0.5px solid var(--ad-separator);
+}
+
+.ad-actionsheet-row:active,
+.ad-actionsheet-cancel:active {
+  background: var(--ad-fill);
+}
+
+.ad-actionsheet-row-emphasis {
+  font-weight: 600;
+}
+
+.ad-actionsheet-row-destructive {
+  color: var(--ad-red);
+}
+
+.ad-actionsheet-cancel {
+  min-height: 57px;
+  padding: 10px 16px;
+  font: 600 20px/25px var(--ad-font);
+  letter-spacing: -0.45px;
+  color: var(--ad-tint);
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes ad-actionsheet-fade {
+  from { opacity: 0; }
+}
+
+@keyframes ad-actionsheet-in {
+  from { transform: translateY(calc(100% + 16px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-actionsheet-scrim,
+  .ad-actionsheet {
+    animation: none;
+  }
+}
+
+/* Responsive: action sheet caps and centers on wide screens. */
+@media (min-width: 768px) {
+  .ad-actionsheet { width: min(430px, calc(100% - 16px)); margin-inline: auto; }
+}
