@@ -1,1 +1,1 @@
-{"compilerOptions":{"declaration":true,"emitDeclarationOnly":true,"noEmit":false,"outDir":"dist-lib/types","rootDir":"src"},"extends":"./tsconfig.json","include":["src"]}
+{"compilerOptions":{"declaration":true,"emitDeclarationOnly":true,"noEmit":false,"outDir":"dist-lib/types","rootDir":"src"},"exclude":["src/controls.tsx","src/market.tsx","src/overlay.tsx","src/shell.tsx","src/table.tsx","src/types.ts","src/foundation"],"extends":"./tsconfig.json","include":["src"]}

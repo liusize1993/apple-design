@@ -70,9 +70,16 @@ layer; opt in with `data-ad-appearance="dark"`, or
 The font stack puts SF Pro and PingFang SC first, so Apple
 devices render natively. The library bundles no font files.
 
+## Versioning
+
+The package version follows the Apple design generation:
+27.0.0 targets iOS/iPadOS 27 and macOS 27. Patch releases use
+27.0.1, minor releases use 27.1.0, and the next Apple generation
+will use 28.0.0.
+
 ## Changelog
 
-0.3.0: ground-up rebuild. All previous components were removed
+27.0.0: ground-up rebuild. All previous components were removed
 and rebuilt 1:1 from the Figma iOS/iPadOS 27 and macOS 27 UI
 Kits, React 19 only. This is a breaking release: names and props
 from 0.2.0 do not carry over.
