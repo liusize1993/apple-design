@@ -1,5 +1,5 @@
 /* List / ListSection / ListRow — iOS 27 Settings list. Row height 52,
-   separator 0.5, margin and readable width from Dimensions readings;
+   separator 左内缩20（解锁读数 Separator Light 370×1 左内缩20 描边 #E6E6E6 1px；与 Dimensions Separator 0.5 冲突保留，线高仍 0.5、色走 separator token），margin/readable width from Dimensions;
    card radius and icon square 待读占位。 */
 
 .ad-list {
@@ -93,7 +93,7 @@
 .ad-list-row::after {
   content: "";
   position: absolute;
-  left: 16px;
+  left: 20px; /* Separator 左内缩20 解锁读数 */
   right: 0;
   bottom: 0;
   height: var(--ad-separator-height);

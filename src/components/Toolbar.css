@@ -119,3 +119,11 @@
 @media (min-width: 768px) {
   .ad-toolbar { max-width: var(--ad-readable-width); margin-inline: auto; }
 }
+
+/* 桌面档：macOS 解锁读数 Toolbar 高52，内边距上8右8下8左18。 */
+@media (min-width: 1024px) {
+  .ad-toolbar { min-height: var(--ad-mac-toolbar-height); padding: var(--ad-mac-toolbar-padding); margin-inline: 0; justify-content: flex-start; }
+}
+@container (min-width: 1024px) {
+  .ad-toolbar { min-height: var(--ad-mac-toolbar-height); padding: var(--ad-mac-toolbar-padding); margin-inline: 0; justify-content: flex-start; }
+}

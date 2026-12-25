@@ -125,12 +125,13 @@ Menu 高24 字号13。菜单圆角与内边距未读，待第五批。 */
   .ad-menu-item { min-height: var(--ad-mac-menu-height); padding: 0 12px; font-size: var(--ad-mac-font-size); line-height: 18px; }
 }
 
-/* macOS 逐页读数：Menu Medium 宽244 内边距12/5（桌面档）。圆角锁定读不到保留。 */
+/* macOS 读数：Menu Medium 宽244 内边距12/5，解锁阴影 bottom 0/8/48
+   黑25% 加边线 #DBDBDB（线宽未读，暂 0.5）。圆角未读保留。 */
 @media (min-width: 1024px) {
-  .ad-menu { width: min(var(--ad-mac-menu-width), calc(100vw - 16px)); padding: var(--ad-mac-menu-inset-y) 0; }
+  .ad-menu { width: min(var(--ad-mac-menu-width), calc(100vw - 16px)); padding: var(--ad-mac-menu-inset-y) 0; border: 0.5px solid var(--ad-mac-menu-border); box-shadow: var(--ad-mac-shadow-menu); }
   .ad-menu-item { padding: 0 var(--ad-mac-menu-inset-x); }
 }
 @container (min-width: 1024px) {
-  .ad-menu { width: min(var(--ad-mac-menu-width), 100%); padding: var(--ad-mac-menu-inset-y) 0; }
+  .ad-menu { width: min(var(--ad-mac-menu-width), 100%); padding: var(--ad-mac-menu-inset-y) 0; border: 0.5px solid var(--ad-mac-menu-border); box-shadow: var(--ad-mac-shadow-menu); }
   .ad-menu-item { padding: 0 var(--ad-mac-menu-inset-x); }
 }

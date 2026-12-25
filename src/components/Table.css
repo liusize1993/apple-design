@@ -7,7 +7,7 @@
 }
 .ad-table th {
   text-align: left; font-weight: 600; color: var(--ad-secondary-label);
-  height: 28px; padding: 0 10px; border-bottom: 0.5px solid var(--ad-separator);
+  height: var(--ad-mac-table-header-height); padding: 0 10px; border-bottom: 0.5px solid var(--ad-separator);
   background: var(--ad-material-regular); white-space: nowrap;
 }
 .ad-table td { height: 20px; padding: 0 10px; white-space: nowrap; }

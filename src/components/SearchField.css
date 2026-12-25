@@ -115,14 +115,14 @@
   }
 }
 
-/* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
-Global 高24 字号13、Fields Inset 左右8；圆角未读（macOS 搜索框形态待第五批），暂用 Global Radius 6。 */
+/* 桌面档（>=1024）：macOS 解锁读数 SearchField 胶囊圆角100；
+Global 高24 字号13、Fields Inset 左右8。 */
 @media (min-width: 1024px) {
-  .ad-search-field__capsule { height: var(--ad-mac-height); border-radius: var(--ad-mac-radius); padding: 0 var(--ad-mac-field-inset); }
+  .ad-search-field__capsule { height: var(--ad-mac-height); border-radius: var(--ad-mac-searchfield-radius); padding: 0 var(--ad-mac-field-inset); }
   .ad-search-field__input, .ad-search-field__cancel { font-size: var(--ad-mac-font-size); line-height: 18px; }
   .ad-search-field__clear { width: 14px; height: 14px; }
 }
 @container (min-width: 1024px) {
-  .ad-search-field__capsule { height: var(--ad-mac-height); border-radius: var(--ad-mac-radius); padding: 0 var(--ad-mac-field-inset); }
+  .ad-search-field__capsule { height: var(--ad-mac-height); border-radius: var(--ad-mac-searchfield-radius); padding: 0 var(--ad-mac-field-inset); }
   .ad-search-field__input, .ad-search-field__cancel { font-size: var(--ad-mac-font-size); line-height: 18px; }
 }

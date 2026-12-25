@@ -66,3 +66,11 @@
     animation: none;
   }
 }
+
+/* 桌面档：macOS 解锁读数 Popover 阴影同 Menu bottom，圆角20。 */
+@media (min-width: 1024px) {
+  .ad-popover { border-radius: var(--ad-mac-popover-radius); box-shadow: var(--ad-mac-shadow-menu); }
+}
+@container (min-width: 1024px) {
+  .ad-popover { border-radius: var(--ad-mac-popover-radius); box-shadow: var(--ad-mac-shadow-menu); }
+}

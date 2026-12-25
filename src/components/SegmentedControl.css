@@ -1,5 +1,5 @@
 /* SegmentedControl — iOS 27 读数：Large 高50、Small 高32、圆角100、
-   填充 Fills/Tertiary。字号未读，现有字号为待读占位。 */
+   填充 Fills/Tertiary。选中段 80×28 padding 左右6上下3 圆角1000 填充白，Label Semibold 13.33/18 字距-0.08（解锁读数）。 */
 .ad-segmented {
   position: relative;
   display: flex;
@@ -49,12 +49,12 @@
   justify-content: center;
   gap: 4px;
   margin: 0;
-  padding: 0 10px;
+  padding: 3px 6px; /* 选中段 padding 左右6上下3 解锁读数 */
   border: none;
   border-radius: var(--ad-radius-capsule);
   background: transparent;
   font-family: var(--ad-font);
-  font-size: 13px;
+  font-size: 13.33px; /* Label 13.33/18 字距-0.08 解锁读数 */
   line-height: 18px;
   font-weight: 400;
   letter-spacing: -0.08px;
@@ -134,8 +134,7 @@
 }
 @container (max-width: 360px) {
   .ad-segmented__segment {
-    padding: 0 6px;
-    font-size: 12px;
+    padding: 3px 6px;
   }
   .ad-segmented__icon {
     display: none;

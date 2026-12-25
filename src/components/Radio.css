@@ -1,5 +1,4 @@
-/* Radio — 16 圆，尺寸按 macOS Sizes Checkbox 同档；
-   Radio 本体与圆点尺寸锁定读不到，待读占位。 */
+/* Radio — macOS 解锁读数：本体 16 圆，圆点直径 4.8 白。 */
 .ad-radio {
   display: inline-flex;
   align-items: center;
@@ -27,7 +26,7 @@
   transition: background-color 0.15s ease;
 }
 .ad-radio__circle--on { background: var(--ad-tint); border-color: transparent; }
-.ad-radio__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ad-on-tint); }
+.ad-radio__dot { width: var(--ad-mac-radio-dot); height: var(--ad-mac-radio-dot); border-radius: 50%; background: var(--ad-on-tint); }
 .ad-radio__label { font: var(--ad-text-body); }
 .ad-radio:focus-visible { outline: 2px solid var(--ad-tint); outline-offset: 2px; border-radius: 4px; }
 .ad-radio:disabled { cursor: default; opacity: 0.4; pointer-events: none; }

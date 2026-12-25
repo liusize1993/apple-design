@@ -1,6 +1,6 @@
 /* TabBar — iOS 27 读数：高62（Dimensions Tab Bar Height）、iPhone 变体
    内边距 25/16/25、Buttons 352×54 gap-8 padding左右2。
-   胶囊圆角/图标/文字尺寸待读。 */
+   Button Light Selected 72×54（解锁读数；宽为实例宽，tab 仍 flex 分宽，高54 已对）。胶囊圆角/图标/文字尺寸待读。 */
 
 .ad-tabbar {
   display: flex;

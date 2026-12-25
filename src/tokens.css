@@ -2,8 +2,8 @@
  * Apple Design tokens — 1:1 from Apple iOS/iPadOS 27 UI Kit (Figma, Apple Design Resources,
  * updated 2026-10-28) Colors / Text Styles pages. Color and type values
  * are read from the kit Variables panel (see figma-27-readings.md);
- * Materials blur/shadow and component geometry are placeholders pending
- * the second reading round — do not treat them as kit values.
+ * Materials Blur 60, macOS shadows and Liquid Glass parameters were
+ * read in the 2026-12-25 unlocked round (see figma-27-readings.md).
  * Light is the default; dark values apply under [data-ad-appearance="dark"]
  * or prefers-color-scheme when the app opts in with data-ad-appearance="auto".
  * Increased-contrast values apply under [data-ad-contrast="increased"].
@@ -68,9 +68,9 @@
   --ad-tint: var(--ad-blue);
   --ad-on-tint: #ffffff;
 
-  /* Materials — 待读占位: blur/shadow values not yet read from the 27 kit
-     (only Liquid Glass Regular Medium fill #000 10% / stroke #000 40% 1px
-     is read). Liquid Glass is the functional
+  /* Materials — Blur 60 与 macOS 阴影已解锁读数（见下方 mac token）；
+     iOS 玻璃填充/描边仍为占位（仅 Liquid Glass Regular Medium
+     fill #000 10% / stroke #000 40% 1px 已读）。Liquid Glass is the functional
      layer only: bars, floating controls, sheets, popovers, menus. */
   --ad-glass-regular: rgb(250 250 250 / 0.72);
   --ad-glass-clear: rgb(255 255 255 / 0.18);
@@ -158,7 +158,7 @@
   --ad-mac-radius-large: 1000px;
   --ad-mac-button-height: 24px;
   --ad-mac-checkbox-size: 16px;
-  --ad-mac-checkbox-radius: 4px;
+  --ad-mac-checkbox-radius: 5.5px; /* 解锁本体读数；Sizes 变量 4 冲突，两处保留，实现用本体值 */
   --ad-mac-colorwell-width: 32px;
   --ad-mac-colorwell-height: 24px;
   --ad-mac-combo-height: 24px;
@@ -218,6 +218,41 @@
   --ad-mac-brown: #a98d72;
   --ad-mac-gray: #8e8e93;
   --ad-mac-radio-size: 16px;
+  /* macOS 解锁读数（2026-12-25 晚，Liu 批准副本解锁，只解锁未改数值） */
+  --ad-mac-radio-dot: 4.8px; /* 圆点直径，白 */
+  --ad-mac-checkbox-check-width: 9.31px; /* 对勾填充矢量，无描边 */
+  --ad-mac-checkbox-check-height: 8.93px;
+  --ad-mac-combo-toggle-width: 24px;
+  --ad-mac-combo-toggle-height: 20px;
+  --ad-mac-combo-toggle-radius: 4.5px;
+  --ad-mac-combo-toggle-fill: rgb(0 0 0 / 0.08); /* 黑8%，无独立分隔线；Dark 待读 */
+  --ad-mac-combo-menu-radius: 12px;
+  --ad-mac-shadow-window: 0 18px 54px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(0 0 0 / 0.8);
+  --ad-mac-shadow-menu: 0 8px 48px rgb(0 0 0 / 0.25);
+  --ad-mac-menu-border: #dbdbdb; /* 边线色；线宽未读 */
+  --ad-mac-popover-radius: 20px; /* 阴影同 Menu bottom */
+  --ad-mac-toolbar-height: 52px;
+  --ad-mac-toolbar-padding: 8px 8px 8px 18px;
+  --ad-mac-sidebar-icon-width: 24px;
+  --ad-mac-sidebar-icon-height: 16px;
+  --ad-mac-table-header-height: 28px;
+  --ad-mac-textfield-radius: 6px;
+  --ad-mac-searchfield-radius: 100px; /* 胶囊 */
+  --ad-mac-notification-radius: 20px;
+  --ad-mac-dialog-top-padding: 20px 40px 10px;
+  --ad-mac-dialog-buttons-padding: 12px 20px 20px;
+  /* Liquid Glass Medium 参数记录（CSS 无对应折射实现，仅存 token） */
+  --ad-mac-glass-angle: 0;
+  --ad-mac-glass-intensity: 25%;
+  --ad-mac-glass-refraction: 70;
+  --ad-mac-glass-depth: 30;
+  --ad-mac-glass-dispersion: 20;
+  --ad-mac-glass-frost: 16;
+  --ad-mac-glass-splay: 20;
+  --ad-mac-menu-glass-intensity: 20%;
+  --ad-mac-menu-glass-depth: 40;
+  --ad-mac-menu-glass-dispersion: 40;
+  --ad-mac-menu-glass-frost: 25;
   /* macOS Text Styles SF Pro Size/Leading；Emphasized 字重读不到，字重沿用 iOS 档标注待读 */
   --ad-mac-text-large-title: 700 26px/32px var(--ad-font);
   --ad-mac-text-title1: 700 22px/28px var(--ad-font);

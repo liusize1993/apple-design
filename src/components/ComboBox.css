@@ -1,5 +1,5 @@
-/* ComboBox — macOS 逐页读数 100×24，Sizes Combo 高24 圆角6 Inset8。
-   展开钮分隔与菜单圆角锁定读不到，待读占位。 */
+/* ComboBox — macOS 解锁读数：展开钮 24×20 圆角4.5 填充黑8% 无独立分隔线，
+   菜单圆角12，内 TextField 圆角6；本体 100×24 Inset8。 */
 .ad-combo-box {
   position: relative;
   display: inline-flex;
@@ -76,14 +76,15 @@
   .ad-combo-box__label { font: var(--ad-mac-text-body); }
   .ad-combo-box__field { height: var(--ad-mac-combo-height); border-radius: var(--ad-mac-combo-radius); }
   .ad-combo-box__input { font: var(--ad-mac-text-body); }
-  .ad-combo-box__toggle { width: 20px; height: 20px; border-radius: 4px; }
-  .ad-combo-box__menu { width: min(var(--ad-mac-menu-width), calc(100vw - 16px)); padding: var(--ad-mac-menu-inset-y) 6px; }
+  .ad-combo-box__toggle { width: var(--ad-mac-combo-toggle-width); height: var(--ad-mac-combo-toggle-height); border-radius: var(--ad-mac-combo-toggle-radius); background: var(--ad-mac-combo-toggle-fill); }
+  .ad-combo-box__menu { width: min(var(--ad-mac-menu-width), calc(100vw - 16px)); padding: var(--ad-mac-menu-inset-y) 6px; border-radius: var(--ad-mac-combo-menu-radius); border: 0.5px solid var(--ad-mac-menu-border); box-shadow: var(--ad-mac-shadow-menu); }
   .ad-combo-box__item { height: var(--ad-mac-menu-height); padding: 0 var(--ad-mac-menu-inset-x); font: var(--ad-mac-text-body); }
 }
 @container (min-width: 1024px) {
   .ad-combo-box__label { font: var(--ad-mac-text-body); }
   .ad-combo-box__field { height: var(--ad-mac-combo-height); border-radius: var(--ad-mac-combo-radius); }
   .ad-combo-box__input { font: var(--ad-mac-text-body); }
-  .ad-combo-box__toggle { width: 20px; height: 20px; border-radius: 4px; }
+  .ad-combo-box__toggle { width: var(--ad-mac-combo-toggle-width); height: var(--ad-mac-combo-toggle-height); border-radius: var(--ad-mac-combo-toggle-radius); background: var(--ad-mac-combo-toggle-fill); }
+  .ad-combo-box__menu { border-radius: var(--ad-mac-combo-menu-radius); border: 0.5px solid var(--ad-mac-menu-border); box-shadow: var(--ad-mac-shadow-menu); }
   .ad-combo-box__item { height: var(--ad-mac-menu-height); padding: 0 var(--ad-mac-menu-inset-x); font: var(--ad-mac-text-body); }
 }

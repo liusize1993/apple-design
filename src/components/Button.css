@@ -1,6 +1,6 @@
 /* Button — iOS 27 胶囊按钮（Liquid Glass Text 读数：Large 高50 内边距20/16、
    Medium 高34 内边距12/8、Small 高28 内边距10/5、圆角全胶囊、gap 4；
-   Label Large SF Pro Medium 17/18 读数；Medium/Small 字号字重未读占位）。颜色走 tokens，tint 可由
+   Label 只有 Large/Small 两档无 Medium 标签变体（解锁读数）；Large Medium 17/18、Small Medium 15/18 字距0；regular 档标签无对应变体，现有值为占位）。颜色走 tokens，tint 可由
    --ad-button-tint（tint prop / destructive）覆盖，默认 --ad-tint。 */
 .ad-button {
   --ad-button-tint: var(--ad-tint);
@@ -38,9 +38,10 @@
 .ad-button--small {
   height: 28px;
   padding: 5px 10px;
-  font-size: 15px;
-  line-height: 20px;
-  letter-spacing: -0.24px;
+  font-size: 15px; /* Label Small Medium 15/18 字距0 解锁读数 */
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
   gap: 4px;
 }
 .ad-button--regular {

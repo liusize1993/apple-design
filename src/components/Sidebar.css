@@ -173,3 +173,13 @@
 @container (min-width: 1024px) {
   .ad-sidebar-row-selected, .ad-sidebar-row-selected:hover { background: var(--ad-mac-sidebar-bg-active); }
 }
+
+/* 桌面档：macOS 解锁读数 Sidebar 图标 24×16。 */
+@media (min-width: 1024px) {
+  .ad-sidebar-row-icon { width: var(--ad-mac-sidebar-icon-width); height: var(--ad-mac-sidebar-icon-height); }
+  .ad-sidebar-row-icon svg { width: auto; height: var(--ad-mac-sidebar-icon-height); }
+}
+@container (min-width: 1024px) {
+  .ad-sidebar-row-icon { width: var(--ad-mac-sidebar-icon-width); height: var(--ad-mac-sidebar-icon-height); }
+  .ad-sidebar-row-icon svg { width: auto; height: var(--ad-mac-sidebar-icon-height); }
+}

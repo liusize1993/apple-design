@@ -23,8 +23,8 @@ export interface CheckboxProps {
 }
 
 /**
- * Checkbox — macOS 27 Sizes 读数 16×16 圆角4。
- * 勾选底色为 tint、白色对勾；对勾线宽锁定读不到，待读。
+ * Checkbox — macOS 解锁读数 16×16 圆角5.5，勾选底色 tint，
+ * 对勾 9.31×8.93 白色填充矢量，无描边。
  */
 export function Checkbox({
   checked,
@@ -63,8 +63,8 @@ export function Checkbox({
         {indeterminate ? (
           <svg width="10" height="2" viewBox="0 0 10 2"><rect width="10" height="2" rx="1" fill="currentColor" /></svg>
         ) : isOn ? (
-          <svg width="11" height="9" viewBox="0 0 11 9" fill="none">
-            <path d="M1 4.5 4 7.5 10 1.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <svg width="9.31" height="8.93" viewBox="0 0 9.31 8.93" fill="currentColor">
+            <path d="M0 4.2 1.4 2.9 3.2 4.9 7.8 0 9.31 1.4 3.2 8.93Z" />
           </svg>
         ) : null}
       </span>

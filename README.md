@@ -79,6 +79,13 @@ will use 28.0.0.
 
 ## Changelog
 
+27.0.2: calibration pass from unlocked-layer readings of the
+iOS/iPadOS 27 and macOS 27 kits (button small label, segmented
+label and padding, list separator inset, radio dot, checkbox
+radius and checkmark, combo box button and menu, window, menu
+and popover shadows, toolbar height, table header, search field
+capsule, notification and dialog spacing).
+
 27.0.1: calibration pass from further iOS/iPadOS 27 and macOS 27
 kit readings (progress, sheet grabber, button label, tab bar,
 window, sidebar, notification, menu, table and desktop tokens),

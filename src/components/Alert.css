@@ -98,10 +98,15 @@
   }
 }
 
-/* macOS 逐页读数：Dialog 圆角16（桌面档）。 */
+/* macOS 读数：Dialog 圆角16，解锁 Top 内边距上20右40下10左40，
+   Buttons 上12右20下20左20（桌面档）。 */
 @media (min-width: 1024px) {
   .ad-alert { border-radius: var(--ad-mac-dialog-radius); }
+  .ad-alert-text { padding: var(--ad-mac-dialog-top-padding); }
+  .ad-alert-actions { padding: var(--ad-mac-dialog-buttons-padding); }
 }
 @container (min-width: 1024px) {
   .ad-alert { border-radius: var(--ad-mac-dialog-radius); }
+  .ad-alert-text { padding: var(--ad-mac-dialog-top-padding); }
+  .ad-alert-actions { padding: var(--ad-mac-dialog-buttons-padding); }
 }

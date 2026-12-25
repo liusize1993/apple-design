@@ -20,8 +20,7 @@ export interface RadioProps {
 }
 
 /**
- * Radio — macOS 单选钮，尺寸按 Checkbox 同档 16（Sizes 读数，
- * Radio 本体尺寸锁定读不到，待读）。选中底色 tint、白色圆点。
+ * Radio — macOS 解锁读数：本体 16 圆，选中圆点直径 4.8 白。
  */
 export function Radio({
   checked = false,

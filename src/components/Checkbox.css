@@ -1,5 +1,5 @@
-/* Checkbox — macOS 27 Sizes Medium 读数：16×16 圆角4。
-   未勾边框/底色与对勾线宽锁定读不到，待读占位。 */
+/* Checkbox — macOS 解锁读数：16×16 圆角5.5（Sizes 变量 4 冲突保留），
+   对勾为 9.31×8.93 填充矢量无描边。未勾边框/底色待读。 */
 .ad-checkbox {
   display: inline-flex;
   align-items: center;
