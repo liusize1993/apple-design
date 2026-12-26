@@ -79,6 +79,10 @@ will use 28.0.0.
 
 ## Changelog
 
+27.0.5: Menu geometry fixes from overlay screenshot comparison
+against the Sketch kits: iOS menu item height is 42 (was 44),
+macOS menu card width defaults to 244 (was 250).
+
 27.0.4: no functional changes. Validation release for npm
 Trusted Publisher (OIDC) publishing from GitHub Actions.
 

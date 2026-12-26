@@ -63,7 +63,7 @@ export interface MenuProps {
   onClose?: () => void;
   /** Anchor rect for controlled use without a trigger. */
   anchorRect?: MenuAnchorRect;
-  /** Card width. Default 250. */
+  /** Card width. Default 250, desktop 244 (macOS kit). */
   width?: number;
   /** Extra class on the card. */
   className?: string;
@@ -82,9 +82,12 @@ export function Menu({
   open: openProp,
   onClose,
   anchorRect,
-  width = 250,
+  width: widthProp,
   className,
 }: MenuProps) {
+  const width =
+    widthProp ??
+    (typeof window !== "undefined" && window.innerWidth >= 1024 ? 244 : 250);
   const [openState, setOpenState] = useState(false);
   const open = openProp ?? openState;
   const triggerRef = useRef<HTMLSpanElement>(null);
@@ -99,7 +102,8 @@ export function Menu({
     const rect =
       anchorRect ?? triggerRef.current?.getBoundingClientRect() ?? null;
     if (!rect) return;
-    const estHeight = items.length * 44 + 16;
+    const estHeight =
+      items.length * (window.innerWidth >= 1024 ? 24 : 42) + 16;
     const above =
       rect.bottom + 8 + estHeight > window.innerHeight &&
       rect.top > estHeight;

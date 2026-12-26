@@ -40,7 +40,7 @@
   },
   "type": "module",
   "types": "./dist-lib/types/index.d.ts",
-  "version": "27.0.4",
+  "version": "27.0.5",
   "publishConfig": {
     "access": "public"
   },
