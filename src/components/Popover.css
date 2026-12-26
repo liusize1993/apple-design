@@ -1,5 +1,6 @@
-/* Popover — iOS 27: width 320 (Dimensions Popover Width reading, tsx
-   default), glass card radius 待读, arrow toward the anchor. */
+/* Popover — width retains Figma Dimensions 320. Sketch iPad example
+   background is 102x102 radius 13 with Material Thick fills, unlike
+   Menu Liquid Glass; component radius uses that Sketch reading. */
 .ad-popover-trigger {
   display: inline-flex;
   cursor: pointer;
@@ -15,7 +16,11 @@
 .ad-popover {
   position: fixed;
   max-width: calc(100vw - 16px);
-  border-radius: 20px;
+  border-radius: 13px;
+  background: var(--ad-material-thick);
+  background-blend-mode: var(--ad-material-blend);
+  -webkit-backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate));
+  backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate));
   color: var(--ad-label);
   transform-origin: top center;
   animation: ad-popover-in 0.25s cubic-bezier(0.32, 0.72, 0.35, 1);
@@ -38,7 +43,7 @@
   width: 16px;
   height: 16px;
   margin-left: -8px;
-  background: var(--ad-glass-regular);
+  background: var(--ad-material-thick);
   border-top: 0.5px solid var(--ad-glass-border);
   border-left: 0.5px solid var(--ad-glass-border);
   border-top-left-radius: 3px;

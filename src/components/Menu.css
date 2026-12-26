@@ -1,5 +1,6 @@
-/* Menu — iOS 27: width 250 (Dimensions Menu Width reading, tsx default),
-   glass card radius 待读, 44pt rows, icon trailing. */
+/* Menu — Sketch iPhone: width 250, radius 32, padding 10,
+   item 42 high, Regular 17; iPad: width 238, radius 32, padding 8,
+   item 38 high, Regular 15. Component uses iPhone values by default. */
 .ad-menu-trigger {
   display: inline-flex;
   cursor: pointer;
@@ -14,9 +15,9 @@
 
 .ad-menu {
   position: fixed;
-  border-radius: 20px;
+  border-radius: 32px;
   overflow: hidden;
-  padding: 6px 0;
+  padding: 10px;
   color: var(--ad-label);
   transform-origin: top left;
   animation: ad-menu-in 0.22s cubic-bezier(0.32, 0.72, 0.35, 1);
@@ -39,8 +40,8 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  min-height: 40px; /* Menu Items symbol 190x40 读数 */
-  padding: 6px 16px;
+  min-height: 42px; /* Sketch iPhone menu item */
+  padding: 11px 10px;
   border: 0;
   background: transparent;
   font: 400 17px/22px var(--ad-font);
@@ -111,8 +112,9 @@
   }
 }
 
-/* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
-Menu 高24 字号13。菜单圆角与内边距未读，待第五批。 */
+/* Desktop: Sketch macOS Regular menu container 244 wide, radius 12,
+   fill #E6E6E68C Light / #5A5A5A80 Dark, item 212x24 at x=16.
+   Edge is a 0.5-spread shadow, not a Sketch border. */
 @media (min-width: 1024px) {
   .ad-menu { padding: 5px 0; } /* macOS Items 区上下内缩5 推算 */
   .ad-menu-separator { margin: 5.25px 0; } /* macOS Separator 高11 */
@@ -125,13 +127,14 @@ Menu 高24 字号13。菜单圆角与内边距未读，待第五批。 */
   .ad-menu-item { min-height: var(--ad-mac-menu-height); padding: 0 12px; font-size: var(--ad-mac-font-size); line-height: 18px; }
 }
 
-/* macOS 读数：Menu Medium 宽244 内边距12/5，解锁阴影 bottom 0/8/48
-   黑25% 加边线 #DBDBDB（线宽未读，暂 0.5）。圆角未读保留。 */
+/* Figma edge color #DBDBDB is retained; Sketch supplies radius 12,
+   fill, and 0.5 shadow spread. Item x inset differs: Figma 12,
+   Sketch example 16; component retains Figma inset token. */
 @media (min-width: 1024px) {
-  .ad-menu { width: min(var(--ad-mac-menu-width), calc(100vw - 16px)); padding: var(--ad-mac-menu-inset-y) 0; border: 0.5px solid var(--ad-mac-menu-border); box-shadow: var(--ad-mac-shadow-menu); }
+  .ad-menu { width: min(var(--ad-mac-menu-width), calc(100vw - 16px)); padding: var(--ad-mac-menu-inset-y) 0; border: var(--ad-mac-menu-border-width) solid var(--ad-mac-menu-border); border-radius: var(--ad-mac-menu-radius); background: var(--ad-mac-menu-fill); box-shadow: var(--ad-mac-shadow-menu); }
   .ad-menu-item { padding: 0 var(--ad-mac-menu-inset-x); }
 }
 @container (min-width: 1024px) {
-  .ad-menu { width: min(var(--ad-mac-menu-width), 100%); padding: var(--ad-mac-menu-inset-y) 0; border: 0.5px solid var(--ad-mac-menu-border); box-shadow: var(--ad-mac-shadow-menu); }
+  .ad-menu { width: min(var(--ad-mac-menu-width), 100%); padding: var(--ad-mac-menu-inset-y) 0; border: var(--ad-mac-menu-border-width) solid var(--ad-mac-menu-border); border-radius: var(--ad-mac-menu-radius); background: var(--ad-mac-menu-fill); box-shadow: var(--ad-mac-shadow-menu); }
   .ad-menu-item { padding: 0 var(--ad-mac-menu-inset-x); }
 }

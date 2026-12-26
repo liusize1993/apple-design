@@ -1,5 +1,7 @@
-/* Alert — iOS 27: width 270 (Dimensions Alert Width reading), radius 待读,
-   Liquid Glass regular (.ad-glass). */
+/* Alert — Sketch iOS Alerts/Light/Default: 300x184, radius 34,
+   padding 14, Liquid Glass Regular Large. Width 300: Sketch 与 Figma
+   Alert 本体均为 300，Figma Dimensions 变量 270 为旧规格，冲突见读数。
+   窄屏由 width:min(300px,100%) 与 scrim padding 24 自动收窄。 */
 .ad-alert-scrim {
   position: fixed;
   inset: 0;
@@ -13,14 +15,19 @@
 
 .ad-alert {
   width: min(var(--ad-alert-width), 100%);
-  border-radius: 26px;
+  padding: 14px;
+  border-radius: 34px;
+  background: var(--ad-glass-regular-large);
+  background-blend-mode: var(--ad-glass-large-blend);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+  backdrop-filter: blur(30px) saturate(140%);
   overflow: hidden;
   color: var(--ad-label);
   animation: ad-alert-in 0.3s cubic-bezier(0.32, 0.72, 0.35, 1);
 }
 
 .ad-alert-text {
-  padding: 20px 16px 18px;
+  padding: 8px 8px 14px;
   text-align: center;
 }
 
@@ -31,15 +38,15 @@
 
 .ad-alert-message {
   margin-top: 4px;
-  font: 400 13px/18px var(--ad-font);
-  letter-spacing: -0.08px;
-  color: var(--ad-secondary-label);
+  font: 400 17px/22px var(--ad-font);
+  letter-spacing: -0.43px;
+  color: var(--ad-vibrant-label-secondary);
 }
 
 .ad-alert-actions {
   display: flex;
   flex-direction: column;
-  border-top: 0.5px solid var(--ad-separator);
+  gap: 8px;
 }
 
 .ad-alert-actions-row {
@@ -48,36 +55,33 @@
 
 .ad-alert-button {
   flex: 1;
-  min-height: 48px; /* _Buttons 变体 86x48 读数 */
-  padding: 8px 12px;
+  min-height: 48px; /* Sketch action instances 132x48, gap 8 */
+  padding: 13px 16px;
   border: 0;
-  background: transparent;
-  font: 400 17px/22px var(--ad-font);
+  border-radius: var(--ad-radius-capsule);
+  background: var(--ad-tertiary-fill);
+  font: 500 17px/22px var(--ad-font);
   letter-spacing: -0.43px;
-  color: var(--ad-tint);
+  color: var(--ad-label);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Hairlines between stacked buttons / between the side-by-side pair. */
-.ad-alert-actions:not(.ad-alert-actions-row) .ad-alert-button + .ad-alert-button {
-  border-top: 0.5px solid var(--ad-separator);
-}
-
-.ad-alert-actions-row .ad-alert-button + .ad-alert-button {
-  border-left: 0.5px solid var(--ad-separator);
-}
+/* Sketch actions are separate capsule buttons; no hairline separators. */
 
 .ad-alert-button:active {
-  background: var(--ad-fill);
+  background: var(--ad-secondary-fill);
 }
 
 .ad-alert-button-emphasis {
+  background: var(--ad-tint);
+  color: var(--ad-on-tint);
   font-weight: 600;
 }
 
 .ad-alert-button-destructive {
-  color: var(--ad-red);
+  background: var(--ad-red);
+  color: var(--ad-on-tint);
 }
 
 @keyframes ad-alert-fade {
@@ -101,12 +105,16 @@
 /* macOS 读数：Dialog 圆角16，解锁 Top 内边距上20右40下10左40，
    Buttons 上12右20下20左20（桌面档）。 */
 @media (min-width: 1024px) {
-  .ad-alert { border-radius: var(--ad-mac-dialog-radius); }
+  .ad-alert { padding: 0; border-radius: var(--ad-mac-dialog-radius); }
+  .ad-alert-actions { gap: var(--ad-mac-alert-button-gap); }
+  .ad-alert-button { min-height: var(--ad-mac-alert-button-height); padding: 4px 16px; font-size: var(--ad-mac-font-size); line-height: 18px; }
   .ad-alert-text { padding: var(--ad-mac-dialog-top-padding); }
   .ad-alert-actions { padding: var(--ad-mac-dialog-buttons-padding); }
 }
 @container (min-width: 1024px) {
-  .ad-alert { border-radius: var(--ad-mac-dialog-radius); }
+  .ad-alert { padding: 0; border-radius: var(--ad-mac-dialog-radius); }
+  .ad-alert-actions { gap: var(--ad-mac-alert-button-gap); }
+  .ad-alert-button { min-height: var(--ad-mac-alert-button-height); padding: 4px 16px; font-size: var(--ad-mac-font-size); line-height: 18px; }
   .ad-alert-text { padding: var(--ad-mac-dialog-top-padding); }
   .ad-alert-actions { padding: var(--ad-mac-dialog-buttons-padding); }
 }

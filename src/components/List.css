@@ -1,6 +1,9 @@
 /* List / ListSection / ListRow — iOS 27 Settings list. Row height 52,
    separator 左内缩20（解锁读数 Separator Light 370×1 左内缩20 描边 #E6E6E6 1px；与 Dimensions Separator 0.5 冲突保留，线高仍 0.5、色走 separator token），margin/readable width from Dimensions;
-   card radius and icon square 待读占位。 */
+   Sketch grouped card radius 26. Its leading placeholder is 22x22
+   radius 11, but that is not the generic Settings icon tile; the
+   existing 29x29 radius 7 tile is retained and the distinction is
+   documented rather than silently replacing a different element. */
 
 .ad-list {
   display: flex;
@@ -47,7 +50,7 @@
 .ad-list--grouped .ad-list-section__card,
 .ad-list--insetGrouped .ad-list-section__card {
   background: var(--ad-secondary-grouped-background);
-  border-radius: var(--ad-radius-lg);
+  border-radius: 26px;
   overflow: hidden;
 }
 
@@ -122,7 +125,7 @@
   pointer-events: none;
 }
 
-/* Icon square: 29pt, white glyph on a caller-provided color. */
+/* Icon square retained at 29pt; Sketch 22x22/r11 is a placeholder accessory. */
 .ad-list-row__icon {
   flex: none;
   width: 29px;

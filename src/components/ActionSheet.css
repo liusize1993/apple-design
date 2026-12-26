@@ -1,5 +1,7 @@
-/* ActionSheet — iOS 27 读数：Actions 区 272×160、间距8。
-   卡圆角/行高/字号待读（图层锁定），现值为待读占位。 */
+/* ActionSheet — Sketch iOS Action Sheets/Light: card radius 34,
+   padding 14, action rows 232x48 with 10 vertical gap; title Semibold 17,
+   description Regular 15. The 260-wide symbol is not used as a responsive
+   component width; existing Figma Actions spacing 8 remains between cards. */
 .ad-actionsheet-scrim {
   position: fixed;
   inset: 0;
@@ -22,36 +24,42 @@
 }
 
 .ad-actionsheet-card {
-  border-radius: 26px;
+  padding: 14px;
+  border-radius: 34px;
+  background: var(--ad-glass-regular-large);
+  background-blend-mode: var(--ad-glass-large-blend);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+  backdrop-filter: blur(30px) saturate(140%);
   overflow: hidden;
   color: var(--ad-label);
 }
 
 .ad-actionsheet-header {
-  padding: 14px 16px 12px;
+  padding: 8px 8px 24px;
   text-align: center;
 }
 
 .ad-actionsheet-title {
-  font: 600 13px/18px var(--ad-font);
-  letter-spacing: -0.08px;
-  color: var(--ad-secondary-label);
+  font: 600 17px/22px var(--ad-font);
+  letter-spacing: -0.43px;
+  color: var(--ad-label);
 }
 
 .ad-actionsheet-message {
-  font: 400 13px/18px var(--ad-font);
-  letter-spacing: -0.08px;
-  color: var(--ad-secondary-label);
+  margin-top: 10px;
+  font: 400 15px/20px var(--ad-font);
+  letter-spacing: -0.24px;
+  color: color-mix(in srgb, var(--ad-label) 68%, transparent);
 }
 
 .ad-actionsheet-row {
   display: block;
   width: 100%;
-  min-height: 57px;
-  padding: 10px 16px;
+  min-height: 48px;
+  padding: 13px 16px;
   border: 0;
   background: transparent;
-  font: 400 20px/25px var(--ad-font);
+  font: 500 17px/22px var(--ad-font);
   letter-spacing: -0.45px;
   color: var(--ad-tint);
   text-align: center;
@@ -59,10 +67,15 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Hairline above every row (header and sibling rows alike). */
+/* Sketch actions are separate capsule buttons with 10px vertical gaps. */
+.ad-actionsheet-row {
+  border-radius: var(--ad-radius-capsule);
+  background: var(--ad-tertiary-fill);
+  color: var(--ad-label);
+}
 .ad-actionsheet-header + .ad-actionsheet-row,
 .ad-actionsheet-row + .ad-actionsheet-row {
-  border-top: 0.5px solid var(--ad-separator);
+  margin-top: 10px;
 }
 
 .ad-actionsheet-row:active,
@@ -71,22 +84,28 @@
 }
 
 .ad-actionsheet-row-emphasis {
+  background: var(--ad-tint);
+  color: var(--ad-on-tint);
   font-weight: 600;
 }
 
 .ad-actionsheet-row-destructive {
-  color: var(--ad-red);
+  background: var(--ad-red);
+  color: var(--ad-on-tint);
 }
 
 .ad-actionsheet-cancel {
-  min-height: 57px;
-  padding: 10px 16px;
-  font: 600 20px/25px var(--ad-font);
+  min-height: 48px;
+  padding: 13px 16px;
+  font: 600 17px/22px var(--ad-font);
   letter-spacing: -0.45px;
-  color: var(--ad-tint);
+  color: var(--ad-label);
   text-align: center;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+.ad-actionsheet-cancel.ad-actionsheet-card {
+  padding: 13px 16px;
 }
 
 @keyframes ad-actionsheet-fade {

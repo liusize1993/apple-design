@@ -1,5 +1,6 @@
 /* Toggle — iOS 27 开关读数：64×28 轨道、圆角100、开轨 Accents/Green、
-   Pressed 滑块 58×38。Idle 滑块直径未读，24 为待读占位。 */
+   Sketch Idle knob 38x24 radius 13; Pressed instance 58x38
+   (separate knob master 59x37 retained in readings). */
 .ad-toggle {
   position: relative;
   flex: none;
@@ -10,7 +11,7 @@
   margin: 0;
   border: none;
   border-radius: var(--ad-radius-capsule);
-  background: var(--ad-fill);
+  background: #3c3c434c;
   cursor: pointer;
   transition: background-color 0.25s ease;
 }
@@ -35,9 +36,9 @@
   left: 2px;
   top: 2px;
   display: block;
-  width: 24px;
+  width: 38px;
   height: 24px;
-  border-radius: 50%;
+  border-radius: 13px;
   background: var(--ad-on-tint);
   box-shadow:
     0 3px 8px color-mix(in srgb, var(--ad-label) 15%, transparent),
@@ -45,9 +46,9 @@
   transition: left 0.25s cubic-bezier(0.32, 0.72, 0, 1), width 0.2s ease, height 0.2s ease, top 0.2s ease;
 }
 
-/* 开：滑块贴右（轨宽 64 时行程 36；容器更窄时自动缩短行程不溢出） */
+/* On knob x=24 in the 64-wide Sketch track (2px right inset). */
 .ad-toggle--on .ad-toggle__thumb {
-  left: calc(100% - 26px);
+  left: calc(100% - 40px);
 }
 
 /* Pressed: thumb grows to the kit's 58x38 reading, centered on the track. */
@@ -88,4 +89,9 @@ Toggle Track 54×24、Knob 32×20、按下 Knob 50×31。 */
   .ad-toggle--on .ad-toggle__thumb { left: calc(100% - 34px); }
   .ad-toggle:active:not(:disabled) .ad-toggle__thumb { width: var(--ad-mac-toggle-knob-pressed-width); height: var(--ad-mac-toggle-knob-pressed-height); top: -3.5px; }
   .ad-toggle--on:active:not(:disabled) .ad-toggle__thumb { left: calc(100% - 52px); }
+}
+
+[data-ad-appearance="dark"] .ad-toggle:not(.ad-toggle--on) { background: #ebebf54c; }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-toggle:not(.ad-toggle--on) { background: #ebebf54c; }
 }

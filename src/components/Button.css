@@ -1,6 +1,8 @@
 /* Button — iOS 27 胶囊按钮（Liquid Glass Text 读数：Large 高50 内边距20/16、
    Medium 高34 内边距12/8、Small 高28 内边距10/5、圆角全胶囊、gap 4；
-   Label 只有 Large/Small 两档无 Medium 标签变体（解锁读数）；Large Medium 17/18、Small Medium 15/18 字距0；regular 档标签无对应变体，现有值为占位）。颜色走 tokens，tint 可由
+   Sketch Glass Regular label Medium 17/18; Bordered Medium label
+   Regular 17. Large Glass Default is 46 high while Glass Prominent is
+   50 high; component Large retains the 50 Prominent mapping. 颜色走 tokens，tint 可由
    --ad-button-tint（tint prop / destructive）覆盖，默认 --ad-tint。 */
 .ad-button {
   --ad-button-tint: var(--ad-tint);
@@ -48,7 +50,8 @@
   height: 34px;
   padding: 8px 12px;
   font-size: 17px;
-  line-height: 22px;
+  line-height: 18px;
+  font-weight: 500;
   letter-spacing: -0.43px;
 }
 .ad-button--large {
@@ -171,16 +174,21 @@
   }
 }
 
-/* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
-Button 高24 字号13、Global Radius 6；Large Radius 1000 故 large 保持胶囊。
-   Small/Large 高度与内边距未读，待第五批，保持 iOS 值。 */
+/* Desktop: Sketch macOS Bordered buttons. Small 20 high, padding
+   4/10/3, radius 5, Medium 11; Regular 24, padding 4/16, radius 6,
+   Medium 13; Large 28 and XL 36 are capsules with padding 6/16 and
+   10/16. Component Large maps to macOS Large (28), not XL. */
 @media (min-width: 1024px) {
-  .ad-button--regular { height: var(--ad-mac-button-height); border-radius: var(--ad-mac-radius); font-size: var(--ad-mac-font-size); line-height: 18px; padding: 0 12px; }
-  .ad-button--regular.ad-button--icon-only { padding: 0; }
+  .ad-button--small { height: var(--ad-mac-button-height-small); padding: var(--ad-mac-button-padding-small); border-radius: var(--ad-mac-button-radius-small); font-size: var(--ad-mac-button-font-size-small); line-height: 13px; }
+  .ad-button--regular { height: var(--ad-mac-button-height); border-radius: var(--ad-mac-radius); font-size: var(--ad-mac-font-size); line-height: 16px; padding: var(--ad-mac-button-padding); }
+  .ad-button--large { height: var(--ad-mac-button-height-large); padding: var(--ad-mac-button-padding-large); border-radius: var(--ad-radius-capsule); font-size: var(--ad-mac-font-size); line-height: 16px; }
+  .ad-button--small.ad-button--icon-only, .ad-button--regular.ad-button--icon-only, .ad-button--large.ad-button--icon-only { padding: 0; }
   .ad-button::after { height: 100%; }
 }
 @container (min-width: 1024px) {
-  .ad-button--regular { height: var(--ad-mac-button-height); border-radius: var(--ad-mac-radius); font-size: var(--ad-mac-font-size); line-height: 18px; padding: 0 12px; }
-  .ad-button--regular.ad-button--icon-only { padding: 0; }
+  .ad-button--small { height: var(--ad-mac-button-height-small); padding: var(--ad-mac-button-padding-small); border-radius: var(--ad-mac-button-radius-small); font-size: var(--ad-mac-button-font-size-small); line-height: 13px; }
+  .ad-button--regular { height: var(--ad-mac-button-height); border-radius: var(--ad-mac-radius); font-size: var(--ad-mac-font-size); line-height: 16px; padding: var(--ad-mac-button-padding); }
+  .ad-button--large { height: var(--ad-mac-button-height-large); padding: var(--ad-mac-button-padding-large); border-radius: var(--ad-radius-capsule); font-size: var(--ad-mac-font-size); line-height: 16px; }
+  .ad-button--small.ad-button--icon-only, .ad-button--regular.ad-button--icon-only, .ad-button--large.ad-button--icon-only { padding: 0; }
   .ad-button::after { height: 100%; }
 }

@@ -1,4 +1,6 @@
-/* Notification — iOS 27 读数：本体 386x66.33（Stack=1 symbol）；圆角/内边距/图标未读待 design_context。 */
+/* Notification — Figma body 386x66.33 retained. Sketch banner is
+   300x62.333, radius 22, icon 38.333 at 14/12, text x=62.333;
+   title/description/time 15. Width/height conflict is documented. */
 .ad-notification {
   position: fixed;
   top: max(8px, env(safe-area-inset-top));
@@ -11,7 +13,7 @@
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  border-radius: 24px;
+  border-radius: 22px;
   color: var(--ad-label);
   cursor: pointer;
   touch-action: none;
@@ -23,8 +25,8 @@
 
 .ad-notification-icon {
   flex: none;
-  width: 38px;
-  height: 38px;
+  width: 38.333px;
+  height: 38.333px;
   border-radius: 9px;
   display: flex;
   align-items: center;
@@ -65,9 +67,9 @@
 
 .ad-notification-time {
   flex: none;
-  font: 400 13px/18px var(--ad-font);
-  letter-spacing: -0.08px;
-  color: var(--ad-secondary-label);
+  font: 400 15px/20px var(--ad-font);
+  letter-spacing: -0.24px;
+  color: var(--ad-vibrant-label-secondary);
 }
 
 .ad-notification-message {

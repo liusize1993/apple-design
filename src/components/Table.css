@@ -1,4 +1,8 @@
-/* Table — macOS 27 读数：Row 高20、Column Header 高28、单列头高19、行内 Icon 18。字号/分隔未读。 */
+/* Table — Figma macOS readings: row 20, header 28, single header 19,
+   row icon 18. The supplied macOS Sketch kit has no Table component or
+   table symbol (only a Kit-page text label), so font/separator values
+   remain unreadable from Sketch and existing values are not relabeled
+   as Sketch readings. */
 .ad-table-wrap { overflow-x: auto; max-width: 100%; border-radius: var(--ad-radius-sm); }
 .ad-table {
   width: 100%; border-collapse: collapse;

@@ -9,7 +9,7 @@ export interface ProgressIndicatorProps {
    * circular 忽略此值（恒为不定态）。
    */
   value?: number;
-  /** circular 直径 px，iOS 常用 20（默认）/ 28。linear 忽略。 */
+  /** circular 直径 px；Sketch 档位 14 / 20（默认）/ 35。linear 忽略。 */
   size?: number;
   /** 填充/辐条颜色；linear 默认系统蓝，circular 默认 secondary-label。 */
   tint?: string;
@@ -48,7 +48,7 @@ function SpinnerSpokes() {
  * linear：高 4 全圆角轨道（gray5）+ tint 填充，value 0–1，
  * 不传 value 为不定态滑动动画条。
  * circular：12 根辐条菊花，steps(12) 步进旋转（iOS 原生节奏），
- * size 默认 20，可传 28。
+ * size 默认 20，可传 Sketch 档位 14 或 35。
  */
 export function ProgressIndicator({
   variant,

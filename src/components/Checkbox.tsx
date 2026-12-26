@@ -61,7 +61,7 @@ export function Checkbox({
         aria-hidden="true"
       >
         {indeterminate ? (
-          <svg width="10" height="2" viewBox="0 0 10 2"><rect width="10" height="2" rx="1" fill="currentColor" /></svg>
+          <svg width="6.5" height="2" viewBox="0 0 6.5 2"><rect width="6.5" height="2" rx="1" fill="currentColor" /></svg>
         ) : isOn ? (
           <svg width="9.31" height="8.93" viewBox="0 0 9.31 8.93" fill="currentColor">
             <path d="M0 4.2 1.4 2.9 3.2 4.9 7.8 0 9.31 1.4 3.2 8.93Z" />

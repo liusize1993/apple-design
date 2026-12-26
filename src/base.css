@@ -33,8 +33,9 @@
  */
 .ad-glass {
   background: var(--ad-glass-regular);
-  -webkit-backdrop-filter: blur(var(--ad-material-blur)) saturate(180%);
-  backdrop-filter: blur(var(--ad-material-blur)) saturate(180%);
+  background-blend-mode: var(--ad-glass-blend);
+  -webkit-backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
+  backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
   border: 0.5px solid var(--ad-glass-border);
   box-shadow:
     inset 0 1px 0 var(--ad-glass-highlight),
@@ -45,17 +46,17 @@
 /* Liquid Glass — clear variant, for media-rich backgrounds only. */
 .ad-glass-clear {
   background: var(--ad-glass-clear);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--ad-glass-clear-blur)) saturate(var(--ad-glass-clear-saturate));
+  backdrop-filter: blur(var(--ad-glass-clear-blur)) saturate(var(--ad-glass-clear-saturate));
   border: 0.5px solid var(--ad-glass-border);
   box-shadow: inset 0 1px 0 var(--ad-glass-highlight), var(--ad-glass-shadow);
 }
 
 /* Standard materials, content-layer separation. */
-.ad-material-ultra-thin { background: var(--ad-material-ultra-thin); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
-.ad-material-thin { background: var(--ad-material-thin); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
-.ad-material-regular { background: var(--ad-material-regular); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); }
-.ad-material-thick { background: var(--ad-material-thick); -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%); }
+.ad-material-ultra-thin { background: var(--ad-material-ultra-thin); background-blend-mode: var(--ad-material-blend); -webkit-backdrop-filter: blur(var(--ad-material-ultra-thin-blur)) saturate(var(--ad-material-ultra-thin-saturate)); backdrop-filter: blur(var(--ad-material-ultra-thin-blur)) saturate(var(--ad-material-ultra-thin-saturate)); }
+.ad-material-thin { background: var(--ad-material-thin); background-blend-mode: var(--ad-material-blend); -webkit-backdrop-filter: blur(var(--ad-material-thin-blur)) saturate(var(--ad-material-thin-saturate)); backdrop-filter: blur(var(--ad-material-thin-blur)) saturate(var(--ad-material-thin-saturate)); }
+.ad-material-regular { background: var(--ad-material-regular); background-blend-mode: var(--ad-material-blend); -webkit-backdrop-filter: blur(var(--ad-material-regular-blur)) saturate(var(--ad-material-regular-saturate)); backdrop-filter: blur(var(--ad-material-regular-blur)) saturate(var(--ad-material-regular-saturate)); }
+.ad-material-thick { background: var(--ad-material-thick); background-blend-mode: var(--ad-material-blend); -webkit-backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate)); backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate)); }
 
 @media (prefers-reduced-transparency: reduce) {
   .ad-glass, .ad-glass-clear,

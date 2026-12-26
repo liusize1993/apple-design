@@ -79,6 +79,13 @@ will use 28.0.0.
 
 ## Changelog
 
+27.0.3: calibration pass from the Sketch editions of the Apple
+iOS/iPadOS 27 and macOS 27 UI Kits, completing the values that
+were locked in Figma (alert/action sheet/menu radii, tab bar
+capsule, toggle knob, list card, placeholder color, Materials
+and Liquid Glass fills and blur, macOS size tiers and emphasized
+weights). Alert width is 300, matching the component in both kits.
+
 27.0.2: calibration pass from unlocked-layer readings of the
 iOS/iPadOS 27 and macOS 27 kits (button small label, segmented
 label and padding, list separator inset, radio dot, checkbox

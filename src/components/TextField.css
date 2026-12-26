@@ -1,4 +1,7 @@
-/* TextField — iOS 27 Placeholder 变体 402×52 padding 左右16（解锁读数，已对）；圆角12 待读占位。 */
+/* TextField — Figma Placeholder 402x52, padding 16. Sketch symbol is
+   288x52 with square stack corners (radius 0), apparently a list-style
+   field; standalone component radius 12 is retained, with the source
+   distinction documented. Placeholder is Medium 17, alpha 0.3. */
 
 .ad-text-field {
   display: flex;
@@ -51,7 +54,7 @@
   border: none;
   outline: none;
   background: transparent;
-  font: var(--ad-text-body);
+  font: 500 17px/22px var(--ad-font);
   letter-spacing: -0.43px;
   color: inherit;
   caret-color: var(--ad-tint);

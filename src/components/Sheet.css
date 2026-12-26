@@ -1,5 +1,5 @@
-/* Sheet — iOS 27 读数：圆角38（Dimensions Sheet Corner Radius）、
-   Grabber 60×4 圆角100。抓手区内边距待读。 */
+/* Sheet — Sketch grabber 60x4 at y=5, style radius 2
+   (fixedRadius 2.5 retained in readings); large sheet top radius 38. */
 .ad-sheet-scrim {
   position: fixed;
   inset: 0;
@@ -25,7 +25,7 @@
 
 .ad-sheet-grabber-zone {
   flex: none;
-  padding: 8px 16px 10px;
+  padding: 5px 16px 10px;
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -40,8 +40,8 @@
   width: 60px;
   height: 4px;
   margin: 0 auto;
-  border-radius: var(--ad-radius-capsule);
-  background: var(--ad-gray3);
+  border-radius: 2px;
+  background: #cfcfcf;
 }
 
 .ad-sheet-title {
@@ -86,4 +86,9 @@
 }
 @container (min-width: 1024px) {
   .ad-sheet { border-radius: var(--ad-mac-sheet-radius); }
+}
+
+[data-ad-appearance="dark"] .ad-sheet-grabber { background: #333333; }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-sheet-grabber { background: #333333; }
 }

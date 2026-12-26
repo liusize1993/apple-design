@@ -3,7 +3,8 @@
  * updated 2026-10-28) Colors / Text Styles pages. Color and type values
  * are read from the kit Variables panel (see figma-27-readings.md);
  * Materials Blur 60, macOS shadows and Liquid Glass parameters were
- * read in the 2026-12-25 unlocked round (see figma-27-readings.md).
+ * read in the 2026-12-25 unlocked round. Sketch 27 readings from
+ * 2026-12-26 are annotated inline and in figma-27-readings.md.
  * Light is the default; dark values apply under [data-ad-appearance="dark"]
  * or prefers-color-scheme when the app opts in with data-ad-appearance="auto".
  * Increased-contrast values apply under [data-ad-contrast="increased"].
@@ -36,7 +37,7 @@
   --ad-secondary-label: #3c3c4399;
   --ad-tertiary-label: #3c3c434d;
   --ad-quaternary-label: #3c3c432e;
-  --ad-placeholder: var(--ad-tertiary-label); /* 待读: not in 27 readings yet */
+  --ad-placeholder: #3c3c434c; /* Sketch Text Fields/Light/Placeholder: alpha 0.3 */
 
   /* Separators */
   --ad-separator: #3c3c432e;
@@ -68,20 +69,55 @@
   --ad-tint: var(--ad-blue);
   --ad-on-tint: #ffffff;
 
-  /* Materials — Blur 60 与 macOS 阴影已解锁读数（见下方 mac token）；
-     iOS 玻璃填充/描边仍为占位（仅 Liquid Glass Regular Medium
-     fill #000 10% / stroke #000 40% 1px 已读）。Liquid Glass is the functional
-     layer only: bars, floating controls, sheets, popovers, menus. */
-  --ad-glass-regular: rgb(250 250 250 / 0.72);
-  --ad-glass-clear: rgb(255 255 255 / 0.18);
-  --ad-glass-border: rgb(255 255 255 / 0.65);
-  --ad-glass-highlight: rgb(255 255 255 / 0.9);
+  /* Sketch iOS layerStyles: Liquid Glass/Materials are layered fills.
+     CSS gradients preserve the fill stack; backdrop blur/saturation use
+     the Sketch blur values. Sketch distortion/depth have no CSS equivalent,
+     and the hairline/highlight below are CSS edge approximations, not a
+     Sketch stroke reading. */
+  --ad-glass-clear: #f8f8f81f;
+  --ad-glass-clear-blur: 3px;
+  --ad-glass-clear-saturate: 100%;
+  /* Raw Sketch Small fills/blends are in readings; CSS cannot blend
+     background layers with the backdrop, so this is the light composite
+     approximation of #F8F8F833 luminosity + #00000040 + #FFFFFF40 +
+     #44444499 plus-lighter. */
+  --ad-glass-regular-small: linear-gradient(rgb(248 248 248 / 0.58), rgb(248 248 248 / 0.58)), linear-gradient(#ffffff40, #ffffff40);
+  --ad-glass-regular: linear-gradient(#bfbfbf1a, #bfbfbf1a), linear-gradient(#ccccccb2, #ccccccb2);
+  --ad-glass-regular-large: linear-gradient(#bfbfbf1a, #bfbfbf1a), linear-gradient(#ffffffb2, #ffffffb2);
+  --ad-glass-blur: 15px;
+  --ad-glass-saturate: 140%;
+  --ad-glass-blend: darken, lighten;
+  --ad-glass-small-blend: normal, normal;
+  --ad-glass-large-blend: darken, lighten;
+  --ad-glass-border: rgb(255 255 255 / 0.35);
+  --ad-glass-highlight: rgb(255 255 255 / 0.65);
   --ad-glass-shadow: 0 8px 32px rgb(0 0 0 / 0.14), 0 1px 4px rgb(0 0 0 / 0.08);
-  --ad-material-ultra-thin: rgb(255 255 255 / 0.44);
-  --ad-material-thin: rgb(255 255 255 / 0.6);
-  --ad-material-regular: rgb(250 250 250 / 0.78);
-  --ad-material-thick: rgb(250 250 250 / 0.92);
-  --ad-material-blur: 24px;
+  --ad-material-ultra-thin: linear-gradient(#ffffff08, #ffffff08), linear-gradient(#ffffff12, #ffffff12);
+  --ad-material-thin: linear-gradient(#ffffff66, #ffffff66), linear-gradient(#ffffff0d, #ffffff0d);
+  --ad-material-regular: linear-gradient(#ffffff99, #ffffff99), linear-gradient(#ffffff40, #ffffff40);
+  --ad-material-thick: linear-gradient(#ffffffd6, #ffffffd6), linear-gradient(#ffffff57, #ffffff57);
+  --ad-material-ultra-thin-blur: 45px;
+  --ad-material-ultra-thin-saturate: 100%;
+  --ad-material-thin-blur: 75px;
+  --ad-material-thin-saturate: 145.46%;
+  --ad-material-regular-blur: 75px;
+  --ad-material-regular-saturate: 120.77%;
+  --ad-material-thick-blur: 75px;
+  --ad-material-thick-saturate: 100.14%;
+  --ad-material-blend: normal, plus-lighter;
+  --ad-material-blur: 75px;
+  /* Sketch iOS Vibrant swatches (document.json sharedSwatches). */
+  --ad-vibrant-label-primary: #000000;
+  --ad-vibrant-label-secondary: #999999;
+  --ad-vibrant-label-tertiary: #bfbfbf;
+  --ad-vibrant-label-quaternary: #d9d9d9;
+  --ad-vibrant-fill-primary: #cccccc;
+  --ad-vibrant-fill-secondary: #e0e0e0;
+  --ad-vibrant-fill-tertiary: #ededed;
+  --ad-liquid-glass-label-primary: #1a1a1a;
+  --ad-liquid-glass-label-secondary: #727272;
+  --ad-liquid-glass-label-tertiary: #bfbfbf;
+  --ad-liquid-glass-label-quaternary: #d9d9d9;
   --ad-scrim: rgb(0 0 0 / 0.32);
 
   /* Typography — SF on Apple devices, MiSans fallback elsewhere.
@@ -136,7 +172,7 @@
   --ad-home-indicator-height: 34px;
   --ad-keyboard-height: 336px;
   --ad-sheet-radius: 38px;
-  --ad-alert-width: 270px;
+  --ad-alert-width: 300px; /* Sketch/Figma Alert 本体均为 300 宽；Figma Dimensions 变量 270 为旧规格，见读数冲突记录 */
   --ad-menu-width: 250px;
   --ad-popover-width: 320px;
   --ad-touch-target: 44px;
@@ -151,7 +187,7 @@
   --ad-tabbar-inset-bottom: 25px;
 
   /* macOS 27 Sizes 变量 Medium 档读数（figma-27-readings.md）。
-     桌面档组件用这组；未读项（各控件 Large/Small 档、内边距等）待第五批。 */
+     桌面档组件用这组；Sketch 五档高 16/20/24/28/36 已补，见下。 */
   --ad-mac-height: 24px;          /* Global Height */
   --ad-mac-font-size: 13px;       /* Global Font Size */
   --ad-mac-radius: 6px;           /* Global Radius（Large/XL Radius 1000） */
@@ -182,6 +218,51 @@
   --ad-mac-toggle-knob-pressed-width: 50px;
   --ad-mac-toggle-knob-pressed-height: 31px;
   --ad-mac-field-inset: 8px;
+  /* Sketch macOS size tiers: 1 Mn / 2 Sm / 3 Rg / 4 Lg / 5 XL. */
+  --ad-mac-height-mini: 16px;
+  --ad-mac-height-small: 20px;
+  --ad-mac-height-large: 28px;
+  --ad-mac-height-xl: 36px;
+  --ad-mac-button-height-small: 20px;
+  --ad-mac-button-height-large: 28px;
+  --ad-mac-button-height-xl: 36px;
+  --ad-mac-button-padding-small: 4px 10px 3px;
+  --ad-mac-button-padding: 4px 16px;
+  --ad-mac-button-padding-large: 6px 16px;
+  --ad-mac-button-padding-xl: 10px 16px;
+  --ad-mac-button-radius-small: 5px;
+  --ad-mac-button-font-size-small: 11px;
+  --ad-mac-sidebar-width: 256px; /* Sketch Medium example container */
+  --ad-mac-sidebar-row-width: 228px; /* 256 - 14 left/right padding */
+  --ad-mac-sidebar-item-height-large: 40px;
+  --ad-mac-segmented-height-large: 28px;
+  --ad-mac-segmented-height-xl: 36px;
+  --ad-mac-segmented-divider-height-large: 18px;
+  --ad-mac-segmented-divider-height-xl: 20px;
+  --ad-mac-slider-track-height: 6px;
+  --ad-mac-slider-track-fill: #0000001a;
+  --ad-mac-stepper-height: 24px;
+  --ad-mac-dialog-button-height: 24px; /* Save Dialog push buttons */
+  --ad-mac-dialog-button-gap: 8px;
+  --ad-mac-alert-button-height: 28px;
+  --ad-mac-alert-button-gap: 8px; /* side-by-side; stacked gap is 6 */
+  --ad-mac-control-off-fill: #0000001a;
+  --ad-mac-checkbox-dash-width: 6.5px;
+  --ad-mac-checkbox-dash-height: 2px;
+  --ad-mac-menu-radius: 12px;
+  --ad-mac-menu-border-width: 0.5px;
+  --ad-mac-menu-fill: #e6e6e68c;
+  /* Sketch macOS Vibrant swatches. */
+  --ad-mac-vibrant-label-primary: #363636;
+  --ad-mac-vibrant-label-secondary: #737373;
+  --ad-mac-vibrant-label-tertiary: #b2b2b2;
+  --ad-mac-vibrant-label-quaternary: #d9d9d9;
+  --ad-mac-vibrant-label-quinary: #e6e6e6;
+  --ad-mac-vibrant-fill-primary: #00000026;
+  --ad-mac-vibrant-fill-secondary: #00000012;
+  --ad-mac-vibrant-fill-tertiary: #0000000d;
+  --ad-mac-vibrant-fill-quaternary: #00000008;
+  --ad-mac-vibrant-fill-quinary: #00000005;
   /* macOS 逐页读数（2026-12-25 晚云浏览器，figma-27-readings.md） */
   --ad-mac-window-radius: 16px;
   --ad-mac-titlebar-height: 31px;
@@ -225,11 +306,11 @@
   --ad-mac-combo-toggle-width: 24px;
   --ad-mac-combo-toggle-height: 20px;
   --ad-mac-combo-toggle-radius: 4.5px;
-  --ad-mac-combo-toggle-fill: rgb(0 0 0 / 0.08); /* 黑8%，无独立分隔线；Dark 待读 */
+  --ad-mac-combo-toggle-fill: #00000014; /* Sketch Light alpha 0.08; Dark override below */
   --ad-mac-combo-menu-radius: 12px;
   --ad-mac-shadow-window: 0 18px 54px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(0 0 0 / 0.8);
   --ad-mac-shadow-menu: 0 8px 48px rgb(0 0 0 / 0.25);
-  --ad-mac-menu-border: #dbdbdb; /* 边线色；线宽未读 */
+  --ad-mac-menu-border: #dbdbdb; /* Figma edge color; Sketch edge is shadow spread 0.5, see readings */
   --ad-mac-popover-radius: 20px; /* 阴影同 Menu bottom */
   --ad-mac-toolbar-height: 52px;
   --ad-mac-toolbar-padding: 8px 8px 8px 18px;
@@ -253,7 +334,9 @@
   --ad-mac-menu-glass-depth: 40;
   --ad-mac-menu-glass-dispersion: 40;
   --ad-mac-menu-glass-frost: 25;
-  /* macOS Text Styles SF Pro Size/Leading；Emphasized 字重读不到，字重沿用 iOS 档标注待读 */
+  /* macOS Text Styles: sizes/leading retain Figma readings; Sketch
+     Emphasized font names supply weights below. Sketch sizes differ for
+     Title2/Title3/Caption2 and are retained in readings, not merged. */
   --ad-mac-text-large-title: 700 26px/32px var(--ad-font);
   --ad-mac-text-title1: 700 22px/28px var(--ad-font);
   --ad-mac-text-title2: 700 20px/25px var(--ad-font);
@@ -265,6 +348,17 @@
   --ad-mac-text-footnote: 400 10px/13px var(--ad-font);
   --ad-mac-text-caption1: 400 10px/13px var(--ad-font);
   --ad-mac-text-caption2: 400 9px/11px var(--ad-font);
+  --ad-mac-text-large-title-emphasized: 700 26px/32px var(--ad-font); /* SFPro-Bold */
+  --ad-mac-text-title1-emphasized: 700 22px/28px var(--ad-font); /* SFPro-Bold */
+  --ad-mac-text-title2-emphasized: 700 20px/25px var(--ad-font); /* SFPro-Bold */
+  --ad-mac-text-title3-emphasized: 600 17px/22px var(--ad-font); /* SFPro-Semibold */
+  --ad-mac-text-headline-emphasized: 800 13px/16px var(--ad-font); /* SFPro-Heavy */
+  --ad-mac-text-body-emphasized: 600 13px/16px var(--ad-font);
+  --ad-mac-text-callout-emphasized: 600 12px/15px var(--ad-font);
+  --ad-mac-text-subhead-emphasized: 600 11px/14px var(--ad-font);
+  --ad-mac-text-footnote-emphasized: 600 10px/13px var(--ad-font);
+  --ad-mac-text-caption1-emphasized: 600 10px/13px var(--ad-font);
+  --ad-mac-text-caption2-emphasized: 600 9px/11px var(--ad-font);
 }
 
 /* Dark appearance (Figma Colors, Dark mode) */
@@ -293,7 +387,7 @@
   --ad-secondary-label: #ebebf599;
   --ad-tertiary-label: #ebebf54d;
   --ad-quaternary-label: #ebebf52e;
-  --ad-placeholder: var(--ad-tertiary-label); /* 待读 */
+  --ad-placeholder: #ebebf54c; /* Sketch Dark alpha 0.3 */
 
   --ad-separator: #54545899;
   --ad-opaque-separator: #38383a;
@@ -321,15 +415,44 @@
   --ad-mac-brown: #b38f6e;
   --ad-mac-gray: #98989d;
   --ad-mac-scrollbar-thumb: rgb(255 255 255 / 0.55);
-  --ad-glass-regular: rgb(40 40 42 / 0.72);
-  --ad-glass-clear: rgb(30 30 32 / 0.28);
-  --ad-glass-border: rgb(255 255 255 / 0.22);
-  --ad-glass-highlight: rgb(255 255 255 / 0.28);
+  --ad-glass-regular-small: linear-gradient(#9999992b, #9999992b), linear-gradient(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.55));
+  --ad-glass-regular: linear-gradient(#1a1a1a, #1a1a1a), linear-gradient(#1a1a1a4c, #1a1a1a4c), linear-gradient(#1a1a1a4c, #1a1a1a4c);
+  --ad-glass-regular-large: linear-gradient(#1a1a1a, #1a1a1a), linear-gradient(#1a1a1ae6, #1a1a1ae6), linear-gradient(#1a1a1a80, #1a1a1a80);
+  --ad-glass-blend: lighten, luminosity, normal;
+  --ad-glass-small-blend: normal, normal;
+  --ad-glass-large-blend: lighten, luminosity, normal;
+  --ad-material-blend: normal;
+  --ad-glass-border: rgb(255 255 255 / 0.18);
+  --ad-glass-highlight: rgb(255 255 255 / 0.22);
   --ad-glass-shadow: 0 8px 32px rgb(0 0 0 / 0.5), 0 1px 4px rgb(0 0 0 / 0.4);
-  --ad-material-ultra-thin: rgb(28 28 30 / 0.44);
-  --ad-material-thin: rgb(28 28 30 / 0.6);
-  --ad-material-regular: rgb(30 30 32 / 0.78);
-  --ad-material-thick: rgb(30 30 32 / 0.92);
+  --ad-material-ultra-thin: #00000000;
+  --ad-material-thin: #00000042;
+  --ad-material-regular: #00000069;
+  --ad-material-thick: #00000099;
+  --ad-vibrant-label-primary: #ffffff;
+  --ad-vibrant-label-secondary: #999999;
+  --ad-vibrant-label-tertiary: #404040;
+  --ad-vibrant-label-quaternary: #262626;
+  --ad-vibrant-fill-primary: #333333;
+  --ad-vibrant-fill-secondary: #1f1f1f;
+  --ad-vibrant-fill-tertiary: #121212;
+  --ad-liquid-glass-label-primary: #ededed;
+  --ad-liquid-glass-label-secondary: #8a8a8a;
+  --ad-liquid-glass-label-tertiary: #404040;
+  --ad-liquid-glass-label-quaternary: #262626;
+  --ad-mac-combo-toggle-fill: #ffffff12;
+  --ad-mac-control-off-fill: #ffffff1a;
+  --ad-mac-menu-fill: #5a5a5a80;
+  --ad-mac-vibrant-label-primary: #fffffff5;
+  --ad-mac-vibrant-label-secondary: #8a8a8a;
+  --ad-mac-vibrant-label-tertiary: #4c4c4c;
+  --ad-mac-vibrant-label-quaternary: #262626;
+  --ad-mac-vibrant-label-quinary: #121212;
+  --ad-mac-vibrant-fill-primary: #ffffff24;
+  --ad-mac-vibrant-fill-secondary: #ffffff14;
+  --ad-mac-vibrant-fill-tertiary: #ffffff0d;
+  --ad-mac-vibrant-fill-quaternary: #ffffff0a;
+  --ad-mac-vibrant-fill-quinary: #ffffff08;
   --ad-scrim: rgb(0 0 0 / 0.5);
 }
 
@@ -356,7 +479,7 @@
     --ad-secondary-label: #ebebf599;
     --ad-tertiary-label: #ebebf54d;
     --ad-quaternary-label: #ebebf52e;
-    --ad-placeholder: var(--ad-tertiary-label); /* 待读 */
+    --ad-placeholder: #ebebf54c; /* Sketch Dark alpha 0.3 */
     --ad-separator: #54545899;
     --ad-opaque-separator: #38383a;
     --ad-fill: #7878805c;
@@ -379,20 +502,50 @@
   --ad-mac-brown: #b38f6e;
   --ad-mac-gray: #98989d;
   --ad-mac-scrollbar-thumb: rgb(255 255 255 / 0.55);
-  --ad-glass-regular: rgb(40 40 42 / 0.72);
-    --ad-glass-clear: rgb(30 30 32 / 0.28);
-    --ad-glass-border: rgb(255 255 255 / 0.22);
-    --ad-glass-highlight: rgb(255 255 255 / 0.28);
-    --ad-material-ultra-thin: rgb(28 28 30 / 0.44);
-    --ad-material-thin: rgb(28 28 30 / 0.6);
-    --ad-material-regular: rgb(30 30 32 / 0.78);
-    --ad-material-thick: rgb(30 30 32 / 0.92);
+    --ad-glass-regular-small: linear-gradient(#9999992b, #9999992b), linear-gradient(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.55));
+    --ad-glass-regular: linear-gradient(#1a1a1a, #1a1a1a), linear-gradient(#1a1a1a4c, #1a1a1a4c), linear-gradient(#1a1a1a4c, #1a1a1a4c);
+    --ad-glass-regular-large: linear-gradient(#1a1a1a, #1a1a1a), linear-gradient(#1a1a1ae6, #1a1a1ae6), linear-gradient(#1a1a1a80, #1a1a1a80);
+    --ad-glass-blend: lighten, luminosity, normal;
+    --ad-glass-small-blend: normal, normal;
+    --ad-glass-large-blend: lighten, luminosity, normal;
+    --ad-material-blend: normal;
+    --ad-glass-border: rgb(255 255 255 / 0.18);
+    --ad-glass-highlight: rgb(255 255 255 / 0.22);
+    --ad-material-ultra-thin: #00000000;
+    --ad-material-thin: #00000042;
+    --ad-material-regular: #00000069;
+    --ad-material-thick: #00000099;
+    --ad-vibrant-label-primary: #ffffff;
+    --ad-vibrant-label-secondary: #999999;
+    --ad-vibrant-label-tertiary: #404040;
+    --ad-vibrant-label-quaternary: #262626;
+    --ad-vibrant-fill-primary: #333333;
+    --ad-vibrant-fill-secondary: #1f1f1f;
+    --ad-vibrant-fill-tertiary: #121212;
+    --ad-liquid-glass-label-primary: #ededed;
+    --ad-liquid-glass-label-secondary: #8a8a8a;
+    --ad-liquid-glass-label-tertiary: #404040;
+    --ad-liquid-glass-label-quaternary: #262626;
+    --ad-mac-combo-toggle-fill: #ffffff12;
+    --ad-mac-control-off-fill: #ffffff1a;
+    --ad-mac-menu-fill: #5a5a5a80;
+    --ad-mac-vibrant-label-primary: #fffffff5;
+    --ad-mac-vibrant-label-secondary: #8a8a8a;
+    --ad-mac-vibrant-label-tertiary: #4c4c4c;
+    --ad-mac-vibrant-label-quaternary: #262626;
+    --ad-mac-vibrant-label-quinary: #121212;
+    --ad-mac-vibrant-fill-primary: #ffffff24;
+    --ad-mac-vibrant-fill-secondary: #ffffff14;
+    --ad-mac-vibrant-fill-tertiary: #ffffff0d;
+    --ad-mac-vibrant-fill-quaternary: #ffffff0a;
+    --ad-mac-vibrant-fill-quinary: #ffffff08;
     --ad-scrim: rgb(0 0 0 / 0.5);
   }
 }
 
-/* Increased contrast — 待读: IC-Light/IC-Dark values not yet transcribed
-   from the 27 kit; no guessed values shipped. */
+/* Increased Contrast remains unreadable from the supplied Sketch kits:
+   no Increased Contrast/IC swatches, layer styles, text styles, symbols,
+   or Colors-page entries were present. No guessed values are shipped. */
 [data-ad-contrast="increased"] {
 }
 
@@ -412,5 +565,11 @@
 
 /* 桌面档 Materials Background Blur 60 读数 */
 @media (min-width: 1024px) {
-  :root { --ad-material-blur: var(--ad-mac-material-blur); }
+  :root {
+    --ad-material-blur: var(--ad-mac-material-blur);
+    --ad-material-ultra-thin-blur: var(--ad-mac-material-blur);
+    --ad-material-thin-blur: var(--ad-mac-material-blur);
+    --ad-material-regular-blur: var(--ad-mac-material-blur);
+    --ad-material-thick-blur: var(--ad-mac-material-blur);
+  }
 }

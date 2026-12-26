@@ -1,5 +1,6 @@
 /* Toolbar — iOS 27: bar height 54 (Dimensions Toolbar Height reading),
-   glass capsule groups, 44pt touch targets. Capsule height 待读. */
+   Sketch capsule buttons are 44x44 and 48x48 variants; this component
+   uses the 48-high group capsule and 44pt item targets. */
 
 .ad-toolbar {
   min-height: var(--ad-toolbar-height);
@@ -25,6 +26,10 @@
   height: 48px;
   padding: 2px 4px;
   border-radius: 24px;
+  background: var(--ad-glass-regular-small);
+  background-blend-mode: var(--ad-glass-small-blend);
+  -webkit-backdrop-filter: blur(6px) saturate(200%);
+  backdrop-filter: blur(6px) saturate(200%);
 }
 
 .ad-toolbar-item {

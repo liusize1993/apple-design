@@ -1,5 +1,6 @@
-/* ProgressIndicator — iOS 27 读数：Track 高4 圆角100 填充 Fills/Primary；
-   circular 尺寸待读。 */
+/* ProgressIndicator — linear track 4 high. Sketch spinner sizes:
+   Small 14, Regular 20, Large 35; spokes 2x4, 2.67x6.67, 5x13.
+   Component size prop remains explicit; default 20 is Regular. */
 .ad-progress {
   --ad-progress-tint: var(--ad-tint);
 }
@@ -45,7 +46,7 @@
   display: inline-flex;
   flex: none;
   max-width: 100%;
-  color: var(--ad-secondary-label);
+  color: #3c3c4399;
 }
 .ad-progress--circular svg {
   max-width: 100%;
@@ -77,4 +78,9 @@
 }
 @container (min-width: 1024px) {
   .ad-progress--linear { height: var(--ad-mac-progress-height); border: 0.5px solid var(--ad-mac-progress-border); }
+}
+
+[data-ad-appearance="dark"] .ad-progress--circular { color: #ebebf599; }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-progress--circular { color: #ebebf599; }
 }

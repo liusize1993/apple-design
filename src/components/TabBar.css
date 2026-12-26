@@ -1,6 +1,8 @@
 /* TabBar — iOS 27 读数：高62（Dimensions Tab Bar Height）、iPhone 变体
    内边距 25/16/25、Buttons 352×54 gap-8 padding左右2。
-   Button Light Selected 72×54（解锁读数；宽为实例宽，tab 仍 flex 分宽，高54 已对）。胶囊圆角/图标/文字尺寸待读。 */
+   Sketch selected capsule 54 high, radius 27, fill #78788029 Light /
+   #78788052 Dark; symbol frame 54x28 at 18 Semibold, label Semibold 10/12
+   kerning -0.1. Tab width remains flex because 72 is an instance width. */
 
 .ad-tabbar {
   display: flex;
@@ -15,6 +17,10 @@
   height: var(--ad-tabbar-height);
   padding: 4px 2px; /* Buttons 高54（62-上下4）、padding左右2 读数 */
   border-radius: var(--ad-radius-capsule);
+  background: var(--ad-glass-regular-small);
+  background-blend-mode: var(--ad-glass-small-blend);
+  -webkit-backdrop-filter: blur(6px) saturate(200%);
+  backdrop-filter: blur(6px) saturate(200%);
 }
 
 .ad-tabbar-minimized .ad-tabbar-capsule {
@@ -54,7 +60,7 @@
   gap: 1px;
   height: 100%;
   padding: 0 4px;
-  border-radius: 20px;
+  border-radius: 27px;
   transition: background-color 0.25s ease, transform 0.15s ease;
 }
 
@@ -67,8 +73,7 @@
 }
 
 .ad-tabbar-tab-selected .ad-tabbar-pill {
-  background: var(--ad-tertiary-fill);
-  background: color-mix(in srgb, var(--ad-tint) 12%, transparent);
+  background: #78788029;
 }
 
 .ad-tabbar-icon {
@@ -81,15 +86,15 @@
 }
 
 .ad-tabbar-icon svg {
-  width: var(--ad-icon-size);
-  height: var(--ad-icon-size);
+  width: 18px;
+  height: 18px;
 }
 
 .ad-tabbar-label {
   font-size: 10px;
   line-height: 12px;
-  font-weight: 500;
-  letter-spacing: 0.1px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -183,4 +188,9 @@
    the full sidebar form factor). */
 @media (min-width: 768px) {
   .ad-tabbar { max-width: 560px; margin-inline: auto; }
+}
+
+[data-ad-appearance="dark"] .ad-tabbar-tab-selected .ad-tabbar-pill { background: #78788052; }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-tabbar-tab-selected .ad-tabbar-pill { background: #78788052; }
 }

@@ -143,8 +143,10 @@
   .ad-sidebar { width: 72px; }
 }
 
-/* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
-侧边栏行字号13（Global Font Size）、圆角 Global Radius 6；行高与栏宽未读，行高暂用 Global 高24 的两倍内边距形态待第五批——此处只定字号圆角，行高保持现值标注待读。 */
+/* Desktop: Sketch macOS Medium example container 256 wide with
+   14px side padding and 228-wide rows; item heights Small 24,
+   Medium 32, Large 40. Existing Small width token 240 is retained
+   for the component default; 256 is the Medium example container. */
 @media (min-width: 1024px) {
   .ad-sidebar-row { border-radius: var(--ad-mac-radius); }
   .ad-sidebar-row-label { font-size: var(--ad-mac-font-size); line-height: 18px; }

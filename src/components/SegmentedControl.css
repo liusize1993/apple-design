@@ -147,7 +147,7 @@
 }
 
 /* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
-Global 高24 字号13 圆角6、Segmented Margins 10、分隔高14。Large 档未读，保持 iOS 值待第五批。 */
+Sketch Regular 24 high; Large 28 with 18 divider; XL 36 with 20 divider. */
 @media (min-width: 1024px) {
   .ad-segmented:not(.ad-segmented--large) { height: var(--ad-mac-height); border-radius: var(--ad-mac-radius); }
   .ad-segmented:not(.ad-segmented--large) .ad-segmented__thumb { border-radius: 4px; }
@@ -171,4 +171,13 @@ Global 高24 字号13 圆角6、Segmented Margins 10、分隔高14。Large 档�
 @container (min-width: 1024px) {
   .ad-segmented:not(.ad-segmented--large) { background: var(--ad-mac-segmented-fill); }
   .ad-segmented:not(.ad-segmented--large) .ad-segmented__segment + .ad-segmented__segment { margin-left: -1px; }
+}
+
+@media (min-width: 1024px) {
+  .ad-segmented--large { height: var(--ad-mac-segmented-height-large); border-radius: var(--ad-radius-capsule); background: var(--ad-mac-segmented-fill); }
+  .ad-segmented--large .ad-segmented__segment:not(:first-child)::before { height: var(--ad-mac-segmented-divider-height-large); }
+}
+@container (min-width: 1024px) {
+  .ad-segmented--large { height: var(--ad-mac-segmented-height-large); border-radius: var(--ad-radius-capsule); background: var(--ad-mac-segmented-fill); }
+  .ad-segmented--large .ad-segmented__segment:not(:first-child)::before { height: var(--ad-mac-segmented-divider-height-large); }
 }

@@ -1,6 +1,5 @@
-/* NavigationBar — iOS 27: bar height 54 (Dimensions reading), large title
-   or inline title, 40pt glass (待读)
-   circle controls, transparent or regular-material background. */
+/* NavigationBar — bar height 54. Sketch toolbar glass buttons have
+   44x44 and 48x48 variants; navigation controls use 44x44. */
 
 .ad-navbar {
   position: relative;
@@ -30,13 +29,13 @@
   justify-content: flex-end;
 }
 
-/* Back: 40pt glass circle, or a labeled glass capsule. */
+/* Back: 44pt glass circle, or a labeled glass capsule. */
 .ad-navbar-back {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   appearance: none;
   padding: 0;
   margin: 0;
@@ -73,7 +72,7 @@
   white-space: nowrap;
 }
 
-/* Trailing actions: a row of 40pt glass circles. */
+/* Trailing actions: a row of 44pt glass circles. */
 .ad-navbar-actions {
   display: flex;
   align-items: center;
@@ -84,8 +83,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   appearance: none;
   padding: 0;
   margin: 0;

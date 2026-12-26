@@ -85,9 +85,9 @@
 }
 
 /* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
-Stepper 宽20 圆角6 字号12，macOS 为上下叠放（上增下减）；总高未读，用 Global 高24，待第五批。 */
+Sketch Regular stepper 20x24 (two 20x12 buttons), radius 6. */
 @media (min-width: 1024px) {
-  .ad-stepper { flex-direction: column-reverse; width: var(--ad-mac-stepper-width); height: var(--ad-mac-height); border-radius: var(--ad-mac-stepper-radius); font-size: var(--ad-mac-stepper-font-size); }
+  .ad-stepper { flex-direction: column-reverse; width: var(--ad-mac-stepper-width); height: var(--ad-mac-stepper-height); border-radius: var(--ad-mac-stepper-radius); font-size: var(--ad-mac-stepper-font-size); }
   .ad-stepper__button--decrement { border-radius: 0 0 var(--ad-mac-stepper-radius) var(--ad-mac-stepper-radius); }
   .ad-stepper__button--increment { border-radius: var(--ad-mac-stepper-radius) var(--ad-mac-stepper-radius) 0 0; }
   .ad-stepper__button svg { width: 9px; height: 9px; }
@@ -95,7 +95,7 @@ Stepper 宽20 圆角6 字号12，macOS 为上下叠放（上增下减）；总�
   .ad-stepper__divider { width: auto; height: 0.5px; align-self: stretch; }
 }
 @container (min-width: 1024px) {
-  .ad-stepper { flex-direction: column-reverse; width: var(--ad-mac-stepper-width); height: var(--ad-mac-height); border-radius: var(--ad-mac-stepper-radius); font-size: var(--ad-mac-stepper-font-size); }
+  .ad-stepper { flex-direction: column-reverse; width: var(--ad-mac-stepper-width); height: var(--ad-mac-stepper-height); border-radius: var(--ad-mac-stepper-radius); font-size: var(--ad-mac-stepper-font-size); }
   .ad-stepper__button--decrement { border-radius: 0 0 var(--ad-mac-stepper-radius) var(--ad-mac-stepper-radius); }
   .ad-stepper__button--increment { border-radius: var(--ad-mac-stepper-radius) var(--ad-mac-stepper-radius) 0 0; }
   .ad-stepper__button svg { width: 9px; height: 9px; }
