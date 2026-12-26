@@ -79,6 +79,9 @@ will use 28.0.0.
 
 ## Changelog
 
+27.0.4: no functional changes. Validation release for npm
+Trusted Publisher (OIDC) publishing from GitHub Actions.
+
 27.0.3: calibration pass from the Sketch editions of the Apple
 iOS/iPadOS 27 and macOS 27 UI Kits, completing the values that
 were locked in Figma (alert/action sheet/menu radii, tab bar
