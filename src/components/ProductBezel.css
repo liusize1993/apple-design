@@ -1,0 +1,92 @@
+/* ProductBezel — iOS 27 Product Bezels 读数：iPhone 18 Pro Portrait
+   屏幕符号 402×874，位图机身 450×920 @-24,-23。
+   CSS 等比复刻：外框 450:920，屏幕左右内缩 24/450=5.333%、
+   上下内缩 23/920=2.5%。圆角/渐变/侧键/灵动岛为位图目测近似，
+   JSON 未给出数值。cqw 以组件自身宽度为基准，随缩放等比。 */
+.ad-productbezel {
+  box-sizing: border-box;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto;
+  font-family: var(--ad-font);
+}
+
+.ad-productbezel__frame {
+  position: relative;
+  aspect-ratio: 450 / 920;
+  border-radius: 16cqw;
+  background: linear-gradient(135deg, #f4f4f6, #c9ccd1 30%, #e8e9ec 55%, #a9adb5 80%, #dfe1e5);
+  box-shadow:
+    inset 0 0 0 0.35cqw rgb(255 255 255 / 0.65),
+    inset 0 0 0 1.1cqw rgb(0 0 0 / 0.14),
+    0 18px 44px rgb(0 0 0 / 0.22);
+}
+
+.ad-productbezel--black .ad-productbezel__frame {
+  background: linear-gradient(135deg, #55565a, #232325 30%, #3d3e42 55%, #141415 80%, #2c2d30);
+}
+.ad-productbezel--glacier .ad-productbezel__frame {
+  background: linear-gradient(135deg, #eef6fa, #b9d2e0 30%, #dcecf3 55%, #93b4c6 80%, #c9dde8);
+}
+.ad-productbezel--burgundy .ad-productbezel__frame {
+  background: linear-gradient(135deg, #8c2438, #4a0f1d 30%, #6e1829 55%, #330a14 80%, #571222);
+}
+
+/* 黑色边框环：机身内沿到屏幕区之间 */
+.ad-productbezel__frame::before {
+  content: "";
+  position: absolute;
+  inset: 1.55% 3.4%;
+  border-radius: 14.6cqw;
+  background: #000000;
+}
+
+/* 屏幕区：402×874，内缩 24/450 左右、23/920 上下 */
+.ad-productbezel__screen {
+  position: absolute;
+  inset: 2.5% 5.333%;
+  border-radius: 12.4cqw;
+  overflow: hidden;
+  background: var(--ad-grouped-background);
+  color: var(--ad-label);
+}
+
+/* 灵动岛：约 125×37（402 屏宽），距屏顶约 11 */
+.ad-productbezel__island {
+  position: absolute;
+  top: 1.26%;
+  left: 50%;
+  width: 31.1%;
+  aspect-ratio: 125 / 37;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000000;
+  pointer-events: none;
+}
+
+/* Home Indicator：约 139×5，距屏底约 8 */
+.ad-productbezel__home {
+  position: absolute;
+  bottom: 0.92%;
+  left: 50%;
+  width: 34.6%;
+  height: 0.57%;
+  min-height: 3px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.32);
+  pointer-events: none;
+}
+
+/* 侧键：左静音/音量、右电源，凸出机身约 3 */
+.ad-productbezel__button {
+  position: absolute;
+  width: 0.9%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.28), rgb(255 255 255 / 0.35), rgb(0 0 0 / 0.28));
+}
+.ad-productbezel__button--action { left: -0.55%; top: 15.5%; height: 3.4%; }
+.ad-productbezel__button--volume-up { left: -0.55%; top: 20.5%; height: 6.2%; }
+.ad-productbezel__button--volume-down { left: -0.55%; top: 27.8%; height: 6.2%; }
+.ad-productbezel__button--power { right: -0.55%; top: 21.5%; height: 9.6%; }

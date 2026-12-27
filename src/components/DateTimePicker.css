@@ -1,0 +1,289 @@
+/* DateTimePicker — iOS 27 Sketch Inline 读数（402 宽，内容 370、边距 16）：
+   表头 44，月份 286（星期行 y8 高18、日期区 y30、行 44 行距 7），
+   时间行 52，底部分隔线 0.5 #c6c6c8。
+   日期格 38 圆 20 字；选中 #000000 底白字 Semibold，今天 #0088ff
+   Medium，今天且选中 #0088ff 底白字 Semibold。
+   时间框/AM-PM 填充 #767680@0.12，AM/PM 选中白底阴影圆角约 7。
+   compact 按钮填充同上，选中字 #0088ff，17 字、左右内边距 12。 */
+.ad-datetime {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 16px;
+  background: var(--ad-background);
+  color: var(--ad-label);
+  font-family: var(--ad-font);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* compact 按钮行：日期 120×36、时间 90×36、间距 4 */
+.ad-datetime__buttons {
+  display: flex;
+  gap: 4px;
+  padding: 8px 0;
+}
+
+.ad-datetime__button {
+  height: 36px;
+  margin: 0;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background: rgb(118 118 128 / 0.12);
+  color: inherit;
+  font: 400 17px/20px var(--ad-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ad-datetime__button--date {
+  min-width: 120px;
+}
+.ad-datetime__button--time {
+  min-width: 90px;
+}
+.ad-datetime__button--selected {
+  color: var(--ad-blue);
+}
+
+/* 表头 44：标题 Semibold 17，箭头区 56 宽 */
+.ad-datetime__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 8px;
+}
+
+.ad-datetime__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: 600 17px/22px var(--ad-font);
+  letter-spacing: -0.43px;
+  cursor: pointer;
+}
+
+.ad-datetime__title-chevron {
+  display: inline-flex;
+  color: var(--ad-blue);
+}
+
+.ad-datetime__arrows {
+  display: flex;
+  justify-content: space-between;
+  width: 56px;
+}
+
+.ad-datetime__arrows button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+/* 月份区 */
+.ad-datetime__month {
+  padding-bottom: 8px;
+}
+
+.ad-datetime__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: 18px;
+  margin-top: 8px;
+  color: #999999;
+  font: 700 13px/18px var(--ad-font);
+  text-align: center;
+}
+
+.ad-datetime__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 7px;
+  margin-top: 4px;
+}
+
+.ad-datetime__day {
+  justify-self: center;
+  width: 38px;
+  height: 38px;
+  margin: 3px 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--ad-radius-capsule);
+  background: transparent;
+  color: inherit;
+  font: 400 20px/38px var(--ad-font);
+  cursor: pointer;
+}
+
+/* 38 圆落在 44 行高内 */
+.ad-datetime__day:not(.ad-datetime__day--empty) {
+  background-clip: padding-box;
+}
+
+.ad-datetime__day--today {
+  color: var(--ad-blue);
+  font-weight: 500;
+}
+
+.ad-datetime__day--selected {
+  background: #000000;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ad-datetime__day--today.ad-datetime__day--selected {
+  background: var(--ad-blue);
+  color: #ffffff;
+}
+
+.ad-datetime__day--empty {
+  pointer-events: none;
+}
+
+/* 时间行 52 */
+.ad-datetime__time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 8px;
+  border-top: 0.5px solid var(--ad-opaque-separator);
+}
+
+.ad-datetime__time-label {
+  font: 400 17px/22px var(--ad-font);
+  letter-spacing: -0.43px;
+}
+
+.ad-datetime__time-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 时间框 67×36：时 22、冒号 5、分 22 */
+.ad-datetime__time-field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 67px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgb(118 118 128 / 0.12);
+  font: 400 17px/22px var(--ad-font);
+}
+
+.ad-datetime__time-field input {
+  width: 22px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  outline: none;
+}
+
+.ad-datetime__time-field span {
+  width: 5px;
+  text-align: center;
+}
+
+/* AM/PM 100×36，选项 44×28、左右内边距 6 */
+.ad-datetime__ampm {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 100px;
+  height: 36px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: rgb(118 118 128 / 0.12);
+}
+
+.ad-datetime__ampm button {
+  flex: 1 1 0;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: 500 14px/18px var(--ad-font);
+  cursor: pointer;
+}
+
+.ad-datetime__ampm button.ad-datetime__ampm--active {
+  background: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 20px rgb(0 0 0 / 0.06), 0 0 0 0.5px rgb(0 0 0 / 0.04);
+}
+
+.ad-datetime button:focus-visible,
+.ad-datetime__time-field:focus-within {
+  outline: 2px solid var(--ad-tint);
+  outline-offset: 1px;
+}
+
+/* 深色：选中白底黑字、AM/PM 选中 #6c6c71、填充 #767680@0.24（Dark 读数） */
+[data-ad-appearance="dark"] .ad-datetime__day--selected {
+  background: #ffffff;
+  color: #000000;
+}
+[data-ad-appearance="dark"] .ad-datetime__day--today.ad-datetime__day--selected {
+  background: var(--ad-blue);
+  color: #ffffff;
+}
+[data-ad-appearance="dark"] .ad-datetime__arrows button {
+  color: #ededed;
+}
+[data-ad-appearance="dark"] .ad-datetime__button,
+[data-ad-appearance="dark"] .ad-datetime__time-field,
+[data-ad-appearance="dark"] .ad-datetime__ampm {
+  background: rgb(118 118 128 / 0.24);
+}
+[data-ad-appearance="dark"] .ad-datetime__ampm button.ad-datetime__ampm--active {
+  background: #6c6c71;
+  color: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-datetime__day--selected {
+    background: #ffffff;
+    color: #000000;
+  }
+  [data-ad-appearance="auto"] .ad-datetime__day--today.ad-datetime__day--selected {
+    background: var(--ad-blue);
+    color: #ffffff;
+  }
+  [data-ad-appearance="auto"] .ad-datetime__arrows button {
+    color: #ededed;
+  }
+  [data-ad-appearance="auto"] .ad-datetime__button,
+  [data-ad-appearance="auto"] .ad-datetime__time-field,
+  [data-ad-appearance="auto"] .ad-datetime__ampm {
+    background: rgb(118 118 128 / 0.24);
+  }
+  [data-ad-appearance="auto"] .ad-datetime__ampm button.ad-datetime__ampm--active {
+    background: #6c6c71;
+    color: #ffffff;
+  }
+}

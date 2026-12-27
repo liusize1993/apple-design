@@ -1,0 +1,154 @@
+/* Keyboard — iOS 27 Sketch 读数（402 宽 iPhone Alpha）：
+   Stack 402×332，建议行 y24 高25，键区 y49 高205（4×43、行距11），
+   底部 Emoji/Mic y254 高78；键行内边距 6.67、键距 6、字母键 33.5×43。
+   浅色键填充 #ffffff@0.67、字 #000000、字母 23 / 123 键 19；
+   深色键填充 #ededed@0.17、字 #ffffff，底 #262626@0.90。
+   键圆角与浅色底 Sketch JSON 未给出（浅色 Alpha master 不在本页），
+   圆角取 8.5、浅色底取 #cfd2d8。 */
+.ad-keyboard {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding-top: 24px;
+  background: #cfd2d8;
+  color: #000000;
+  font-family: var(--ad-font);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 建议行：18 字，三格均分，1×24 分隔线，左右内边距 16 */
+.ad-keyboard__suggestions {
+  display: flex;
+  align-items: center;
+  height: 25px;
+  margin: 0 16px;
+}
+
+.ad-keyboard__suggestion {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 25px;
+  margin: 0;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: 400 18px/21px var(--ad-font);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.ad-keyboard__suggestion + .ad-keyboard__suggestion {
+  border-left: 1px solid rgb(0 0 0 / 0.22);
+}
+
+/* 键区 */
+.ad-keyboard__pad {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 0 6.67px;
+}
+
+.ad-keyboard__row {
+  display: flex;
+  gap: 6px;
+  height: 43px;
+}
+
+/* 第二行字母键左右各内缩 20（A 键 x=20） */
+.ad-keyboard__row--inset {
+  padding: 0 20px;
+}
+
+.ad-keyboard__key {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 8.5px;
+  background: rgb(255 255 255 / 0.67);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.3);
+  color: inherit;
+  font: 400 23px/41px var(--ad-font);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ad-keyboard__key--small {
+  font-size: 19px;
+}
+
+.ad-keyboard__key:active {
+  background: rgb(255 255 255 / 0.35);
+}
+
+.ad-keyboard__key:focus-visible,
+.ad-keyboard__suggestion:focus-visible,
+.ad-keyboard__bottom-button:focus-visible {
+  outline: 2px solid var(--ad-tint);
+  outline-offset: 1px;
+}
+
+/* 底部 Emoji / Mic：78 高，图标左右内边距 32 */
+.ad-keyboard__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 78px;
+  padding: 0 32px;
+}
+
+.ad-keyboard__bottom-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 深色：底 #262626@0.90、键 #ededed@0.17、字 #ffffff（Dark Alpha 读数） */
+[data-ad-appearance="dark"] .ad-keyboard {
+  background: rgb(38 38 38 / 0.9);
+  color: #ffffff;
+}
+[data-ad-appearance="dark"] .ad-keyboard__key {
+  background: rgb(237 237 237 / 0.17);
+  box-shadow: none;
+}
+[data-ad-appearance="dark"] .ad-keyboard__key:active {
+  background: rgb(237 237 237 / 0.32);
+}
+[data-ad-appearance="dark"] .ad-keyboard__suggestion + .ad-keyboard__suggestion {
+  border-left-color: rgb(255 255 255 / 0.22);
+}
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-keyboard {
+    background: rgb(38 38 38 / 0.9);
+    color: #ffffff;
+  }
+  [data-ad-appearance="auto"] .ad-keyboard__key {
+    background: rgb(237 237 237 / 0.17);
+    box-shadow: none;
+  }
+  [data-ad-appearance="auto"] .ad-keyboard__key:active {
+    background: rgb(237 237 237 / 0.32);
+  }
+  [data-ad-appearance="auto"] .ad-keyboard__suggestion + .ad-keyboard__suggestion {
+    border-left-color: rgb(255 255 255 / 0.22);
+  }
+}

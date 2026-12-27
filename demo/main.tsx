@@ -1,9 +1,10 @@
 import { StrictMode, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  ActionSheet, ActivityView, Alert, Button, Checkbox, ComboBox, EmptyState, List, ListRow,
+  ActionSheet, ActivityView, Alert, Button, Checkbox, ColorPicker, ComboBox,
+  DateTimePicker, EmptyState, FaceID, Keyboard, List, ListRow,
   Layout, ListSection, Menu, NavigationBar, Notification, PageControl, Picker,
-  PopUpButton, Popover, ProgressIndicator, Radio, SearchField, SegmentedControl,
+  PopUpButton, Popover, ProductBezel, ProgressIndicator, Radio, SearchField, SegmentedControl,
   Sheet, Sidebar, Slider, Stepper, TabBar, TextField, Toggle, Toolbar,
   Window,
 } from "../src";
@@ -33,6 +34,7 @@ const icons = {
   copy: <Glyph d="M9 9h11v11H9zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />,
   plus: <Glyph d="M12 5v14M5 12h14" />,
   search: <Glyph d="m21 21-4.3-4.3M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z" />,
+  play: <Glyph d="M7 4.5v15l13-7.5z" />,
 };
 
 function Demo(): ReactNode {
@@ -58,7 +60,7 @@ function Demo(): ReactNode {
   return (
     <div className="demo ad-container">
       <NavigationBar title="设置" size="large" actions={[{ icon: icons.search, label: "搜索" }]} />
-      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.17 · 一套参数适配手机平板桌面 · <a href="#design">设计图</a> · <a href="#compare">对照</a></p>
+      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.18 · 一套参数适配手机平板桌面 · <a href="#design">设计图</a> · <a href="#compare">对照</a></p>
 
       <nav className="cat-nav"><a href="#colors">Colors</a><a href="#materials">Materials</a><a href="#text-styles">Text Styles</a><a href="#layout-guides">Layout Guides</a><a href="#product-bezels">Product Bezels</a><a href="#notification">Notification</a><a href="#activity-views">Activity Views</a><a href="#action-sheets">Action Sheets</a><a href="#alerts">Alerts</a><a href="#buttons">Buttons</a><a href="#color-pickers">Color Pickers</a><a href="#date-time-pickers">Date/Time Pickers</a><a href="#empty-states">Empty States</a><a href="#faceid">FaceID</a><a href="#keyboards">Keyboards</a><a href="#lists">Lists</a><a href="#menus">Menus</a><a href="#page-controls">Page Controls</a><a href="#popovers">Popovers</a><a href="#progress-indicators">Progress Indicators</a><a href="#segmented-controls">Segmented Controls</a><a href="#sheets">Sheets</a><a href="#sidebars">Sidebars</a><a href="#sliders">Sliders</a><a href="#steppers">Steppers</a><a href="#tab-bars">Tab Bars</a><a href="#text-fields">Text Fields</a><a href="#toggles">Toggles</a><a href="#toolbars">Toolbars</a><a href="#macos-extra">macOS 额外</a></nav>
 
@@ -90,10 +92,9 @@ function Demo(): ReactNode {
         <div className="card" style={{padding:0,overflow:"hidden"}}>
           <Layout fullHeight={false}>
             <List style="grouped">
-              <ListSection header="Layout 包裹的列表" footer="左右 16、上 20、下 32，另加安全区；列表不再叠加自己的边距">
-                <ListRow title="飞行模式" icon={icons.plane} iconBackground="var(--ad-orange)" trailing={<Toggle checked={plane} onChange={setPlane} />} />
-                <ListRow title="无线局域网" icon={icons.wifi} iconBackground="var(--ad-blue)" value="HomeWiFi" accessory="chevron" onClick={() => {}} />
-                <ListRow title="通知" icon={icons.bell} iconBackground="var(--ad-red)" accessory="chevron" onClick={() => setNotice(true)} />
+              <ListSection header="Header" footer="Footer">
+                <ListRow title="Title" subtitle="Subtitle" value="Detail" accessory="chevron" onClick={() => {}} />
+                <ListRow title="Title" value="Detail" trailing={<Toggle checked={plane} onChange={setPlane} />} />
               </ListSection>
             </List>
           </Layout>
@@ -102,13 +103,13 @@ function Demo(): ReactNode {
 
       <section id="product-bezels">
         <h2>Product Bezels</h2>
-        <div className="card missing">缺失：Product Bezels 尚未实现</div>
+        <ProductBezel style={{ maxWidth: 340 }} />
       </section>
 
       <section id="notification">
         <h2>Notification</h2>
         <div className="card">
-          <div className="row"><Button variant="tinted" onClick={()=>setNotice(true)}>通知横幅</Button></div>
+          <div className="row"><Button variant="tinted" onClick={()=>setNotice(true)}>Notification</Button></div>
         </div>
       </section>
 
@@ -136,57 +137,64 @@ function Demo(): ReactNode {
       <section id="buttons">
         <h2>Buttons</h2>
         <div className="card">
-          <div className="row"><Button>继续</Button><Button variant="tinted">添加</Button><Button variant="gray">稍后</Button><Button variant="plain">取消</Button></div>
-          <div className="row"><Button size="small">小</Button><Button size="regular" icon={icons.plus}>新建</Button><Button size="large" role="destructive">删除</Button></div>
-          <Button size="large" fullWidth>立即开始</Button>
+          <div className="row"><Button>Label</Button><Button variant="tinted">Label</Button><Button variant="gray">Label</Button><Button variant="plain">Label</Button></div>
+          <div className="row"><Button size="small">Label</Button><Button size="regular" icon={icons.play}>Play</Button><Button size="large">Label</Button><Button variant="tinted" role="destructive">Label</Button></div>
+          <Button size="large" fullWidth>Label</Button>
         </div>
       </section>
 
       <section id="color-pickers">
         <h2>Color Pickers</h2>
-        <div className="card missing">缺失：Color Pickers 尚未实现</div>
+        <ColorPicker />
       </section>
 
       <section id="date-time-pickers">
         <h2>Date and Time Pickers</h2>
-        <div className="card missing">缺失：Date and Time Pickers 尚未实现</div>
+        <div className="card" style={{padding:0,overflow:"hidden"}}><DateTimePicker /></div>
+        <div className="card" style={{marginTop:12}}><DateTimePicker variant="compact" /></div>
         <div className="card" style={{marginTop:12}}><Picker value={fruit} onChange={setFruit} options={[{label:"苹果",value:"apple"},{label:"香蕉",value:"banana"},{label:"橙子",value:"orange"},{label:"葡萄",value:"grape"},{label:"西瓜",value:"melon"},{label:"桃子",value:"peach"}]} /></div>
       </section>
 
       <section id="empty-states">
         <h2>Empty States</h2>
         <div className="card">
-          <EmptyState icon={icons.star} title="暂无收藏" message="收藏的内容会出现在这里" actionLabel="去看看" onAction={()=>{}} />
+          <EmptyState icon={icons.star} title="VIP" message="Quickly access mail from important people in your VIP mailbox." />
+          <EmptyState icon={icons.bell} title="No Reminders" message="You’ve completed all tasks." />
+          <EmptyState icon={icons.plus} title="No Notes" message="Start by adding a note." />
         </div>
       </section>
 
       <section id="faceid">
         <h2>FaceID</h2>
-        <div className="card missing">缺失：FaceID 尚未实现</div>
+        <div className="card"><FaceID /><FaceID state="success" /></div>
       </section>
 
       <section id="keyboards">
         <h2>Keyboards</h2>
-        <div className="card missing">缺失：Keyboards 尚未实现</div>
+        <div className="card" style={{padding:0,overflow:"hidden"}}><Keyboard /></div>
       </section>
 
       <section id="lists">
         <h2>Lists</h2>
         <List style="grouped">
-          <ListSection header="连接" footer="飞行模式开启时关闭无线连接">
-            <ListRow title="飞行模式" icon={icons.plane} iconBackground="var(--ad-orange)" trailing={<Toggle checked={plane} onChange={setPlane} />} />
-            <ListRow title="无线局域网" icon={icons.wifi} iconBackground="var(--ad-blue)" value="HomeWiFi" accessory="chevron" onClick={() => {}} />
-            <ListRow title="通知" icon={icons.bell} iconBackground="var(--ad-red)" accessory="chevron" onClick={() => setNotice(true)} />
+          <ListSection header="Header" footer="Footer">
+            <ListRow title="Title" subtitle="Subtitle" value="Detail" accessory="chevron" onClick={() => {}} />
+            <ListRow title="Title" value="Detail" accessory="chevron" onClick={() => {}} />
+            <ListRow title="Pop-up button" value="Label" accessory="chevron" onClick={() => {}} />
+          </ListSection>
+          <ListSection header="Header" footer="Footer">
+            <ListRow title="Title" trailing={<Stepper value={count} min={0} max={10} onValueChange={setCount} />} />
+            <ListRow title="Title" trailing={<Toggle checked={wifi} onChange={setWifi} />} />
+            <ListRow title="Title" trailing={<Toggle checked={plane} onChange={setPlane} />} />
+            <ListRow title="Title" trailing={<span style={{width:160,display:"block"}}><Slider value={volume} onValueChange={setVolume} /></span>} />
           </ListSection>
           <ListSection>
-            <ListRow title="通用" icon={icons.gear} iconBackground="var(--ad-gray)" accessory="chevron" onClick={() => {}} />
-            <ListRow title="立即备份" variant="button" onClick={() => {}} />
+            <ListRow title="Action" variant="button" onClick={() => {}} />
+            <ListRow title="Destructive Action" variant="button" destructive onClick={() => {}} />
+            <ListRow title="Disabled Action" variant="button" disabled />
           </ListSection>
         </List>
-      </section>
-
-      <section>
-        <h2>长文字列表</h2>
+        <div className="label" style={{margin:"20px 20px 8px"}}>长文字列表</div>
         <List style="grouped">
           <ListSection header="任务" footer="长标题和副标题完整换行，右侧标签贴右">
             <ListRow title="指南针三把锁与接口" subtitle="长线和波段趋势生成公式还没破解，继续分段研究，直到数据九成像为止" value="长任务" accessory="chevron" onClick={() => setSheet(true)} />
@@ -321,9 +329,9 @@ function Demo(): ReactNode {
         />
       </div>
 
-      <Alert open={alert} onClose={() => setAlert(false)} title="删除这条记录" message="删除后无法恢复" actions={[
-        { label: "取消", role: "cancel" },
-        { label: "删除", role: "destructive", preferred: true },
+      <Alert open={alert} onClose={() => setAlert(false)} title="A Short Title Is Best" message="A message should be a short, complete sentence." actions={[
+        { label: "Label", role: "cancel" },
+        { label: "Label", preferred: true },
       ]} />
       <ActionSheet open={actions} onClose={() => setActions(false)} title="A Short Title Is Best" message="A message should be a short, complete sentence." actions={[
         { label: "Action 1", role: "destructive" }, { label: "Action 2" }, { label: "Action 3" },
@@ -348,7 +356,7 @@ function Demo(): ReactNode {
         ]}
         actions={[{ label: "复制链接", icon: icons.copy }, { label: "收藏", icon: icons.star }]}
       />
-      <Notification open={notice} onClose={() => setNotice(false)} title="提醒" message="这是一条 iOS 通知横幅" time="现在" icon={icons.bell} iconBackground="var(--ad-red)" />
+      <Notification open={notice} onClose={() => setNotice(false)} title="App Name" message="Notification Content" time="now" icon={icons.bell} iconBackground="var(--ad-red)" />
     </div>
   );
 }
@@ -635,7 +643,7 @@ function ComparePage(): ReactNode {
   return (
     <div className="demo compare ad-container">
       <NavigationBar title="对照" size="large" />
-      <p className="sub">左独立规格 fixture（纯量取值渲染），右真组件 27.0.17，同宽 390 · <a href="./">组件展示</a> · <a href="#design">设计图</a></p>
+      <p className="sub">左独立规格 fixture（纯量取值渲染），右真组件 27.0.18，同宽 390 · <a href="./">组件展示</a> · <a href="#design">设计图</a></p>
       <div className="compare-grid">
         <div><h2 className="compare-h">设计目标（规格 fixture）</h2><SpecFixture /></div>
         <div>

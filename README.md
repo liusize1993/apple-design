@@ -47,7 +47,8 @@ export function Settings() {
 
 Controls: `Button`, `Toggle`, `SegmentedControl`, `Slider`,
 `Stepper`, `PageControl`, `ProgressIndicator`, `Picker`,
-`PopUpButton`, `Checkbox`, `Radio`, `ComboBox`.
+`PopUpButton`, `Checkbox`, `Radio`, `ComboBox`, `ColorPicker`,
+`DateTimePicker`, `Keyboard`.
 
 Layout and lists: `Layout`, `List`, `ListSection`, `ListRow`, `TextField`,
 `SearchField`, `Table`.
@@ -56,7 +57,7 @@ Overlays: `Alert`, `ActionSheet`, `Sheet`, `Menu`, `Popover`,
 `Notification`, `ActivityView`, `EmptyState`.
 
 Navigation and chrome: `TabBar`, `Toolbar`, `NavigationBar`,
-`Sidebar`, `Window`.
+`Sidebar`, `Window`, `FaceID`, `ProductBezel`.
 
 Every component exports its props type, for example `ButtonProps`
 and `ListRowProps`. Component names carry no prefix.
@@ -93,6 +94,20 @@ The package version follows the Apple design generation:
 will use 28.0.0.
 
 ## Changelog
+
+27.0.18: New `ColorPicker`, `DateTimePicker`, `FaceID`, `Keyboard`
+and `ProductBezel` components, completing the kit page list — the
+showcase has no missing-component placeholders left. ProductBezel
+draws the iPhone frame in CSS at the kit Product Bezels proportions
+(450x920 frame around the 402x874 screen; the kit component is a
+bitmap and no Apple assets are bundled, so corner radii, metal
+gradients, side buttons and the Dynamic Island are approximations).
+Showcase specimens now use the kit example text: Buttons Label/Play,
+Empty States VIP / No Reminders / No Notes, Notification App Name /
+Notification Content / now, Lists Header/Footer/Title/Subtitle/
+Detail rows with stepper, toggles, slider and action rows, and the
+Alert specimen title/message. No solid-red button in the showcase;
+destructive stays red text on a tinted capsule.
 
 27.0.17: ActionSheet exactly to the kit Action Sheets/Light master —
 title/message left-aligned (17 semibold / 15 regular black 68%),

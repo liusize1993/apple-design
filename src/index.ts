@@ -32,6 +32,16 @@ export { Picker } from "./components/Picker";
 export type { PickerProps, PickerOption } from "./components/Picker";
 export { PopUpButton } from "./components/PopUpButton";
 export type { PopUpButtonProps } from "./components/PopUpButton";
+export { ColorPicker } from "./components/ColorPicker";
+export type { ColorPickerProps } from "./components/ColorPicker";
+export { DateTimePicker } from "./components/DateTimePicker";
+export type { DateTimePickerProps } from "./components/DateTimePicker";
+export { FaceID } from "./components/FaceID";
+export type { FaceIDProps } from "./components/FaceID";
+export { Keyboard } from "./components/Keyboard";
+export type { KeyboardProps } from "./components/Keyboard";
+export { ProductBezel } from "./components/ProductBezel";
+export type { ProductBezelProps, ProductBezelColor } from "./components/ProductBezel";
 
 export { Alert } from "./components/Alert";
 export type { AlertProps, AlertAction } from "./components/Alert";
