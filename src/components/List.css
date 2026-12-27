@@ -1,5 +1,5 @@
 /* List / ListSection / ListRow — iOS 27 Settings list. Row height 52,
-   separator 左内缩20（解锁读数 Separator Light 370×1 左内缩20 描边 #E6E6E6 1px；与 Dimensions Separator 0.5 冲突保留，线高仍 0.5、色走 separator token），margin/readable width from Dimensions;
+   separator 左内缩16（Sketch 读数20与行内边距16冲突，Konsta/Framework7/Ionic 三家均为16，2026-12-27 取16），margin/readable width from Dimensions;
    Sketch grouped card radius 26. Its leading placeholder is 22x22
    radius 11, but that is not the generic Settings icon tile; the
    existing 29x29 radius 7 tile is retained and the distinction is
@@ -28,8 +28,6 @@
 
 .ad-list-section__header,
 .ad-list-section__footer {
-  font: var(--ad-text-footnote);
-  letter-spacing: -0.08px;
   color: var(--ad-secondary-label);
   /* Sketch Header/Footer symbols: text x=16 within the 370-wide
      section, aligned with row content padding 16. */
@@ -37,8 +35,21 @@
   overflow-wrap: anywhere;
 }
 
+/* Section header is a title, not a footnote: Sketch Header symbol
+   reads 17 semibold, matching Konsta BlockTitle (17/600) and
+   Framework7 block-title (17/600, rgba(0,0,0,0.6), margin-bottom
+   10); Ionic list-header is larger still (22/700). Margin-bottom 8
+   sits between Ionic 6 and Framework7 10. Checked 2026-12-27
+   against konsta 5.6.0, framework7 9.4.0, @ionic/core 9.1.2. */
 .ad-list-section__header {
-  margin-bottom: 6px;
+  font: 600 17px/22px var(--ad-font);
+  letter-spacing: -0.43px;
+  margin-bottom: 8px;
+}
+
+.ad-list-section__footer {
+  font: var(--ad-text-footnote);
+  letter-spacing: -0.08px;
 }
 
 .ad-list-section__footer {
@@ -97,7 +108,11 @@
 .ad-list-row::after {
   content: "";
   position: absolute;
-  left: 20px; /* Separator 左内缩20 解锁读数 */
+  /* Separator inset = row padding 16. The Sketch separator reading
+     of 20 conflicts with row padding 16; Konsta, Framework7 and
+     Ionic iOS all inset the hairline to the content edge (16),
+     checked 2026-12-27, so 16 wins. */
+  left: 16px;
   right: 0;
   bottom: 0;
   height: var(--ad-separator-height);

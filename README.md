@@ -84,6 +84,13 @@ will use 28.0.0.
 
 ## Changelog
 
+27.0.10: Values the Apple kit does not specify, checked against
+Konsta UI 5.6.0, Framework7 9.4.0 and Ionic 9.1.2 iOS mode:
+list section header is 17 semibold (was 13 footnote), separator
+inset 16 aligned with row padding (was 20), sheet footer padding
+16 on all sides plus safe area with a 16 gap between side-by-side
+actions.
+
 27.0.9: Sheet/List margins verified against the Apple iOS 27
 Sketch kit: grouped list card inset 16 (370-wide content on a
 402 frame, was 20), section header/footer text inset 16, section

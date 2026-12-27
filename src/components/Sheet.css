@@ -105,12 +105,31 @@
 
 /* Pinned actions inside the sheet surface: sheet background extends
    behind the footer, the scroll area ends above it, and nothing but
-   the safe area sits below it. */
+   the safe area sits below it. No Apple kit sheet footer exists;
+   checked 2026-12-27 against Konsta 5.6.0 (bottom Toolbar px-16,
+   pb safe+16, inner height 48, gap 16), Framework7 9.4.0 (toolbar
+   inner padding 16, large button 48) and Ionic 9.1.2 iOS (footer
+   toolbar safe-area bottom, default button ~53). Consensus: side
+   inset 16, bottom safe+16, large action height 48-53 (ours keeps
+   the kit-measured Buttons Large 50). Top padding 16 matches the
+   bottom and Konsta Block vertical padding. */
 .ad-sheet-footer {
   flex: none;
   margin-top: auto;
   background: var(--ad-grouped-background);
-  padding: 12px 16px max(16px, env(safe-area-inset-bottom, 0px));
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Side-by-side actions share the width with a 16 gap (Konsta
+   toolbar gap). A single wrapper child is left untouched. */
+.ad-sheet-footer:has(> :nth-child(2)) {
+  display: flex;
+  gap: 16px;
+}
+
+.ad-sheet-footer:has(> :nth-child(2)) > * {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 @keyframes ad-sheet-fade {
