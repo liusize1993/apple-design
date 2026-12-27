@@ -1,7 +1,8 @@
 /* ActionSheet — Sketch iOS Action Sheets/Light: card radius 34,
-   padding 14, action rows 232x48 with 10 vertical gap; title Semibold 17,
-   description Regular 15. The 260-wide symbol is not used as a responsive
-   component width; existing Figma Actions spacing 8 remains between cards. */
+   padding 14, action rows 48 high with 10 vertical gap; title Semibold 17,
+   description Regular 15. The 260-wide symbol is a specimen, not the
+   presented width: on a 402 screen the sheet spans with 16 side margins
+   (370 max), narrowing fluidly on smaller phones. */
 .ad-actionsheet-scrim {
   position: fixed;
   inset: 0;
@@ -17,11 +18,11 @@
 }
 
 .ad-actionsheet {
-  width: min(260px, calc(100% - 16px));
+  width: min(370px, calc(100vw - 32px));
   max-height: 100%;
   overflow-y: auto;
-  margin: 8px;
-  margin-bottom: max(8px, env(safe-area-inset-bottom));
+  margin: 0;
+  margin-bottom: max(16px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 8px; /* Actions 间距8 读数 */
@@ -128,7 +129,4 @@
   }
 }
 
-/* Responsive: action sheet caps and centers on wide screens. */
-@media (min-width: 768px) {
-  .ad-actionsheet { width: min(260px, calc(100% - 16px)); margin-inline: auto; }
-}
+/* Wide screens: same 370 cap, centered by scrim flex. */

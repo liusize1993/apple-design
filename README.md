@@ -94,6 +94,12 @@ will use 28.0.0.
 
 ## Changelog
 
+27.0.15: ActionSheet presented width is responsive — 16px side margins
+on phones, capped at 370 (402 screen minus margins) instead of the
+260 specimen width; rows stay full-width inside the 14 padding at 48
+high. Menu width clamps to viewport minus 16 with fluid items; Alert
+already narrowed via min(300px, 100%).
+
 27.0.14: Glass surfaces (TabBar, Toolbar, glass/tinted buttons, Menu,
 Popover, Alert, ActionSheet, Notification, NavigationBar controls,
 Sheet edge) adopt Konsta UI 5.6.0's light-glass recipe, adapted under

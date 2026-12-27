@@ -39,7 +39,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 210px;
+  width: calc(100% - 12px); /* 210 at the 250 kit width, fluid below */
   margin-inline: 6px;
   min-height: 42px;
   padding: 11px 0;

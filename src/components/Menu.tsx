@@ -85,9 +85,13 @@ export function Menu({
   width: widthProp,
   className,
 }: MenuProps) {
-  const width =
+  const baseWidth =
     widthProp ??
     (typeof window !== "undefined" && window.innerWidth >= 1024 ? 244 : 250);
+  const width =
+    typeof window !== "undefined"
+      ? Math.min(baseWidth, window.innerWidth - 16)
+      : baseWidth;
   const [openState, setOpenState] = useState(false);
   const open = openProp ?? openState;
   const triggerRef = useRef<HTMLSpanElement>(null);
