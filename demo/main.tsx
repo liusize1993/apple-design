@@ -58,7 +58,7 @@ function Demo(): ReactNode {
   return (
     <div className="demo ad-container">
       <NavigationBar title="设置" size="large" actions={[{ icon: icons.search, label: "搜索" }]} />
-      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.11 · 一套参数适配手机平板桌面</p>
+      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.11 · 一套参数适配手机平板桌面 · <a href="#design">设计图</a></p>
 
       <section>
         <h2>Colors</h2>
@@ -288,8 +288,119 @@ function Demo(): ReactNode {
   );
 }
 
+
+/** Muse 管家 v7 设计图复刻 + iOS 27 组件包量取值。 */
+function DesignPage(): ReactNode {
+  const [tab, setTab] = useState(0);
+  const [sheet, setSheet] = useState(false);
+  const values: Array<[string, string, string]> = [
+    ["分组卡片左右边距", "16", "设计图量取"],
+    ["分区标题文字内缩", "16，与行内容对齐", "设计图量取"],
+    ["分区间距", "20", "设计图量取"],
+    ["行左右内边距", "16", "设计图量取"],
+    ["行高", "Regular 52 / Large 68", "设计图量取"],
+    ["行标题 / 副标题字号", "17 / 15", "设计图量取"],
+    ["弹层抓手", "60×4，y=5", "设计图量取"],
+    ["弹层标题", "y=27，高 22，17 Semibold 居中，工具栏高 70", "设计图量取"],
+    ["底部大按钮高", "50", "设计图量取"],
+    ["分区标题字号字重", "17 Semibold", "设计图 + Konsta / Framework7 一致"],
+    ["分隔线左内缩", "16", "设计图未定，三家共识"],
+    ["弹层底部操作区", "左右 16，上下 16，按钮间距 16 等宽", "设计图未定，三家共识"],
+  ];
+  return (
+    <div className="demo ad-container">
+      <NavigationBar title="设计图" size="large" />
+      <p className="sub">Muse 管家 v7 定版复刻 · 用真组件搭 · <a href="./">返回组件展示</a></p>
+
+      <section>
+        <h2>任务页</h2>
+        <div className="phone">
+          <div className="phone-body">
+            <p className="conclusion">3 件要留意</p>
+            <List style="grouped">
+              <ListSection header="异常">
+                <ListRow title="指南针三把锁与接口" subtitle="趋势公式还没破解，继续分段研究" value="长任务" accessory="chevron" onClick={() => setSheet(true)} />
+                <ListRow title="组件库在线字体" subtitle="安卓手机上确认 MiSans 是否生效" value="待确认" accessory="chevron" onClick={() => setSheet(true)} />
+              </ListSection>
+              <ListSection>
+                <ListRow title="定时任务" accessory="chevron" onClick={() => {}} />
+                <ListRow title="跟踪事项" accessory="chevron" onClick={() => {}} />
+                <ListRow title="记录" accessory="chevron" onClick={() => {}} />
+              </ListSection>
+            </List>
+          </div>
+          <TabBar tabs={[
+            { label: "任务", icon: icons.home, badge: "3" },
+            { label: "体检", icon: icons.chart },
+            { label: "记忆", icon: icons.star },
+            { label: "清理", icon: icons.trash },
+            { label: "画像", icon: icons.person },
+            { label: "时间轴", icon: icons.bell },
+          ]} selectedIndex={tab} onChange={setTab} />
+        </div>
+      </section>
+
+      <section>
+        <h2>体检页</h2>
+        <div className="phone">
+          <div className="phone-body center">
+            <div className="ring"><span>92</span></div>
+            <p className="sub" style={{ margin: 0 }}>健康分 = 真实公式结果，无比例弧、无百分比</p>
+            <Button size="large" fullWidth>提交清理申请</Button>
+            <List style="grouped">
+              <ListSection header="计数">
+                <ListRow title="记忆" value="85" />
+                <ListRow title="任务" value="85" />
+                <ListRow title="清理轮次" value="5" />
+              </ListSection>
+            </List>
+          </div>
+          <TabBar tabs={[
+            { label: "任务", icon: icons.home, badge: "3" },
+            { label: "体检", icon: icons.chart },
+            { label: "记忆", icon: icons.star },
+            { label: "清理", icon: icons.trash },
+            { label: "画像", icon: icons.person },
+            { label: "时间轴", icon: icons.bell },
+          ]} selectedIndex={1} onChange={setTab} />
+        </div>
+      </section>
+
+      <section>
+        <h2>详情弹层</h2>
+        <div className="card">
+          <Button size="large" fullWidth onClick={() => setSheet(true)}>打开任务详情弹层</Button>
+        </div>
+      </section>
+
+      <section>
+        <h2>iOS 27 组件包量取值</h2>
+        <List style="grouped">
+          <ListSection header="数值" footer="只放咱们量到的数值，不放苹果组件包文件">
+            {values.map(([name, value, source]) => (
+              <ListRow key={name} title={name} subtitle={source} value={value} />
+            ))}
+          </ListSection>
+        </List>
+      </section>
+
+      <Sheet open={sheet} onClose={() => setSheet(false)} detents={["medium", "large"]} initialDetent="large" title="指南针三把锁与接口"
+        footer={<><Button size="large" variant="gray" onClick={() => setSheet(false)}>申请关闭</Button><Button size="large" onClick={() => setSheet(false)}>申请标完成</Button></>}>
+        <List style="grouped">
+          <ListSection header="状态">
+            <ListRow title="节奏" value="每 30 分钟检查一次" />
+            <ListRow title="上次" value="双九成验收完成，继续研究趋势公式" />
+            <ListRow title="完成条件" value="最终三把锁数据至少九成像" />
+            <ListRow title="下一步" value="分段并行研究长线和波段趋势" />
+          </ListSection>
+        </List>
+      </Sheet>
+    </div>
+  );
+}
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Demo />
+    {window.location.hash === "#design" ? <DesignPage /> : <Demo />}
   </StrictMode>,
 );

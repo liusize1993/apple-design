@@ -17,3 +17,11 @@ body { margin: 0; background: var(--ad-grouped-background); color: var(--ad-labe
 
 @media (min-width: 768px) { .demo { max-width: var(--ad-readable-width); } .demo .tabbar-wrap { max-width: var(--ad-readable-width); } }
 @media (min-width: 1024px) { .demo { max-width: 860px; } }
+
+.phone { background: var(--ad-grouped-background); border: 1px solid var(--ad-separator); border-radius: 36px; overflow: hidden; max-width: 390px; margin: 0 auto; }
+.phone-body { padding: 20px 0 16px; display: flex; flex-direction: column; gap: 16px; min-height: 420px; }
+.phone-body.center { align-items: center; padding-left: 16px; padding-right: 16px; }
+.phone-body.center .ad-list { align-self: stretch; }
+.conclusion { font: var(--ad-text-title1); margin: 0 20px; }
+.ring { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--ad-gray3); display: grid; place-items: center; font: var(--ad-text-title1); }
+.demo a { color: var(--ad-blue); text-decoration: none; }
