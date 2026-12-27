@@ -38,25 +38,20 @@
 
 /* Arrow: rotated square sharing the glass fill, pointing up by default. */
 .ad-popover-arrow {
+  /* Kit cartouche arrow 56x13, not a rotated diamond. */
   position: absolute;
-  top: -7px;
-  width: 16px;
-  height: 16px;
-  margin-left: -8px;
+  top: -13px;
+  width: 56px;
+  height: 13px;
+  margin-left: -28px;
   background: var(--ad-material-thick);
-  border-top: 0.5px solid var(--ad-glass-border);
-  border-left: 0.5px solid var(--ad-glass-border);
-  border-top-left-radius: 3px;
-  transform: rotate(45deg);
+  clip-path: path("M0 13 C14 13 20 0 28 0 C36 0 42 13 56 13 Z");
 }
 
 .ad-popover-above .ad-popover-arrow {
   top: auto;
-  bottom: -7px;
-  border: 0;
-  border-bottom: 0.5px solid var(--ad-glass-border);
-  border-right: 0.5px solid var(--ad-glass-border);
-  border-bottom-right-radius: 3px;
+  bottom: -13px;
+  transform: rotate(180deg);
 }
 
 @keyframes ad-popover-in {
@@ -74,5 +69,4 @@
 
 /* 桌面档：macOS 解锁读数 Popover 阴影同 Menu bottom，圆角20。 */
 [data-ad-form-factor="macos"] .ad-popover { border-radius: var(--ad-mac-popover-radius); box-shadow: var(--ad-mac-shadow-menu); }
-
-
+.ad-popover { box-shadow: 0 10px 100px rgb(0 0 0 / 0.3); }

@@ -100,10 +100,25 @@
 /* glass 底色/模糊/描边来自 base.css 的 .ad-glass，这里只定文字色 */
 .ad-button--glass {
   color: var(--ad-label);
+  /* Kit Glass/Default: blur 6, saturation 2, four fill layers. */
+  background:
+    linear-gradient(rgb(248 248 248 / 0.2), rgb(248 248 248 / 0.2)),
+    linear-gradient(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.25)),
+    linear-gradient(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.25)),
+    linear-gradient(rgb(68 68 68 / 0.6), rgb(68 68 68 / 0.6));
+  -webkit-backdrop-filter: blur(6px) saturate(200%);
+  backdrop-filter: blur(6px) saturate(200%);
 }
 /* glass + tint：tint 半透明底、白字，保留玻璃模糊与高光 */
 .ad-button.ad-button--glass-tinted {
-  background: color-mix(in srgb, var(--ad-button-tint) 75%, transparent);
+  /* Kit Glass Prominent: white 96% + tint layers over tinted glass
+     (blur 6, saturation 1); backdrop must not be flattened away. */
+  background:
+    linear-gradient(rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.96)),
+    linear-gradient(var(--ad-button-tint), var(--ad-button-tint));
+  background-blend-mode: overlay, normal;
+  -webkit-backdrop-filter: blur(6px) saturate(100%);
+  backdrop-filter: blur(6px) saturate(100%);
   color: var(--ad-on-tint);
 }
 

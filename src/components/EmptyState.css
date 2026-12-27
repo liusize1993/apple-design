@@ -55,3 +55,6 @@
 .ad-emptystate-action:active {
   background: color-mix(in srgb, var(--ad-tint) 25%, transparent);
 }
+.ad-emptystate-title { font: 700 22px/26px var(--ad-font); color: rgb(60 60 67 / 0.6); }
+.ad-emptystate-message { font: 500 22px/26px var(--ad-font); color: rgb(60 60 67 / 0.6); max-width: 338px; }
+.ad-emptystate-action { width: min(330px, 100%); height: 52px; min-height: 52px; }

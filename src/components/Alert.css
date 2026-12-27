@@ -112,5 +112,4 @@
 [data-ad-form-factor="macos"] .ad-alert-button { min-height: var(--ad-mac-alert-button-height); padding: 4px 16px; font-size: var(--ad-mac-font-size); line-height: 18px; }
 [data-ad-form-factor="macos"] .ad-alert-text { padding: var(--ad-mac-dialog-top-padding); }
 [data-ad-form-factor="macos"] .ad-alert-actions { padding: var(--ad-mac-dialog-buttons-padding); }
-
-
+.ad-alert { border: none; } .ad-alert-actions-row .ad-alert-button { flex: 0 0 132px; }

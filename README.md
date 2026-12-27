@@ -94,6 +94,21 @@ will use 28.0.0.
 
 ## Changelog
 
+27.0.13: Doubao findings verified against the iOS 27 Sketch kit JSON.
+Fixed: tinted/neutral glass recipes (blur 6), TextField default
+underline style, ActionSheet 260 single card incl. cancel, list
+separator 1px black 12% with 16 tail inset (row Stack bottom border
+exists in kit; earlier "no separator layer" claim corrected), sheet
+white surface / 62 top inset / 50px 18% shadow, popover 56x13
+cartouche arrow + 100px 30% shadow, bottom toolbar 56 with 48 glass
+buttons, EmptyState 22/22 muted text + 330x52 CTA, sidebar selected
+radius 22, menu item 210 / line-height 20, alert buttons 132,
+compare tab bar container-width fix, demo tab counts within kit
+limits, Colors dark/gray swatches. Liquid Glass refraction
+(distortion/depth in kit) remains approximated with backdrop
+blur/saturation in CSS; no browser distortion pipeline is shipped.
+Indigo light #6155f5 verified correct (dark is #6d7cff).
+
 27.0.12: macOS metrics are scoped to
 `data-ad-form-factor="macos"` instead of viewport/container width,
 so iOS large buttons stay 50px/17px and iOS sheets keep their top

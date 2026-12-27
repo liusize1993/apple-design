@@ -17,7 +17,7 @@
 }
 
 .ad-actionsheet {
-  width: min(430px, 100%);
+  width: min(260px, calc(100% - 16px));
   max-height: 100%;
   overflow-y: auto;
   margin: 8px;
@@ -130,5 +130,5 @@
 
 /* Responsive: action sheet caps and centers on wide screens. */
 @media (min-width: 768px) {
-  .ad-actionsheet { width: min(430px, calc(100% - 16px)); margin-inline: auto; }
+  .ad-actionsheet { width: min(260px, calc(100% - 16px)); margin-inline: auto; }
 }

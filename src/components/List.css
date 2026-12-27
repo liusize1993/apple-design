@@ -117,10 +117,10 @@
      Framework7 and Ionic iOS all inset the hairline to the content
      edge (16), so 16 stands as an explicit consensus choice. */
   left: 16px;
-  right: 0;
+  right: 16px;
   bottom: 0;
-  height: var(--ad-separator-height);
-  background: var(--ad-separator);
+  height: 1px;
+  background: rgb(0 0 0 / 0.12);
 }
 
 .ad-list-row--has-icon::after {

@@ -23,13 +23,13 @@
   width: min(640px, 100%);
   /* Never taller than the visible scrim area minus a top strip, even
      if dvh disagrees with the embedded webview height (2026-12-27). */
-  max-height: calc(100% - 56px);
+  max-height: calc(100% - 62px);
   display: flex;
   flex-direction: column;
   border-radius: var(--ad-sheet-radius) var(--ad-sheet-radius) 0 0;
-  background: var(--ad-grouped-background);
+  background: var(--ad-background);
   color: var(--ad-label);
-  box-shadow: var(--ad-glass-shadow);
+  box-shadow: 0 15px 50px rgb(0 0 0 / 0.18);
   overflow: hidden;
   animation: ad-sheet-in 0.42s cubic-bezier(0.32, 0.72, 0.35, 1);
 }
@@ -116,7 +116,7 @@
 .ad-sheet-footer {
   flex: none;
   margin-top: auto;
-  background: var(--ad-grouped-background);
+  background: var(--ad-background);
   padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
 }
 
@@ -177,7 +177,7 @@
 .ad-sheet-scrim--sheet .ad-sheet {
   width: min(640px, 100%);
   border-radius: var(--ad-sheet-radius) var(--ad-sheet-radius) 0 0;
-  max-height: calc(100% - 56px);
+  max-height: calc(100% - 62px);
 }
 .ad-sheet-scrim--contained .ad-sheet {
   width: 100%;

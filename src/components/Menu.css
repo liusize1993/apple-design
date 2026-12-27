@@ -39,12 +39,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 100%;
-  min-height: 42px; /* Sketch iPhone menu item */
-  padding: 10px; /* 22 line-height + 20 = item 42 exactly */
+  width: 210px;
+  margin-inline: 6px;
+  min-height: 42px;
+  padding: 11px 0;
   border: 0;
   background: transparent;
-  font: 400 17px/22px var(--ad-font);
+  font: 400 17px/20px var(--ad-font);
   letter-spacing: -0.43px;
   color: var(--ad-label);
   text-align: left;

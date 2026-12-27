@@ -194,3 +194,4 @@
 @media (prefers-color-scheme: dark) {
   [data-ad-appearance="auto"] .ad-tabbar-tab-selected .ad-tabbar-pill { background: #78788052; }
 }
+@container (max-width: 430px) { .ad-tabbar { max-width: none; margin-inline: var(--ad-tabbar-inset-x); } }

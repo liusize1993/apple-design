@@ -58,7 +58,7 @@ function Demo(): ReactNode {
   return (
     <div className="demo ad-container">
       <NavigationBar title="设置" size="large" actions={[{ icon: icons.search, label: "搜索" }]} />
-      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.12 · 一套参数适配手机平板桌面 · <a href="#design">设计图</a> · <a href="#compare">对照</a></p>
+      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.13 · 一套参数适配手机平板桌面 · <a href="#design">设计图</a> · <a href="#compare">对照</a></p>
 
       <nav className="cat-nav"><a href="#colors">Colors</a><a href="#materials">Materials</a><a href="#text-styles">Text Styles</a><a href="#layout-guides">Layout Guides</a><a href="#product-bezels">Product Bezels</a><a href="#system">System</a><a href="#activity-views">Activity Views</a><a href="#action-sheets">Action Sheets</a><a href="#alerts">Alerts</a><a href="#buttons">Buttons</a><a href="#color-pickers">Color Pickers</a><a href="#date-time-pickers">Date/Time Pickers</a><a href="#empty-states">Empty States</a><a href="#faceid">FaceID</a><a href="#keyboards">Keyboards</a><a href="#lists">Lists</a><a href="#menus">Menus</a><a href="#page-controls">Page Controls</a><a href="#popovers">Popovers</a><a href="#progress-indicators">Progress Indicators</a><a href="#segmented-controls">Segmented Controls</a><a href="#sheets">Sheets</a><a href="#sidebars">Sidebars</a><a href="#sliders">Sliders</a><a href="#steppers">Steppers</a><a href="#tab-bars">Tab Bars</a><a href="#text-fields">Text Fields</a><a href="#toggles">Toggles</a><a href="#toolbars">Toolbars</a><a href="#macos-extra">macOS 额外</a></nav>
 
@@ -66,6 +66,10 @@ function Demo(): ReactNode {
         <h2>Colors</h2>
         <div className="card">
           <div className="swatches">{["--ad-red","--ad-orange","--ad-yellow","--ad-green","--ad-mint","--ad-teal","--ad-cyan","--ad-blue","--ad-indigo","--ad-purple","--ad-pink","--ad-gray"].map((v)=>(<div key={v} className="swatch" style={{background:`var(${v})`}} />))}</div>
+          <div className="label">Dark</div>
+          <div className="swatches">{["#ff4245","#ff9230","#ffd600","#30d158","#00dac3","#00d2e0","#3cd3fe","#0091ff","#6d7cff","#db34f2","#ff375f","#8e8e93"].map((v)=>(<div key={v} className="swatch" style={{background:v}} />))}</div>
+          <div className="label">Grays</div>
+          <div className="swatches">{["#8e8e93","#aeaeb2","#c7c7cc","#d1d1d6","#e5e5ea","#f2f2f7"].map((v)=>(<div key={v} className="swatch" style={{background:v}} />))}</div>
         </div>
       </section>
 
@@ -299,8 +303,6 @@ function Demo(): ReactNode {
             { label: "体检", icon: icons.chart },
             { label: "记忆", icon: icons.star },
             { label: "清理", icon: icons.trash },
-            { label: "画像", icon: icons.person },
-            { label: "时间轴", icon: icons.bell },
           ]}
           selectedIndex={tab}
           onChange={setTab}
@@ -357,7 +359,7 @@ function DesignPage(): ReactNode {
     ["弹层标题", "y=27，高 22，17 Semibold 居中，工具栏高 70", "设计图量取"],
     ["底部大按钮高", "50", "设计图量取"],
     ["分区标题字号字重", "17 Semibold", "设计图 + Konsta / Framework7 一致"],
-    ["分隔线左内缩", "16（取舍）", "苹果包无分隔线图层，旧读数 20 无法复现；三家共识 16"],
+    ["分隔线左内缩", "16（取舍）", "行 Stack 底边框 1px 黑 12%，尾部内缩 16"],
     ["弹层底部操作区", "左右 16，上下 16，按钮间距 16 等宽", "设计图未定，三家共识"],
   ];
   return (
@@ -490,7 +492,7 @@ function SpecFixture(): ReactNode {
             {row("指南针三把锁与接口", "趋势公式还没破解，继续分段研究", "长任务", true, true)}
             {row("组件库在线字体", "安卓手机上确认 MiSans 是否生效", "待确认", true, false)}
           </>)}
-          <div style={{ margin: "6px 16px 0", padding: "0 16px", font: "400 13px/18px var(--ad-font)", color: "rgba(60,60,67,.6)" }}>分隔线：苹果包无此图层，取三家共识 16</div>
+          <div style={{ margin: "6px 16px 0", padding: "0 16px", font: "400 13px/18px var(--ad-font)", color: "rgba(60,60,67,.6)" }}>分隔线：1px 黑 12%，尾部内缩 16</div>
         </div>
         <div style={{ marginTop: 20 }}>
           {card(<>
@@ -560,8 +562,8 @@ function ComparePage(): ReactNode {
       if (st) num("副标题字号", 15, parseFloat(getComputedStyle(st).fontSize));
       const sepLeft = parseFloat(getComputedStyle(rows[0], "::after").left);
       out.push({
-        name: "分隔线左内缩", target: "苹果包无分隔线图层",
-        live: `${px(sepLeft)}（三家共识）`, delta: "—", verdict: "说明",
+        name: "分隔线左内缩", target: "1px 黑12% 尾16",
+        live: `${px(sepLeft)}`, delta: "—", verdict: "说明",
       });
     }
     const regular = rows.find((r) => r.textContent?.includes("定时任务"));
@@ -623,7 +625,7 @@ function ComparePage(): ReactNode {
   return (
     <div className="demo compare ad-container">
       <NavigationBar title="对照" size="large" />
-      <p className="sub">左独立规格 fixture（纯量取值渲染），右真组件 27.0.12，同宽 390 · <a href="./">组件展示</a> · <a href="#design">设计图</a></p>
+      <p className="sub">左独立规格 fixture（纯量取值渲染），右真组件 27.0.13，同宽 390 · <a href="./">组件展示</a> · <a href="#design">设计图</a></p>
       <div className="compare-grid">
         <div><h2 className="compare-h">设计目标（规格 fixture）</h2><SpecFixture /></div>
         <div>
@@ -632,7 +634,7 @@ function ComparePage(): ReactNode {
             <div className="phone-body" ref={(el) => { sheetHostRef.current = el; if (el && el !== sheetHost) setSheetHost(el); }} style={{ position: "relative" }}>
               <p className="conclusion">3 件要留意</p>
               <List style="grouped">
-                <ListSection header="异常" footer="分隔线：苹果包无此图层，取三家共识 16">
+                <ListSection header="异常" footer="分隔线：1px 黑 12%，尾部内缩 16">
                   <ListRow title="指南针三把锁与接口" subtitle="趋势公式还没破解，继续分段研究" value="长任务" accessory="chevron" onClick={() => setSheet(true)} />
                   <ListRow title="组件库在线字体" subtitle="安卓手机上确认 MiSans 是否生效" value="待确认" accessory="chevron" onClick={() => setSheet(true)} />
                 </ListSection>
@@ -659,8 +661,8 @@ function ComparePage(): ReactNode {
               { label: "体检", icon: icons.chart },
               { label: "记忆", icon: icons.star },
               { label: "清理", icon: icons.trash },
-              { label: "画像", icon: icons.person },
-              { label: "时间轴", icon: icons.bell },
+              { label: "画像", icon: icons.person }
+
             ]} selectedIndex={0} onChange={() => {}} />
           </div>
         </div>
@@ -681,9 +683,7 @@ function ComparePage(): ReactNode {
           </table>
         </div>
         <p className="sub" style={{ marginTop: 12 }}>
-          分隔线说明：2026-12-27 复量 iOS 27 Sketch 包，Lists 页与全包均无 separator/divider 图层、
-          行母版无边框，旧“苹果读数 20”无法复现；现取 Konsta / Framework7 / Ionic 三家共识 16，
-          与行内边距对齐。此项是明示取舍，不是与苹果数值一致。
+          分隔线：行 Stack 底边框 1px 黑 12%，尾部内缩 16（iOS 27 Sketch 包实测）。
         </p>
       </section>
     </div>

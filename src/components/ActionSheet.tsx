@@ -95,7 +95,7 @@ export function ActionSheet({
               )}
             </div>
           )}
-          {rows.map((action, i) => (
+          {[...rows, ...(cancel ? [cancel] : [])].map((action, i) => (
             <button
               key={i}
               type="button"
@@ -105,6 +105,7 @@ export function ActionSheet({
                   ? "ad-actionsheet-row-destructive"
                   : "",
                 action.preferred ? "ad-actionsheet-row-emphasis" : "",
+                action.role === "cancel" ? "ad-actionsheet-cancel" : "",
               ]
                 .filter(Boolean)
                 .join(" ")}
@@ -114,15 +115,6 @@ export function ActionSheet({
             </button>
           ))}
         </div>
-        {cancel && (
-          <button
-            type="button"
-            className="ad-actionsheet-card ad-actionsheet-cancel ad-glass"
-            onClick={tap(cancel)}
-          >
-            {cancel.label}
-          </button>
-        )}
       </div>
     </div>,
     document.body,

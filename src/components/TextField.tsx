@@ -58,7 +58,7 @@ export interface TextFieldProps {
 
 /** An iOS text field, controlled or uncontrolled. */
 export function TextField({
-  style = "filled",
+  style = "plain",
   label,
   placeholder,
   value,

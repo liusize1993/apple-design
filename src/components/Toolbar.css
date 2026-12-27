@@ -127,5 +127,7 @@
 
 /* 桌面档：macOS 解锁读数 Toolbar 高52，内边距上8右8下8左18。 */
 [data-ad-form-factor="macos"] .ad-toolbar { min-height: var(--ad-mac-toolbar-height); padding: var(--ad-mac-toolbar-padding); margin-inline: 0; justify-content: flex-start; }
-
-
+.ad-toolbar-bottom { min-height: 56px; }
+.ad-toolbar-bottom .ad-toolbar-item { min-width: 48px; height: 48px; border-radius: 24px; }
+.ad-toolbar-bottom .ad-toolbar-capsule { height: 48px; padding: 0; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border: none; box-shadow: none; gap: 12px; }
+.ad-toolbar-bottom .ad-toolbar-item:not(.ad-toolbar-item-prominent) { background: var(--ad-glass-regular-small); -webkit-backdrop-filter: blur(6px) saturate(200%); backdrop-filter: blur(6px) saturate(200%); }
