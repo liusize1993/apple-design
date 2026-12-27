@@ -30,9 +30,9 @@ export interface ActionSheetAction {
 export interface ActionSheetProps {
   /** Whether the action sheet is presented. */
   open: boolean;
-  /** Optional header title, 13 semibold secondary, centered. */
+  /** Optional header title, 17 semibold, left. */
   title?: ReactNode;
-  /** Optional header message, 13 secondary, centered. */
+  /** Optional header message, 15 regular, left. */
   message?: ReactNode;
   /** Rows; the `cancel`-role action renders in the separate card below. */
   actions: ActionSheetAction[];

@@ -42,7 +42,7 @@
 
 .ad-actionsheet-header {
   padding: 8px 8px 24px;
-  text-align: center;
+  text-align: left;
 }
 
 .ad-actionsheet-title {
@@ -53,7 +53,7 @@
 
 .ad-actionsheet-message {
   margin-top: 10px;
-  font: 400 15px/20px var(--ad-font);
+  font: 400 15px/18px var(--ad-font);
   letter-spacing: -0.24px;
   color: color-mix(in srgb, var(--ad-label) 68%, transparent);
 }
@@ -96,8 +96,9 @@
 }
 
 .ad-actionsheet-row-destructive {
-  background: var(--ad-red);
-  color: var(--ad-on-tint);
+  /* Kit: destructive is red text on the same gray capsule, not red fill. */
+  background: var(--ad-tertiary-fill);
+  color: var(--ad-red);
 }
 
 .ad-actionsheet-cancel {

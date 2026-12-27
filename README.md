@@ -94,6 +94,13 @@ will use 28.0.0.
 
 ## Changelog
 
+27.0.17: ActionSheet exactly to the kit Action Sheets/Light master —
+title/message left-aligned (17 semibold / 15 regular black 68%),
+destructive is red text on the gray capsule (was red fill), card
+radius 34, padding 14, capsule rows 48 high with 10 gaps, responsive
+width 16 side margins capped 370. Showcase demo replicates the kit
+specimen (Action 1 destructive through Action 7).
+
 27.0.16: Notification re-measured against the kit System page —
 370 wide at 16 side margins (was 386), 62.333 high, fill #f8f8f8
 at 12% with glass blur 3 / saturation 100% (was the gray regular
