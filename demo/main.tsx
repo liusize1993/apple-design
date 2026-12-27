@@ -60,43 +60,103 @@ function Demo(): ReactNode {
       <NavigationBar title="设置" size="large" actions={[{ icon: icons.search, label: "搜索" }]} />
       <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.12 · 一套参数适配手机平板桌面 · <a href="#design">设计图</a> · <a href="#compare">对照</a></p>
 
-      <section>
+      <nav className="cat-nav"><a href="#colors">Colors</a><a href="#materials">Materials</a><a href="#text-styles">Text Styles</a><a href="#layout-guides">Layout Guides</a><a href="#product-bezels">Product Bezels</a><a href="#system">System</a><a href="#activity-views">Activity Views</a><a href="#action-sheets">Action Sheets</a><a href="#alerts">Alerts</a><a href="#buttons">Buttons</a><a href="#color-pickers">Color Pickers</a><a href="#date-time-pickers">Date/Time Pickers</a><a href="#empty-states">Empty States</a><a href="#faceid">FaceID</a><a href="#keyboards">Keyboards</a><a href="#lists">Lists</a><a href="#menus">Menus</a><a href="#page-controls">Page Controls</a><a href="#popovers">Popovers</a><a href="#progress-indicators">Progress Indicators</a><a href="#segmented-controls">Segmented Controls</a><a href="#sheets">Sheets</a><a href="#sidebars">Sidebars</a><a href="#sliders">Sliders</a><a href="#steppers">Steppers</a><a href="#tab-bars">Tab Bars</a><a href="#text-fields">Text Fields</a><a href="#toggles">Toggles</a><a href="#toolbars">Toolbars</a><a href="#macos-extra">macOS 额外</a></nav>
+
+      <section id="colors">
         <h2>Colors</h2>
         <div className="card">
-          <div className="swatches">
-            {["--ad-red", "--ad-orange", "--ad-yellow", "--ad-green", "--ad-mint", "--ad-teal", "--ad-cyan", "--ad-blue", "--ad-indigo", "--ad-purple", "--ad-pink", "--ad-gray"].map((v) => (
-              <div key={v} className="swatch" style={{ background: `var(${v})` }} />
-            ))}
-          </div>
+          <div className="swatches">{["--ad-red","--ad-orange","--ad-yellow","--ad-green","--ad-mint","--ad-teal","--ad-cyan","--ad-blue","--ad-indigo","--ad-purple","--ad-pink","--ad-gray"].map((v)=>(<div key={v} className="swatch" style={{background:`var(${v})`}} />))}</div>
         </div>
       </section>
 
-      <section>
+      <section id="materials">
+        <h2>Materials</h2>
+        <div className="glass-stage"><div className="row"><Button variant="glass">玻璃按钮</Button><Button variant="glass" tint="var(--ad-blue)">着色玻璃</Button><Button variant="glass" icon={icons.share} aria-label="分享" /></div></div>
+      </section>
+
+      <section id="text-styles">
+        <h2>Text Styles and Dynamic Type</h2>
+        <div className="card">
+          <div className="ad-large-title">Large Title</div><div className="ad-title1">Title 1</div><div className="ad-title2">Title 2</div><div className="ad-title3">Title 3</div><div className="ad-headline">Headline</div><div className="ad-body">Body</div><div className="ad-callout">Callout</div><div className="ad-subhead">Subhead</div><div className="ad-footnote">Footnote</div><div className="ad-caption1">Caption 1</div><div className="ad-caption2">Caption 2</div>
+        </div>
+      </section>
+
+      <section id="layout-guides">
+        <h2>Layout Guides</h2>
+        <div className="card missing">缺失：Layout Guides 尚未实现</div>
+      </section>
+
+      <section id="product-bezels">
+        <h2>Product Bezels</h2>
+        <div className="card missing">缺失：Product Bezels 尚未实现</div>
+      </section>
+
+      <section id="system">
+        <h2>System</h2>
+        <div className="card">
+          <div className="row"><Button variant="tinted" onClick={()=>setNotice(true)}>通知横幅</Button></div>
+        </div>
+      </section>
+
+      <section id="activity-views">
+        <h2>Activity Views</h2>
+        <div className="card">
+          <div className="row"><Button variant="tinted" onClick={()=>setActivity(true)}>分享</Button></div>
+        </div>
+      </section>
+
+      <section id="action-sheets">
+        <h2>Action Sheets</h2>
+        <div className="card">
+          <div className="row"><Button variant="tinted" onClick={()=>setActions(true)}>Action Sheet</Button></div>
+        </div>
+      </section>
+
+      <section id="alerts">
+        <h2>Alerts</h2>
+        <div className="card">
+          <div className="row"><Button variant="tinted" onClick={()=>setAlert(true)}>Alert</Button></div>
+        </div>
+      </section>
+
+      <section id="buttons">
         <h2>Buttons</h2>
         <div className="card">
-          <div className="row">
-            <Button>继续</Button>
-            <Button variant="tinted">添加</Button>
-            <Button variant="gray">稍后</Button>
-            <Button variant="plain">取消</Button>
-          </div>
-          <div className="row">
-            <Button size="small">小</Button>
-            <Button size="regular" icon={icons.plus}>新建</Button>
-            <Button size="large" role="destructive">删除</Button>
-          </div>
+          <div className="row"><Button>继续</Button><Button variant="tinted">添加</Button><Button variant="gray">稍后</Button><Button variant="plain">取消</Button></div>
+          <div className="row"><Button size="small">小</Button><Button size="regular" icon={icons.plus}>新建</Button><Button size="large" role="destructive">删除</Button></div>
           <Button size="large" fullWidth>立即开始</Button>
-        </div>
-        <div className="glass-stage" style={{ marginTop: 12 }}>
-          <div className="row">
-            <Button variant="glass">玻璃按钮</Button>
-            <Button variant="glass" tint="var(--ad-blue)">着色玻璃</Button>
-            <Button variant="glass" icon={icons.share} aria-label="分享" />
-          </div>
         </div>
       </section>
 
-      <section>
+      <section id="color-pickers">
+        <h2>Color Pickers</h2>
+        <div className="card missing">缺失：Color Pickers 尚未实现</div>
+      </section>
+
+      <section id="date-time-pickers">
+        <h2>Date and Time Pickers</h2>
+        <div className="card missing">缺失：Date and Time Pickers 尚未实现</div>
+        <div className="card" style={{marginTop:12}}><Picker value={fruit} onChange={setFruit} options={[{label:"苹果",value:"apple"},{label:"香蕉",value:"banana"},{label:"橙子",value:"orange"},{label:"葡萄",value:"grape"},{label:"西瓜",value:"melon"},{label:"桃子",value:"peach"}]} /></div>
+      </section>
+
+      <section id="empty-states">
+        <h2>Empty States</h2>
+        <div className="card">
+          <EmptyState icon={icons.star} title="暂无收藏" message="收藏的内容会出现在这里" actionLabel="去看看" onAction={()=>{}} />
+        </div>
+      </section>
+
+      <section id="faceid">
+        <h2>FaceID</h2>
+        <div className="card missing">缺失：FaceID 尚未实现</div>
+      </section>
+
+      <section id="keyboards">
+        <h2>Keyboards</h2>
+        <div className="card missing">缺失：Keyboards 尚未实现</div>
+      </section>
+
+      <section id="lists">
         <h2>Lists</h2>
         <List style="grouped">
           <ListSection header="连接" footer="飞行模式开启时关闭无线连接">
@@ -122,98 +182,50 @@ function Demo(): ReactNode {
         </List>
       </section>
 
-      <section>
-        <h2>Controls</h2>
+      <section id="menus">
+        <h2>Menus</h2>
         <div className="card">
-          <SegmentedControl segments={[{ label: "日" }, { label: "周" }, { label: "月" }, { label: "年" }]} selectedIndex={seg} onChange={setSeg} />
-          <SegmentedControl size="large" segments={[{ label: "日" }, { label: "周" }, { label: "月" }, { label: "年" }]} selectedIndex={seg} onChange={setSeg} />
-          <div className="row between"><span className="label">Wi-Fi</span><Toggle checked={wifi} onChange={setWifi} /></div>
-          <Slider value={volume} onValueChange={setVolume} />
-          <div className="row between"><span className="label">数量 {count}</span><Stepper value={count} min={0} max={10} onValueChange={setCount} /></div>
-          <div className="row between"><span className="label">排序</span>
-            <PopUpButton label="排序" value={sort} onChange={setSort} options={[{ label: "最新", value: "new" }, { label: "最热", value: "hot" }, { label: "价格", value: "price" }]} />
-          </div>
+          <div className="row"><Menu trigger={<Button variant="tinted">Menu</Button>} items={[{label:"复制",icon:icons.copy},{label:"分享",icon:icons.share},{separator:true},{label:"删除",icon:icons.trash,role:"destructive"}]} /></div>
+        </div>
+      </section>
+
+      <section id="page-controls">
+        <h2>Page Controls</h2>
+        <div className="card">
           <PageControl count={5} currentIndex={page} onChange={setPage} />
-          <ProgressIndicator variant="linear" value={0.65} />
-          <div className="row"><ProgressIndicator variant="circular" /><ProgressIndicator variant="circular" size={28} /><ProgressIndicator variant="linear" /></div>
         </div>
       </section>
 
-      <section>
-        <h2>Checkbox / Radio / ComboBox</h2>
+      <section id="popovers">
+        <h2>Popovers</h2>
         <div className="card">
-          <div className="row">
-            <Checkbox label="自动备份" checked={agree} onChange={setAgree} />
-            <Checkbox label="半选" indeterminate />
-            <Checkbox label="禁用" disabled />
-          </div>
-          <div className="row">
-            <Radio label="选项一" value="a" checked={choice === "a"} onChange={setChoice} />
-            <Radio label="选项二" value="b" checked={choice === "b"} onChange={setChoice} />
-            <Radio label="禁用" value="c" disabled />
-          </div>
-          <div className="row">
-            <ComboBox label="城市" placeholder="输入或选择" value={combo} onChange={setCombo} options={[
-              { label: "北京", value: "bj" }, { label: "上海", value: "sh" },
-              { label: "广州", value: "gz" }, { label: "深圳", value: "sz" },
-            ]} />
-          </div>
+          <div className="row"><Popover trigger={<Button variant="tinted">Popover</Button>}><div style={{padding:16}}><div className="ad-headline">标题</div><div className="ad-subhead" style={{color:"var(--ad-secondary-label)"}}>玻璃浮层内容</div></div></Popover></div>
         </div>
       </section>
 
-      <section>
-        <h2>Text Fields</h2>
+      <section id="progress-indicators">
+        <h2>Progress Indicators</h2>
         <div className="card">
-          <SearchField placeholder="搜索" showCancel />
-          <TextField label="姓名" placeholder="输入姓名" clearButton />
-          <TextField placeholder="备注" style="plain" />
+          <ProgressIndicator variant="linear" value={0.65} /><div className="row"><ProgressIndicator variant="circular" /><ProgressIndicator variant="circular" size={28} /><ProgressIndicator variant="linear" /></div>
         </div>
       </section>
 
-      <section>
-        <h2>Picker</h2>
+      <section id="segmented-controls">
+        <h2>Segmented Controls</h2>
         <div className="card">
-          <Picker value={fruit} onChange={setFruit} options={[
-            { label: "苹果", value: "apple" }, { label: "香蕉", value: "banana" },
-            { label: "橙子", value: "orange" }, { label: "葡萄", value: "grape" },
-            { label: "西瓜", value: "melon" }, { label: "桃子", value: "peach" },
-          ]} />
+          <SegmentedControl segments={[{label:"日"},{label:"周"},{label:"月"},{label:"年"}]} selectedIndex={seg} onChange={setSeg} /><SegmentedControl size="large" segments={[{label:"日"},{label:"周"},{label:"月"},{label:"年"}]} selectedIndex={seg} onChange={setSeg} />
         </div>
       </section>
 
-      <section>
-        <h2>Overlays</h2>
+      <section id="sheets">
+        <h2>Sheets</h2>
         <div className="card">
-          <div className="row">
-            <Button variant="tinted" onClick={() => setAlert(true)}>Alert</Button>
-            <Button variant="tinted" onClick={() => setActions(true)}>Action Sheet</Button>
-            <Button variant="tinted" onClick={() => setSheet(true)}>Sheet</Button>
-            <Button variant="tinted" onClick={() => setActivity(true)}>分享</Button>
-            <Menu trigger={<Button variant="tinted">Menu</Button>} items={[
-              { label: "复制", icon: icons.copy },
-              { label: "分享", icon: icons.share },
-              { separator: true },
-              { label: "删除", icon: icons.trash, role: "destructive" },
-            ]} />
-            <Popover trigger={<Button variant="tinted">Popover</Button>}>
-              <div style={{ padding: 16 }}>
-                <div className="ad-headline">标题</div>
-                <div className="ad-subhead" style={{ color: "var(--ad-secondary-label)" }}>玻璃浮层内容</div>
-              </div>
-            </Popover>
-          </div>
+          <div className="row"><Button variant="tinted" onClick={()=>setSheet(true)}>Sheet</Button></div>
         </div>
       </section>
 
-      <section>
-        <h2>Empty State</h2>
-        <div className="card">
-          <EmptyState icon={icons.star} title="暂无收藏" message="收藏的内容会出现在这里" actionLabel="去看看" onAction={() => {}} />
-        </div>
-      </section>
-
-      <section>
-        <h2>Sidebar / Window</h2>
+      <section id="sidebars">
+        <h2>Sidebars</h2>
         <div className="card" style={{ padding: 0, overflow: "hidden" }}>
           <Sidebar selectedId={side} onChange={setSide} sections={[
             { header: "资料库", items: [
@@ -223,20 +235,61 @@ function Demo(): ReactNode {
             ] },
           ]} />
         </div>
-        <div style={{ marginTop: 12 }}>
-          <Window title="窗口">
-            <div style={{ padding: 16 }} className="ad-body">桌面窗口形态，红黄绿按钮，圆角阴影。</div>
-          </Window>
+        </section>
+
+      <section id="sliders">
+        <h2>Sliders</h2>
+        <div className="card">
+          <Slider value={volume} onValueChange={setVolume} />
         </div>
       </section>
 
-      <section>
-        <h2>Toolbar</h2>
+      <section id="steppers">
+        <h2>Steppers</h2>
+        <div className="card">
+          <div className="row between"><span className="label">数量 {count}</span><Stepper value={count} min={0} max={10} onValueChange={setCount} /></div>
+        </div>
+      </section>
+
+      <section id="tab-bars">
+        <h2>Tab Bars</h2>
+        <div className="card">
+          <div className="label">底部毛玻璃胶囊即 Tab Bar，见页面底部</div>
+        </div>
+      </section>
+
+      <section id="text-fields">
+        <h2>Text Fields</h2>
+        <div className="card">
+          <SearchField placeholder="搜索" showCancel /><TextField label="姓名" placeholder="输入姓名" clearButton /><TextField placeholder="备注" style="plain" />
+        </div>
+      </section>
+
+      <section id="toggles">
+        <h2>Toggles</h2>
+        <div className="card">
+          <div className="row between"><span className="label">Wi-Fi</span><Toggle checked={wifi} onChange={setWifi} /></div>
+        </div>
+      </section>
+
+      <section id="toolbars">
+        <h2>Toolbars</h2>
         <Toolbar items={[
           { icon: icons.share, label: "分享" },
           { icon: icons.star, label: "收藏" },
           { icon: icons.plus, label: "新建", role: "prominent", group: "new" },
         ]} />
+      </section>
+
+      <section id="macos-extra">
+        <h2>macOS 额外组件</h2>
+        <div className="card">
+          <div className="row"><Checkbox label="自动备份" checked={agree} onChange={setAgree} /><Checkbox label="半选" indeterminate /><Checkbox label="禁用" disabled /></div>
+          <div className="row"><Radio label="选项一" value="a" checked={choice==="a"} onChange={setChoice} /><Radio label="选项二" value="b" checked={choice==="b"} onChange={setChoice} /><Radio label="禁用" value="c" disabled /></div>
+          <div className="row"><ComboBox label="城市" placeholder="输入或选择" value={combo} onChange={setCombo} options={[{label:"北京",value:"bj"},{label:"上海",value:"sh"},{label:"广州",value:"gz"},{label:"深圳",value:"sz"}]} /></div>
+          <div className="row between"><span className="label">排序</span><PopUpButton label="排序" value={sort} onChange={setSort} options={[{label:"最新",value:"new"},{label:"最热",value:"hot"},{label:"价格",value:"price"}]} /></div>
+        </div>
+        <div style={{marginTop:12}}><Window title="窗口"><div style={{padding:16}} className="ad-body">桌面窗口形态，红黄绿按钮，圆角阴影。</div></Window></div>
       </section>
 
       <div className="tabbar-wrap">

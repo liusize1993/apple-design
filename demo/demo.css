@@ -45,3 +45,6 @@ body { margin: 0; background: var(--ad-grouped-background); color: var(--ad-labe
 .metrics .pass { color: var(--ad-green); font-weight: 600; }
 .metrics .fail-t { color: var(--ad-red); font-weight: 600; }
 .phone-body .ad-list { align-self: stretch; width: 100%; }
+.cat-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 16px;scrollbar-width:none}
+.cat-nav a{flex:none;background:var(--ad-secondary-grouped-background);border-radius:999px;padding:7px 12px;font:var(--ad-text-subhead);color:var(--ad-label)}
+.demo .missing{color:var(--ad-secondary-label);font:var(--ad-text-subhead)}
