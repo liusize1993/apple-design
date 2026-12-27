@@ -32,6 +32,11 @@ export interface SheetProps {
   title?: ReactNode;
   /** Sheet content; scrolls when it exceeds the detent height. */
   children?: ReactNode;
+  /**
+   * Pinned action area below the scrolling content, always visible
+   * above the safe area. Put primary actions here, not in `children`.
+   */
+  footer?: ReactNode;
   /** Whether tapping the dimmed scrim dismisses. Default `true`. */
   dismissOnScrim?: boolean;
   /** Show the grabber pill. Default `true`. */
@@ -42,8 +47,14 @@ export interface SheetProps {
 
 /** Height in px for a detent at the current viewport size. */
 function detentHeight(detent: SheetDetent): number {
-  const vh = window.innerHeight;
-  return detent === "medium" ? vh * 0.5 : vh - 12;
+  // Visible height, not dvh: embedded webviews can report a taller
+  // viewport than what is on screen, clipping the sheet bottom.
+  const vh = Math.min(
+    window.innerHeight,
+    document.documentElement.clientHeight || window.innerHeight,
+    window.visualViewport?.height ?? window.innerHeight,
+  );
+  return detent === "medium" ? vh * 0.5 : vh - 56;
 }
 
 /** Bottom sheet presented in a portal on `document.body`. */
@@ -54,6 +65,7 @@ export function Sheet({
   initialDetent,
   title,
   children,
+  footer,
   dismissOnScrim = true,
   showGrabber = true,
   className,
@@ -136,12 +148,13 @@ export function Sheet({
 
   if (!open) return null;
 
+  // Percent of the fixed scrim = percent of the visible area.
   const height =
     dragHeight != null
       ? `${dragHeight}px`
       : detent === "medium"
-        ? "50dvh"
-        : "calc(100dvh - 12px)";
+        ? "50%"
+        : "calc(100% - 56px)";
 
   return createPortal(
     <div
@@ -149,7 +162,7 @@ export function Sheet({
       onClick={dismissOnScrim ? onClose : undefined}
     >
       <div
-        className={`ad-sheet${className ? ` ${className}` : ""}`}
+        className={`ad-sheet${footer != null ? " ad-sheet--has-footer" : ""}${className ? ` ${className}` : ""}`}
         role="dialog"
         aria-modal="true"
         style={{
@@ -172,6 +185,7 @@ export function Sheet({
           {title != null && <div className="ad-sheet-title">{title}</div>}
         </div>
         <div className="ad-sheet-content">{children}</div>
+        {footer != null && <div className="ad-sheet-footer">{footer}</div>}
       </div>
     </div>,
     document.body,

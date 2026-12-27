@@ -5,6 +5,9 @@
 .ad-actionsheet-scrim {
   position: fixed;
   inset: 0;
+  box-sizing: border-box;
+  padding-top: var(--ad-host-top-inset, env(safe-area-inset-top, 0px));
+  padding-bottom: var(--ad-host-bottom-inset, env(safe-area-inset-bottom, 0px));
   z-index: 1000;
   display: flex;
   align-items: flex-end;
@@ -15,6 +18,8 @@
 
 .ad-actionsheet {
   width: min(430px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
   margin: 8px;
   margin-bottom: max(8px, env(safe-area-inset-bottom));
   display: flex;

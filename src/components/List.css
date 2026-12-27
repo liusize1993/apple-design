@@ -32,6 +32,7 @@
   letter-spacing: -0.08px;
   color: var(--ad-secondary-label);
   padding: 0 20px;
+  overflow-wrap: anywhere;
 }
 
 .ad-list-section__header {
@@ -76,7 +77,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 16px; /* List Row 内边距左右16 读数 */
+  padding: 8px 16px; /* List Row 内边距左右16 读数; vertical padding lets wrapped text breathe */
   color: var(--ad-label);
   user-select: none;
   -webkit-user-select: none;
@@ -88,8 +89,6 @@
 
 .ad-list-row--tall {
   min-height: var(--ad-row-height-tall);
-  padding-top: 8px;
-  padding-bottom: 8px;
 }
 
 /* Hairline separator, indented to the title; hidden on the last row. */
@@ -153,34 +152,34 @@
   gap: 1px;
 }
 
+/* Long titles wrap fully; a detail row must never hide text behind an
+   ellipsis (2026-12-27 task-detail screenshot). */
 .ad-list-row__title {
   font: var(--ad-text-body);
   letter-spacing: -0.43px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.ad-list-row--tall .ad-list-row__title {
   white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .ad-list-row__subtitle {
   font: var(--ad-text-subhead);
   letter-spacing: -0.24px;
   color: var(--ad-secondary-label);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
+/* Value may shrink and wrap instead of squeezing the title off-screen. */
 .ad-list-row__value {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 62%;
   font: var(--ad-text-body);
   letter-spacing: -0.43px;
   color: var(--ad-secondary-label);
   text-align: right;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .ad-list-row__trailing {
@@ -217,7 +216,6 @@
 
 .ad-list-row--button {
   justify-content: center;
-  padding: 0 16px;
 }
 
 .ad-list-row__button-title {
@@ -225,9 +223,8 @@
   letter-spacing: -0.43px;
   color: var(--ad-tint);
   text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .ad-list-row--disabled .ad-list-row__subtitle,

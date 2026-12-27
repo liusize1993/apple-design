@@ -8,20 +8,23 @@
   z-index: 1000;
   display: grid;
   place-items: center;
-  padding: 24px;
+  box-sizing: border-box;
+  padding: calc(24px + var(--ad-host-top-inset, 0px)) 24px
+    calc(24px + var(--ad-host-bottom-inset, 0px));
   background: var(--ad-scrim);
   animation: ad-alert-fade 0.25s ease-out;
 }
 
 .ad-alert {
   width: min(var(--ad-alert-width), 100%);
+  max-height: 100%;
+  overflow-y: auto;
   padding: 14px;
   border-radius: 34px;
   background: var(--ad-glass-regular-large);
   background-blend-mode: var(--ad-glass-large-blend);
   -webkit-backdrop-filter: blur(30px) saturate(140%);
   backdrop-filter: blur(30px) saturate(140%);
-  overflow: hidden;
   color: var(--ad-label);
   animation: ad-alert-in 0.3s cubic-bezier(0.32, 0.72, 0.35, 1);
 }
