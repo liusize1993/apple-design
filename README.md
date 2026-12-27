@@ -95,6 +95,10 @@ will use 28.0.0.
 
 ## Changelog
 
+27.0.19: Showcase demo content now uses Apple kit example text
+throughout (Sheet, Lists, Tab Bar, Sidebar, Menu, Activity View
+and every other section); no product/task copy left in the demo.
+
 27.0.18: New `ColorPicker`, `DateTimePicker`, `FaceID`, `Keyboard`
 and `ProductBezel` components, completing the kit page list — the
 showcase has no missing-component placeholders left. ProductBezel

@@ -59,10 +59,10 @@ function Demo(): ReactNode {
 
   return (
     <div className="demo ad-container">
-      <NavigationBar title="设置" size="large" actions={[{ icon: icons.search, label: "搜索" }]} />
-      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.18 · 一套参数适配手机平板桌面 · <a href="#design">设计图</a> · <a href="#compare">对照</a></p>
+      <NavigationBar title="Settings" size="large" actions={[{ icon: icons.search, label: "Search" }]} />
+      <p className="sub">iOS 27 Components · React 19 · Version 27.0.19 · <a href="#design">Design</a> · <a href="#compare">Compare</a></p>
 
-      <nav className="cat-nav"><a href="#colors">Colors</a><a href="#materials">Materials</a><a href="#text-styles">Text Styles</a><a href="#layout-guides">Layout Guides</a><a href="#product-bezels">Product Bezels</a><a href="#notification">Notification</a><a href="#activity-views">Activity Views</a><a href="#action-sheets">Action Sheets</a><a href="#alerts">Alerts</a><a href="#buttons">Buttons</a><a href="#color-pickers">Color Pickers</a><a href="#date-time-pickers">Date/Time Pickers</a><a href="#empty-states">Empty States</a><a href="#faceid">FaceID</a><a href="#keyboards">Keyboards</a><a href="#lists">Lists</a><a href="#menus">Menus</a><a href="#page-controls">Page Controls</a><a href="#popovers">Popovers</a><a href="#progress-indicators">Progress Indicators</a><a href="#segmented-controls">Segmented Controls</a><a href="#sheets">Sheets</a><a href="#sidebars">Sidebars</a><a href="#sliders">Sliders</a><a href="#steppers">Steppers</a><a href="#tab-bars">Tab Bars</a><a href="#text-fields">Text Fields</a><a href="#toggles">Toggles</a><a href="#toolbars">Toolbars</a><a href="#macos-extra">macOS 额外</a></nav>
+      <nav className="cat-nav"><a href="#colors">Colors</a><a href="#materials">Materials</a><a href="#text-styles">Text Styles</a><a href="#layout-guides">Layout Guides</a><a href="#product-bezels">Product Bezels</a><a href="#notification">Notification</a><a href="#activity-views">Activity Views</a><a href="#action-sheets">Action Sheets</a><a href="#alerts">Alerts</a><a href="#buttons">Buttons</a><a href="#color-pickers">Color Pickers</a><a href="#date-time-pickers">Date/Time Pickers</a><a href="#empty-states">Empty States</a><a href="#faceid">FaceID</a><a href="#keyboards">Keyboards</a><a href="#lists">Lists</a><a href="#menus">Menus</a><a href="#page-controls">Page Controls</a><a href="#popovers">Popovers</a><a href="#progress-indicators">Progress Indicators</a><a href="#segmented-controls">Segmented Controls</a><a href="#sheets">Sheets</a><a href="#sidebars">Sidebars</a><a href="#sliders">Sliders</a><a href="#steppers">Steppers</a><a href="#tab-bars">Tab Bars</a><a href="#text-fields">Text Fields</a><a href="#toggles">Toggles</a><a href="#toolbars">Toolbars</a><a href="#macos-extra">macOS Extra</a></nav>
 
       <section id="colors">
         <h2>Colors</h2>
@@ -77,7 +77,7 @@ function Demo(): ReactNode {
 
       <section id="materials">
         <h2>Materials</h2>
-        <div className="glass-stage"><div className="row"><Button variant="glass">玻璃按钮</Button><Button variant="glass" tint="var(--ad-blue)">着色玻璃</Button><Button variant="glass" icon={icons.share} aria-label="分享" /></div></div>
+        <div className="glass-stage"><div className="row"><Button variant="glass">Glass</Button><Button variant="glass" tint="var(--ad-blue)">Tinted Glass</Button><Button variant="glass" icon={icons.share} aria-label="Share" /></div></div>
       </section>
 
       <section id="text-styles">
@@ -116,7 +116,7 @@ function Demo(): ReactNode {
       <section id="activity-views">
         <h2>Activity Views</h2>
         <div className="card">
-          <div className="row"><Button variant="tinted" onClick={()=>setActivity(true)}>分享</Button></div>
+          <div className="row"><Button variant="tinted" onClick={()=>setActivity(true)}>Share</Button></div>
         </div>
       </section>
 
@@ -152,7 +152,7 @@ function Demo(): ReactNode {
         <h2>Date and Time Pickers</h2>
         <div className="card" style={{padding:0,overflow:"hidden"}}><DateTimePicker /></div>
         <div className="card" style={{marginTop:12}}><DateTimePicker variant="compact" /></div>
-        <div className="card" style={{marginTop:12}}><Picker value={fruit} onChange={setFruit} options={[{label:"苹果",value:"apple"},{label:"香蕉",value:"banana"},{label:"橙子",value:"orange"},{label:"葡萄",value:"grape"},{label:"西瓜",value:"melon"},{label:"桃子",value:"peach"}]} /></div>
+        <div className="card" style={{marginTop:12}}><Picker value={fruit} onChange={setFruit} options={[{label:"Apple",value:"apple"},{label:"Banana",value:"banana"},{label:"Orange",value:"orange"},{label:"Grape",value:"grape"},{label:"Melon",value:"melon"},{label:"Peach",value:"peach"}]} /></div>
       </section>
 
       <section id="empty-states">
@@ -194,12 +194,12 @@ function Demo(): ReactNode {
             <ListRow title="Disabled Action" variant="button" disabled />
           </ListSection>
         </List>
-        <div className="label" style={{margin:"20px 20px 8px"}}>长文字列表</div>
+        <div className="label" style={{margin:"20px 20px 8px"}}>Large</div>
         <List style="grouped">
-          <ListSection header="任务" footer="长标题和副标题完整换行，右侧标签贴右">
-            <ListRow title="指南针三把锁与接口" subtitle="长线和波段趋势生成公式还没破解，继续分段研究，直到数据九成像为止" value="长任务" accessory="chevron" onClick={() => setSheet(true)} />
-            <ListRow title="Muse 管家设计与组件修复" subtitle="底部毛玻璃六段切换，任务、体检、记忆、清理、画像、时间轴合在一起" value="进行中" accessory="chevron" onClick={() => setSheet(true)} />
-            <ListRow title="节奏" value="每 30 分钟检查一次，异常才汇报" />
+          <ListSection header="Header" footer="Footer">
+            <ListRow title="Title" subtitle="Subtitle text that wraps onto a second line so the full text stays visible" value="Detail" accessory="chevron" onClick={() => setSheet(true)} />
+            <ListRow title="Title" subtitle="Subtitle text that wraps onto a second line so the full text stays visible" value="Detail" accessory="chevron" onClick={() => setSheet(true)} />
+            <ListRow title="Title" value="Detail text that wraps onto a second line" />
           </ListSection>
         </List>
       </section>
@@ -207,7 +207,7 @@ function Demo(): ReactNode {
       <section id="menus">
         <h2>Menus</h2>
         <div className="card">
-          <div className="row"><Menu trigger={<Button variant="tinted">Menu</Button>} items={[{label:"复制",icon:icons.copy},{label:"分享",icon:icons.share},{separator:true},{label:"删除",icon:icons.trash,role:"destructive"}]} /></div>
+          <div className="row"><Menu trigger={<Button variant="tinted">Menu</Button>} items={[{label:"Copy",icon:icons.copy},{label:"Share",icon:icons.share},{separator:true},{label:"Delete",icon:icons.trash,role:"destructive"}]} /></div>
         </div>
       </section>
 
@@ -221,7 +221,7 @@ function Demo(): ReactNode {
       <section id="popovers">
         <h2>Popovers</h2>
         <div className="card">
-          <div className="row"><Popover trigger={<Button variant="tinted">Popover</Button>}><div style={{padding:16}}><div className="ad-headline">标题</div><div className="ad-subhead" style={{color:"var(--ad-secondary-label)"}}>玻璃浮层内容</div></div></Popover></div>
+          <div className="row"><Popover trigger={<Button variant="tinted">Popover</Button>}><div style={{padding:16}}><div className="ad-headline">Title</div><div className="ad-subhead" style={{color:"var(--ad-secondary-label)"}}>Subtitle</div></div></Popover></div>
         </div>
       </section>
 
@@ -235,7 +235,7 @@ function Demo(): ReactNode {
       <section id="segmented-controls">
         <h2>Segmented Controls</h2>
         <div className="card">
-          <SegmentedControl segments={[{label:"日"},{label:"周"},{label:"月"},{label:"年"}]} selectedIndex={seg} onChange={setSeg} /><SegmentedControl size="large" segments={[{label:"日"},{label:"周"},{label:"月"},{label:"年"}]} selectedIndex={seg} onChange={setSeg} />
+          <SegmentedControl segments={[{label:"Day"},{label:"Week"},{label:"Month"},{label:"Year"}]} selectedIndex={seg} onChange={setSeg} /><SegmentedControl size="large" segments={[{label:"Day"},{label:"Week"},{label:"Month"},{label:"Year"}]} selectedIndex={seg} onChange={setSeg} />
         </div>
       </section>
 
@@ -250,10 +250,10 @@ function Demo(): ReactNode {
         <h2>Sidebars</h2>
         <div className="card" style={{ padding: 0, overflow: "hidden" }}>
           <Sidebar selectedId={side} onChange={setSide} sections={[
-            { header: "资料库", items: [
-              { id: "home", label: "首页", icon: icons.home },
-              { id: "chart", label: "行情", icon: icons.chart, badge: "3" },
-              { id: "me", label: "我的", icon: icons.person },
+            { header: "Library", items: [
+              { id: "home", label: "Recents", icon: icons.home },
+              { id: "chart", label: "Favorites", icon: icons.chart, badge: "3" },
+              { id: "me", label: "Shared", icon: icons.person },
             ] },
           ]} />
         </div>
@@ -269,21 +269,21 @@ function Demo(): ReactNode {
       <section id="steppers">
         <h2>Steppers</h2>
         <div className="card">
-          <div className="row between"><span className="label">数量 {count}</span><Stepper value={count} min={0} max={10} onValueChange={setCount} /></div>
+          <div className="row between"><span className="label">Quantity {count}</span><Stepper value={count} min={0} max={10} onValueChange={setCount} /></div>
         </div>
       </section>
 
       <section id="tab-bars">
         <h2>Tab Bars</h2>
         <div className="card">
-          <div className="label">底部毛玻璃胶囊即 Tab Bar，见页面底部</div>
+          <div className="label">Tab Bar</div>
         </div>
       </section>
 
       <section id="text-fields">
         <h2>Text Fields</h2>
         <div className="card">
-          <SearchField placeholder="搜索" showCancel /><TextField label="姓名" placeholder="输入姓名" clearButton /><TextField placeholder="备注" style="plain" />
+          <SearchField placeholder="Search" showCancel /><TextField label="Label" placeholder="Label" clearButton /><TextField placeholder="Label" style="plain" />
         </div>
       </section>
 
@@ -297,30 +297,30 @@ function Demo(): ReactNode {
       <section id="toolbars">
         <h2>Toolbars</h2>
         <Toolbar items={[
-          { icon: icons.share, label: "分享" },
-          { icon: icons.star, label: "收藏" },
-          { icon: icons.plus, label: "新建", role: "prominent", group: "new" },
+          { icon: icons.share, label: "Share" },
+          { icon: icons.star, label: "Favorite" },
+          { icon: icons.plus, label: "New", role: "prominent", group: "new" },
         ]} />
       </section>
 
       <section id="macos-extra">
-        <h2>macOS 额外组件</h2>
+        <h2>macOS Extra Components</h2>
         <div className="card">
-          <div className="row"><Checkbox label="自动备份" checked={agree} onChange={setAgree} /><Checkbox label="半选" indeterminate /><Checkbox label="禁用" disabled /></div>
-          <div className="row"><Radio label="选项一" value="a" checked={choice==="a"} onChange={setChoice} /><Radio label="选项二" value="b" checked={choice==="b"} onChange={setChoice} /><Radio label="禁用" value="c" disabled /></div>
-          <div className="row"><ComboBox label="城市" placeholder="输入或选择" value={combo} onChange={setCombo} options={[{label:"北京",value:"bj"},{label:"上海",value:"sh"},{label:"广州",value:"gz"},{label:"深圳",value:"sz"}]} /></div>
-          <div className="row between"><span className="label">排序</span><PopUpButton label="排序" value={sort} onChange={setSort} options={[{label:"最新",value:"new"},{label:"最热",value:"hot"},{label:"价格",value:"price"}]} /></div>
+          <div className="row"><Checkbox label="Label" checked={agree} onChange={setAgree} /><Checkbox label="Label" indeterminate /><Checkbox label="Disabled" disabled /></div>
+          <div className="row"><Radio label="Label" value="a" checked={choice==="a"} onChange={setChoice} /><Radio label="Label" value="b" checked={choice==="b"} onChange={setChoice} /><Radio label="Disabled" value="c" disabled /></div>
+          <div className="row"><ComboBox label="Label" placeholder="Label" value={combo} onChange={setCombo} options={[{label:"Label 1",value:"bj"},{label:"Label 2",value:"sh"},{label:"Label 3",value:"gz"},{label:"Label 4",value:"sz"}]} /></div>
+          <div className="row between"><span className="label">Label</span><PopUpButton label="Label" value={sort} onChange={setSort} options={[{label:"Label 1",value:"new"},{label:"Label 2",value:"hot"},{label:"Label 3",value:"price"}]} /></div>
         </div>
-        <div style={{marginTop:12}}><Window title="窗口"><div style={{padding:16}} className="ad-body">桌面窗口形态，红黄绿按钮，圆角阴影。</div></Window></div>
+        <div style={{marginTop:12}}><Window title="Window"><div style={{padding:16}} className="ad-body">Body</div></Window></div>
       </section>
 
       <div className="tabbar-wrap">
         <TabBar
           tabs={[
-            { label: "任务", icon: icons.home, badge: "2" },
-            { label: "体检", icon: icons.chart },
-            { label: "记忆", icon: icons.star },
-            { label: "清理", icon: icons.trash },
+            { label: "Today", icon: icons.home, badge: "2" },
+            { label: "Games", icon: icons.chart },
+            { label: "Apps", icon: icons.star },
+            { label: "Arcade", icon: icons.trash },
           ]}
           selectedIndex={tab}
           onChange={setTab}
@@ -337,24 +337,24 @@ function Demo(): ReactNode {
         { label: "Action 1", role: "destructive" }, { label: "Action 2" }, { label: "Action 3" },
         { label: "Action 4" }, { label: "Action 5" }, { label: "Action 6" }, { label: "Action 7" },
       ]} />
-      <Sheet open={sheet} onClose={() => setSheet(false)} detents={["medium", "large"]} initialDetent="large" title="指南针三把锁与接口"
-        footer={<><Button size="large" variant="gray" onClick={() => setSheet(false)}>申请关闭</Button><Button size="large" onClick={() => setSheet(false)}>申请标完成</Button></>}>
+      <Sheet open={sheet} onClose={() => setSheet(false)} detents={["medium", "large"]} initialDetent="large" title="Title"
+        footer={<><Button size="large" variant="gray" onClick={() => setSheet(false)}>Cancel</Button><Button size="large" onClick={() => setSheet(false)}>Done</Button></>}>
         <List style="grouped">
-          <ListSection header="状态">
-            <ListRow title="节奏" value="每 30 分钟检查一次" />
-            <ListRow title="上次" value="2026-12-27 下午完成双九成验收，继续研究趋势公式" />
-            <ListRow title="完成条件" value="最终三把锁数据至少九成像，破解或自研都可以" />
-            <ListRow title="下一步" value="分段并行研究长线和波段趋势生成公式" />
+          <ListSection header="Header">
+            <ListRow title="Title" value="Detail text that wraps onto a second line" />
+            <ListRow title="Title" value="Detail text that wraps onto a second line" />
+            <ListRow title="Title" value="Detail text that wraps onto a second line" />
+            <ListRow title="Title" value="Detail text that wraps onto a second line" />
           </ListSection>
         </List>
       </Sheet>
-      <ActivityView open={activity} onClose={() => setActivity(false)} title="分享"
+      <ActivityView open={activity} onClose={() => setActivity(false)} title="Share"
         apps={[
-          { label: "微信", icon: icons.share, iconBackground: "var(--ad-green)" },
-          { label: "邮件", icon: icons.bell, iconBackground: "var(--ad-blue)" },
-          { label: "信息", icon: icons.star, iconBackground: "var(--ad-orange)" },
+          { label: "Messages", icon: icons.share, iconBackground: "var(--ad-green)" },
+          { label: "Mail", icon: icons.bell, iconBackground: "var(--ad-blue)" },
+          { label: "Notes", icon: icons.star, iconBackground: "var(--ad-orange)" },
         ]}
-        actions={[{ label: "复制链接", icon: icons.copy }, { label: "收藏", icon: icons.star }]}
+        actions={[{ label: "Copy", icon: icons.copy }, { label: "Add to Favorites", icon: icons.star }]}
       />
       <Notification open={notice} onClose={() => setNotice(false)} title="App Name" message="Notification Content" time="now" icon={icons.bell} iconBackground="var(--ad-red)" />
     </div>
@@ -643,7 +643,7 @@ function ComparePage(): ReactNode {
   return (
     <div className="demo compare ad-container">
       <NavigationBar title="对照" size="large" />
-      <p className="sub">左独立规格 fixture（纯量取值渲染），右真组件 27.0.18，同宽 390 · <a href="./">组件展示</a> · <a href="#design">设计图</a></p>
+      <p className="sub">左独立规格 fixture（纯量取值渲染），右真组件 27.0.19，同宽 390 · <a href="./">组件展示</a> · <a href="#design">设计图</a></p>
       <div className="compare-grid">
         <div><h2 className="compare-h">设计目标（规格 fixture）</h2><SpecFixture /></div>
         <div>
