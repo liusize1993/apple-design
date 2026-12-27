@@ -58,7 +58,7 @@ function Demo(): ReactNode {
   return (
     <div className="demo ad-container">
       <NavigationBar title="设置" size="large" actions={[{ icon: icons.search, label: "搜索" }]} />
-      <p className="sub">iOS 27 组件 · React 19 · 一套参数适配手机平板桌面</p>
+      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.11 · 一套参数适配手机平板桌面</p>
 
       <section>
         <h2>Colors</h2>
@@ -107,6 +107,17 @@ function Demo(): ReactNode {
           <ListSection>
             <ListRow title="通用" icon={icons.gear} iconBackground="var(--ad-gray)" accessory="chevron" onClick={() => {}} />
             <ListRow title="立即备份" variant="button" onClick={() => {}} />
+          </ListSection>
+        </List>
+      </section>
+
+      <section>
+        <h2>长文字列表</h2>
+        <List style="grouped">
+          <ListSection header="任务" footer="长标题和副标题完整换行，右侧标签贴右">
+            <ListRow title="指南针三把锁与接口" subtitle="长线和波段趋势生成公式还没破解，继续分段研究，直到数据九成像为止" value="长任务" accessory="chevron" onClick={() => setSheet(true)} />
+            <ListRow title="Muse 管家设计与组件修复" subtitle="底部毛玻璃六段切换，任务、体检、记忆、清理、画像、时间轴合在一起" value="进行中" accessory="chevron" onClick={() => setSheet(true)} />
+            <ListRow title="节奏" value="每 30 分钟检查一次，异常才汇报" />
           </ListSection>
         </List>
       </section>
@@ -231,10 +242,12 @@ function Demo(): ReactNode {
       <div className="tabbar-wrap">
         <TabBar
           tabs={[
-            { label: "首页", icon: icons.home },
-            { label: "行情", icon: icons.chart, badge: "2" },
-            { label: "收藏", icon: icons.star },
-            { label: "我的", icon: icons.person },
+            { label: "任务", icon: icons.home, badge: "2" },
+            { label: "体检", icon: icons.chart },
+            { label: "记忆", icon: icons.star },
+            { label: "清理", icon: icons.trash },
+            { label: "画像", icon: icons.person },
+            { label: "时间轴", icon: icons.bell },
           ]}
           selectedIndex={tab}
           onChange={setTab}
@@ -251,11 +264,14 @@ function Demo(): ReactNode {
         { label: "分享" }, { label: "复制链接" },
         { label: "删除", role: "destructive" }, { label: "取消", role: "cancel" },
       ]} />
-      <Sheet open={sheet} onClose={() => setSheet(false)} detents={["medium", "large"]} initialDetent="medium" title="详情">
+      <Sheet open={sheet} onClose={() => setSheet(false)} detents={["medium", "large"]} initialDetent="large" title="指南针三把锁与接口"
+        footer={<><Button size="large" variant="gray" onClick={() => setSheet(false)}>申请关闭</Button><Button size="large" onClick={() => setSheet(false)}>申请标完成</Button></>}>
         <List style="grouped">
-          <ListSection>
-            <ListRow title="名称" value="示例" />
-            <ListRow title="状态" value="正常" />
+          <ListSection header="状态">
+            <ListRow title="节奏" value="每 30 分钟检查一次" />
+            <ListRow title="上次" value="2026-12-27 下午完成双九成验收，继续研究趋势公式" />
+            <ListRow title="完成条件" value="最终三把锁数据至少九成像，破解或自研都可以" />
+            <ListRow title="下一步" value="分段并行研究长线和波段趋势生成公式" />
           </ListSection>
         </List>
       </Sheet>
