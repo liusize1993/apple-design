@@ -25,3 +25,9 @@ body { margin: 0; background: var(--ad-grouped-background); color: var(--ad-labe
 .conclusion { font: var(--ad-text-title1); margin: 0 20px; }
 .ring { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--ad-gray3); display: grid; place-items: center; font: var(--ad-text-title1); }
 .demo a { color: var(--ad-blue); text-decoration: none; }
+
+.demo.compare { max-width: 860px; }
+.compare-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+@media (min-width: 820px) { .compare-grid { grid-template-columns: 390px 390px; justify-content: center; } }
+.compare-h { font: var(--ad-text-headline); text-align: center; margin: 0 0 12px; }
+.annot { font: var(--ad-text-caption1); color: var(--ad-secondary-label); text-align: center; padding: 0 16px; }

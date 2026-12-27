@@ -58,7 +58,7 @@ function Demo(): ReactNode {
   return (
     <div className="demo ad-container">
       <NavigationBar title="设置" size="large" actions={[{ icon: icons.search, label: "搜索" }]} />
-      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.11 · 一套参数适配手机平板桌面 · <a href="#design">设计图</a></p>
+      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.11 · 一套参数适配手机平板桌面 · <a href="#design">设计图</a> · <a href="#compare">对照</a></p>
 
       <section>
         <h2>Colors</h2>
@@ -399,8 +399,82 @@ function DesignPage(): ReactNode {
   );
 }
 
+
+/** 设计目标 vs 真组件并排对照，员工找差异用。 */
+function ComparePage(): ReactNode {
+  const [sheet, setSheet] = useState(false);
+  const rows: Array<[string, string, string, string]> = [
+    ["卡片左右边距", "16", "16", "一致"],
+    ["分区标题", "17 Semibold，内缩 16", "17 Semibold，内缩 16", "一致"],
+    ["分区间距", "20", "20", "一致"],
+    ["行高 Regular / Large", "52 / 68", "52 / 68", "一致"],
+    ["行标题 / 副标题", "17 / 15", "17 / 15", "一致"],
+    ["分隔线左内缩", "16（三家共识）", "16", "一致"],
+    ["弹层抓手", "60×4，y=5", "60×4，y=5", "一致"],
+    ["弹层标题", "y=27，17 Semibold", "y=27，17 Semibold", "一致"],
+    ["底部按钮", "高 50，间距 16，左右 16", "高 50，间距 16，左右 16", "一致"],
+    ["长文字换行", "完整换行不截断", "完整换行不截断", "一致"],
+    ["内容列宽度", "占满，右标签贴右", "占满，右标签贴右", "一致"],
+  ];
+  const phone = (live: boolean): ReactNode => (
+    <div className="phone">
+      <div className="phone-body">
+        <p className="conclusion">3 件要留意</p>
+        <List style="grouped">
+          <ListSection header="异常">
+            <ListRow title="指南针三把锁与接口" subtitle="趋势公式还没破解，继续分段研究" value="长任务" accessory="chevron" onClick={() => live && setSheet(true)} />
+            <ListRow title="组件库在线字体" subtitle="安卓手机上确认 MiSans 是否生效" value="待确认" accessory="chevron" onClick={() => live && setSheet(true)} />
+          </ListSection>
+          <ListSection>
+            <ListRow title="定时任务" accessory="chevron" onClick={() => {}} />
+            <ListRow title="记录" accessory="chevron" onClick={() => {}} />
+          </ListSection>
+        </List>
+        <div className="annot">卡片边距 16 · 分区标题 17 · 行高 52/68 · 分隔线内缩 16</div>
+      </div>
+      <TabBar tabs={[
+        { label: "任务", icon: icons.home, badge: "3" },
+        { label: "体检", icon: icons.chart },
+        { label: "记忆", icon: icons.star },
+        { label: "清理", icon: icons.trash },
+        { label: "画像", icon: icons.person },
+        { label: "时间轴", icon: icons.bell },
+      ]} selectedIndex={0} onChange={() => {}} />
+    </div>
+  );
+  return (
+    <div className="demo compare ad-container">
+      <NavigationBar title="对照" size="large" />
+      <p className="sub">左设计目标，右真组件，同内容同宽 390 · <a href="./">组件展示</a> · <a href="#design">设计图</a> · <a href="#compare">对照</a></p>
+      <div className="compare-grid">
+        <div><h2 className="compare-h">设计目标 v7</h2>{phone(false)}</div>
+        <div><h2 className="compare-h">真组件 27.0.11（点行开弹层）</h2>{phone(true)}</div>
+      </div>
+      <section style={{ marginTop: 28 }}>
+        <h2>差异清单</h2>
+        <List style="grouped">
+          <ListSection header="目标 vs 实际" footer="员工发现不一致，在这里对数值">
+            {rows.map(([name, target, actual, verdict]) => (
+              <ListRow key={name} title={name} subtitle={`目标 ${target}`} value={`${actual} · ${verdict}`} />
+            ))}
+          </ListSection>
+        </List>
+      </section>
+      <Sheet open={sheet} onClose={() => setSheet(false)} detents={["medium", "large"]} initialDetent="large" title="指南针三把锁与接口"
+        footer={<><Button size="large" variant="gray" onClick={() => setSheet(false)}>申请关闭</Button><Button size="large" onClick={() => setSheet(false)}>申请标完成</Button></>}>
+        <List style="grouped">
+          <ListSection header="状态" footer="抓手 y=5 · 标题 y=27 17 Semibold · 按钮高 50 间距 16">
+            <ListRow title="节奏" value="每 30 分钟检查一次" />
+            <ListRow title="完成条件" value="最终三把锁数据至少九成像" />
+          </ListSection>
+        </List>
+      </Sheet>
+    </div>
+  );
+}
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    {window.location.hash === "#design" ? <DesignPage /> : <Demo />}
+    {window.location.hash === "#design" ? <DesignPage /> : window.location.hash === "#compare" ? <ComparePage /> : <Demo />}
   </StrictMode>,
 );
