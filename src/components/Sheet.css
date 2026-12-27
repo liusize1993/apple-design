@@ -18,6 +18,8 @@
 }
 
 .ad-sheet {
+  box-sizing: border-box;
+  min-height: 0;
   width: min(640px, 100%);
   /* Never taller than the visible scrim area minus a top strip, even
      if dvh disagrees with the embedded webview height (2026-12-27). */
@@ -34,7 +36,7 @@
 
 .ad-sheet-grabber-zone {
   flex: none;
-  padding: 5px 16px 10px;
+  padding: 8px 16px 12px;
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -53,8 +55,10 @@
   background: #cfcfcf;
 }
 
+/* Apple sheet title: 17 semibold centered, whatever element the
+   caller passes in inherits it (a nested heading must not upscale). */
 .ad-sheet-title {
-  margin-top: 10px;
+  margin-top: 8px;
   padding-inline: 8px;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -63,24 +67,49 @@
   text-align: center;
 }
 
+.ad-sheet-title * {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* One 16px inset grid for title, content card and footer. The sheet
+   owns the inset; a List inside must not add its page margin again
+   (16 + 20 put the card at 36px while the footer sat at 16px). */
 .ad-sheet-content {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  padding: 4px 16px max(16px, env(safe-area-inset-bottom));
+  padding: 0 16px max(16px, env(safe-area-inset-bottom));
+}
+
+.ad-sheet-content > .ad-list {
+  padding-top: 4px;
+  padding-bottom: 16px;
+}
+
+.ad-sheet-content > .ad-list .ad-list-section {
+  margin-inline: 0;
+}
+
+.ad-sheet-content > .ad-list .ad-list-section__header,
+.ad-sheet-content > .ad-list .ad-list-section__footer {
+  padding-inline: 4px;
 }
 
 .ad-sheet--has-footer .ad-sheet-content {
   padding-bottom: 8px;
 }
 
-/* Pinned actions: always visible above the safe area, never clipped. */
+/* Pinned actions inside the sheet surface: sheet background extends
+   behind the footer, the scroll area ends above it, and nothing but
+   the safe area sits below it. */
 .ad-sheet-footer {
   flex: none;
-  padding: 10px 16px
-    max(16px, var(--ad-host-bottom-inset, env(safe-area-inset-bottom, 0px)));
+  margin-top: auto;
+  background: var(--ad-grouped-background);
+  padding: 12px 16px max(16px, env(safe-area-inset-bottom, 0px));
 }
 
 @keyframes ad-sheet-fade {

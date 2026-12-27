@@ -169,17 +169,24 @@
   overflow-wrap: anywhere;
 }
 
-/* Value may shrink and wrap instead of squeezing the title off-screen. */
-.ad-list-row__value {
+/* With a value, the title keeps its natural width and the value
+   takes the rest, wrapping balanced so a long right-aligned value
+   does not strand one orphan character on the last line. */
+.ad-list-row:has(> .ad-list-row__value) > .ad-list-row__text {
   flex: 0 1 auto;
+  max-width: 40%;
+}
+
+.ad-list-row__value {
+  flex: 1 1 auto;
   min-width: 0;
-  max-width: 62%;
   font: var(--ad-text-body);
   letter-spacing: -0.43px;
   color: var(--ad-secondary-label);
   text-align: right;
   white-space: normal;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .ad-list-row__trailing {

@@ -84,6 +84,11 @@ will use 28.0.0.
 
 ## Changelog
 
+27.0.8: Sheet uses one 16px inset grid for title, list card and
+footer, footer stays inside the sheet surface above the safe area,
+sheet title is 17 semibold even for nested heading elements, and
+long ListRow values wrap balanced without an orphan character.
+
 27.0.7: MiSans online font from Xiaomi's official CDN for
 Android/Windows, where SF and PingFang are unavailable; font
 stack is now SF, MiSans, PingFang SC.
