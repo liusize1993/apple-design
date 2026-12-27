@@ -74,24 +74,15 @@
 
 /* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
 Sketch Regular track 120x6 fill #0000001A; knob 20x16, pressed 25x20. */
-@media (min-width: 1024px) {
-  .ad-slider { height: var(--ad-mac-height); }
-  .ad-slider__track { left: 10px; right: 10px; height: var(--ad-mac-slider-track-height); background: var(--ad-mac-slider-track-fill); }
-  .ad-slider__thumb { width: var(--ad-mac-slider-knob-width); height: var(--ad-mac-slider-knob-height); border-radius: var(--ad-radius-capsule); }
-  .ad-slider--dragging .ad-slider__thumb { width: var(--ad-mac-slider-knob-pressed-width); height: var(--ad-mac-slider-knob-pressed-height); transform: translate(-50%, -50%); }
-  .ad-slider:hover:not(.ad-slider--dragging):not(.ad-slider--disabled) .ad-slider__thumb { transform: translate(-50%, -50%); }
-}
-@container (min-width: 1024px) {
-  .ad-slider { height: var(--ad-mac-height); }
-  .ad-slider__track { left: 10px; right: 10px; height: var(--ad-mac-slider-track-height); background: var(--ad-mac-slider-track-fill); }
-  .ad-slider__thumb { width: var(--ad-mac-slider-knob-width); height: var(--ad-mac-slider-knob-height); border-radius: var(--ad-radius-capsule); }
-  .ad-slider--dragging .ad-slider__thumb { width: var(--ad-mac-slider-knob-pressed-width); height: var(--ad-mac-slider-knob-pressed-height); transform: translate(-50%, -50%); }
-}
+[data-ad-form-factor="macos"] .ad-slider { height: var(--ad-mac-height); }
+[data-ad-form-factor="macos"] .ad-slider__track { left: 10px; right: 10px; height: var(--ad-mac-slider-track-height); background: var(--ad-mac-slider-track-fill); }
+[data-ad-form-factor="macos"] .ad-slider__thumb { width: var(--ad-mac-slider-knob-width); height: var(--ad-mac-slider-knob-height); border-radius: var(--ad-radius-capsule); }
+[data-ad-form-factor="macos"] .ad-slider--dragging .ad-slider__thumb { width: var(--ad-mac-slider-knob-pressed-width); height: var(--ad-mac-slider-knob-pressed-height); transform: translate(-50%, -50%); }
+[data-ad-form-factor="macos"] .ad-slider:hover:not(.ad-slider--dragging):not(.ad-slider--disabled) .ad-slider__thumb { transform: translate(-50%, -50%); }
+
+
 
 /* macOS 逐页读数：Slider 示例 100×24（桌面档最小宽100，高已24）。 */
-@media (min-width: 1024px) {
-  .ad-slider { min-width: min(var(--ad-mac-slider-width), 100%); }
-}
-@container (min-width: 1024px) {
-  .ad-slider { min-width: min(var(--ad-mac-slider-width), 100%); }
-}
+[data-ad-form-factor="macos"] .ad-slider { min-width: min(var(--ad-mac-slider-width), 100%); }
+
+

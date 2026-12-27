@@ -74,5 +74,11 @@
 
 /* Responsive: wrap a region in .ad-container and components inside adapt
    to the container width, not just the viewport. Breakpoints follow
-   iPhone (<768), iPad (768-1023), desktop (>=1024) form factors. */
+   iPhone (<768), iPad (768-1023), desktop (>=1024) form factors.
+   macOS sizing is NOT keyed to viewport/container width: a wide
+   browser window showing an iOS surface must keep iOS metrics (large
+   button 50, not the macOS 28). Opt in explicitly with
+   data-ad-form-factor="macos" on a wrapper — on <html>/<body> if
+   portalled overlays (Sheet, Alert, Menu, Popover, Notification)
+   should use macOS metrics too. Default is iOS at every width. */
 .ad-container { container-type: inline-size; }

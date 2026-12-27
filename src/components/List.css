@@ -1,5 +1,7 @@
 /* List / ListSection / ListRow — iOS 27 Settings list. Row height 52,
-   separator 左内缩16（Sketch 读数20与行内边距16冲突，Konsta/Framework7/Ionic 三家均为16，2026-12-27 取16），margin/readable width from Dimensions;
+   separator 左内缩16（2026-12-27 复量 iOS 27 Sketch 包：Lists 页与全包
+   均无 separator/divider 图层，行母版无边框，旧“读数20”无出处；
+   Konsta/Framework7/Ionic 三家均为16，取16并在对照页明示），margin/readable width from Dimensions;
    Sketch grouped card radius 26. Its leading placeholder is 22x22
    radius 11, but that is not the generic Settings icon tile; the
    existing 29x29 radius 7 tile is retained and the distinction is
@@ -108,10 +110,12 @@
 .ad-list-row::after {
   content: "";
   position: absolute;
-  /* Separator inset = row padding 16. The Sketch separator reading
-     of 20 conflicts with row padding 16; Konsta, Framework7 and
-     Ionic iOS all inset the hairline to the content edge (16),
-     checked 2026-12-27, so 16 wins. */
+  /* Separator inset = row padding 16. Re-measured 2026-12-27: the
+     iOS 27 Sketch kit has no separator/divider layer anywhere and
+     row masters carry no border, so there is no kit value to match
+     (an earlier "kit reading 20" could not be reproduced). Konsta,
+     Framework7 and Ionic iOS all inset the hairline to the content
+     edge (16), so 16 stands as an explicit consensus choice. */
   left: 16px;
   right: 0;
   bottom: 0;

@@ -117,12 +117,8 @@
 
 /* 桌面档（>=1024）：macOS 解锁读数 SearchField 胶囊圆角100；
 Global 高24 字号13、Fields Inset 左右8。 */
-@media (min-width: 1024px) {
-  .ad-search-field__capsule { height: var(--ad-mac-height); border-radius: var(--ad-mac-searchfield-radius); padding: 0 var(--ad-mac-field-inset); }
-  .ad-search-field__input, .ad-search-field__cancel { font-size: var(--ad-mac-font-size); line-height: 18px; }
-  .ad-search-field__clear { width: 14px; height: 14px; }
-}
-@container (min-width: 1024px) {
-  .ad-search-field__capsule { height: var(--ad-mac-height); border-radius: var(--ad-mac-searchfield-radius); padding: 0 var(--ad-mac-field-inset); }
-  .ad-search-field__input, .ad-search-field__cancel { font-size: var(--ad-mac-font-size); line-height: 18px; }
-}
+[data-ad-form-factor="macos"] .ad-search-field__capsule { height: var(--ad-mac-height); border-radius: var(--ad-mac-searchfield-radius); padding: 0 var(--ad-mac-field-inset); }
+[data-ad-form-factor="macos"] .ad-search-field__input, [data-ad-form-factor="macos"] .ad-search-field__cancel { font-size: var(--ad-mac-font-size); line-height: 18px; }
+[data-ad-form-factor="macos"] .ad-search-field__clear { width: 14px; height: 14px; }
+
+

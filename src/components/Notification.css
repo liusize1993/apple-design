@@ -100,9 +100,7 @@
 }
 
 /* macOS 读数：Notification 344×77，内边距 10/14/12/12（顺序照读数），gap8，解锁圆角20。 */
-@media (min-width: 1024px) {
-  .ad-notification { width: min(var(--ad-mac-notification-width), calc(100vw - 16px)); max-width: var(--ad-mac-notification-width); min-height: var(--ad-mac-notification-height); padding: 10px 14px 12px 12px; gap: 8px; border-radius: var(--ad-mac-notification-radius); }
-}
-@container (min-width: 1024px) {
-  .ad-notification { width: min(var(--ad-mac-notification-width), 100%); max-width: var(--ad-mac-notification-width); min-height: var(--ad-mac-notification-height); padding: 10px 14px 12px 12px; gap: 8px; border-radius: var(--ad-mac-notification-radius); }
-}
+[data-ad-form-factor="macos"] .ad-notification { width: min(var(--ad-mac-notification-width), calc(100vw - 16px)); max-width: var(--ad-mac-notification-width); min-height: var(--ad-mac-notification-height); padding: 10px 14px 12px 12px; gap: 8px; border-radius: var(--ad-mac-notification-radius); }
+
+[data-ad-form-factor="macos"] .ad-notification { width: min(var(--ad-mac-notification-width), 100%); max-width: var(--ad-mac-notification-width); min-height: var(--ad-mac-notification-height); padding: 10px 14px 12px 12px; gap: 8px; border-radius: var(--ad-mac-notification-radius); }
+

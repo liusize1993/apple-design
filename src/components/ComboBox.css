@@ -72,19 +72,12 @@
 }
 .ad-combo-box__item:hover:not(:disabled) { background: var(--ad-tertiary-fill); }
 .ad-combo-box__item:disabled { opacity: 0.4; cursor: default; }
-@media (min-width: 1024px) {
-  .ad-combo-box__label { font: var(--ad-mac-text-body); }
-  .ad-combo-box__field { height: var(--ad-mac-combo-height); border-radius: var(--ad-mac-combo-radius); }
-  .ad-combo-box__input { font: var(--ad-mac-text-body); }
-  .ad-combo-box__toggle { width: var(--ad-mac-combo-toggle-width); height: var(--ad-mac-combo-toggle-height); border-radius: var(--ad-mac-combo-toggle-radius); background: var(--ad-mac-combo-toggle-fill); }
-  .ad-combo-box__menu { width: min(var(--ad-mac-menu-width), calc(100vw - 16px)); padding: var(--ad-mac-menu-inset-y) 6px; border-radius: var(--ad-mac-combo-menu-radius); border: 0.5px solid var(--ad-mac-menu-border); box-shadow: var(--ad-mac-shadow-menu); }
-  .ad-combo-box__item { height: var(--ad-mac-menu-height); padding: 0 var(--ad-mac-menu-inset-x); font: var(--ad-mac-text-body); }
-}
-@container (min-width: 1024px) {
-  .ad-combo-box__label { font: var(--ad-mac-text-body); }
-  .ad-combo-box__field { height: var(--ad-mac-combo-height); border-radius: var(--ad-mac-combo-radius); }
-  .ad-combo-box__input { font: var(--ad-mac-text-body); }
-  .ad-combo-box__toggle { width: var(--ad-mac-combo-toggle-width); height: var(--ad-mac-combo-toggle-height); border-radius: var(--ad-mac-combo-toggle-radius); background: var(--ad-mac-combo-toggle-fill); }
-  .ad-combo-box__menu { border-radius: var(--ad-mac-combo-menu-radius); border: 0.5px solid var(--ad-mac-menu-border); box-shadow: var(--ad-mac-shadow-menu); }
-  .ad-combo-box__item { height: var(--ad-mac-menu-height); padding: 0 var(--ad-mac-menu-inset-x); font: var(--ad-mac-text-body); }
-}
+[data-ad-form-factor="macos"] .ad-combo-box__label { font: var(--ad-mac-text-body); }
+[data-ad-form-factor="macos"] .ad-combo-box__field { height: var(--ad-mac-combo-height); border-radius: var(--ad-mac-combo-radius); }
+[data-ad-form-factor="macos"] .ad-combo-box__input { font: var(--ad-mac-text-body); }
+[data-ad-form-factor="macos"] .ad-combo-box__toggle { width: var(--ad-mac-combo-toggle-width); height: var(--ad-mac-combo-toggle-height); border-radius: var(--ad-mac-combo-toggle-radius); background: var(--ad-mac-combo-toggle-fill); }
+[data-ad-form-factor="macos"] .ad-combo-box__menu { width: min(var(--ad-mac-menu-width), calc(100vw - 16px)); padding: var(--ad-mac-menu-inset-y) 6px; border-radius: var(--ad-mac-combo-menu-radius); border: 0.5px solid var(--ad-mac-menu-border); box-shadow: var(--ad-mac-shadow-menu); }
+[data-ad-form-factor="macos"] .ad-combo-box__item { height: var(--ad-mac-menu-height); padding: 0 var(--ad-mac-menu-inset-x); font: var(--ad-mac-text-body); }
+
+[data-ad-form-factor="macos"] .ad-combo-box__menu { border-radius: var(--ad-mac-combo-menu-radius); border: 0.5px solid var(--ad-mac-menu-border); box-shadow: var(--ad-mac-shadow-menu); }
+

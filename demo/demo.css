@@ -18,7 +18,7 @@ body { margin: 0; background: var(--ad-grouped-background); color: var(--ad-labe
 @media (min-width: 768px) { .demo { max-width: var(--ad-readable-width); } .demo .tabbar-wrap { max-width: var(--ad-readable-width); } }
 @media (min-width: 1024px) { .demo { max-width: 860px; } }
 
-.phone { background: var(--ad-grouped-background); border: 1px solid var(--ad-separator); border-radius: 36px; overflow: hidden; max-width: 390px; margin: 0 auto; }
+.phone { container-type: inline-size; background: var(--ad-grouped-background); border: 1px solid var(--ad-separator); border-radius: 36px; overflow: hidden; max-width: 390px; margin: 0 auto; }
 .phone-body { padding: 20px 0 16px; display: flex; flex-direction: column; gap: 16px; min-height: 420px; }
 .phone-body.center { align-items: center; padding-left: 16px; padding-right: 16px; }
 .phone-body.center .ad-list { align-self: stretch; }
@@ -31,3 +31,17 @@ body { margin: 0; background: var(--ad-grouped-background); color: var(--ad-labe
 @media (min-width: 820px) { .compare-grid { grid-template-columns: 390px 390px; justify-content: center; } }
 .compare-h { font: var(--ad-text-headline); text-align: center; margin: 0 0 12px; }
 .annot { font: var(--ad-text-caption1); color: var(--ad-secondary-label); text-align: center; padding: 0 16px; }
+
+/* Compare: frames locked to 390 at every viewport; page gutters
+   removed so a 390 viewport shows a true 390 frame (was 358). */
+.demo.compare { padding-left: 0; padding-right: 0; }
+.demo.compare .sub, .demo.compare > section { padding-left: 16px; padding-right: 16px; }
+.compare-grid { overflow-x: auto; padding-bottom: 8px; }
+.compare .phone { width: 390px; max-width: 390px; flex: none; position: relative; }
+.metrics { width: 100%; border-collapse: collapse; font: var(--ad-text-subhead); }
+.metrics th, .metrics td { text-align: left; padding: 8px 12px; border-bottom: 0.5px solid var(--ad-separator); }
+.metrics th { color: var(--ad-secondary-label); font-weight: 600; }
+.metrics tr.fail td { background: rgba(255,56,60,.08); }
+.metrics .pass { color: var(--ad-green); font-weight: 600; }
+.metrics .fail-t { color: var(--ad-red); font-weight: 600; }
+.phone-body .ad-list { align-self: stretch; width: 100%; }

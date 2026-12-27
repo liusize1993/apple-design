@@ -147,41 +147,25 @@
    14px side padding and 228-wide rows; item heights Small 24,
    Medium 32, Large 40. Existing Small width token 240 is retained
    for the component default; 256 is the Medium example container. */
-@media (min-width: 1024px) {
-  .ad-sidebar-row { border-radius: var(--ad-mac-radius); }
-  .ad-sidebar-row-label { font-size: var(--ad-mac-font-size); line-height: 18px; }
-  .ad-sidebar-section-header { font-size: var(--ad-mac-font-size); }
-}
-@container (min-width: 1024px) {
-  .ad-sidebar-row { border-radius: var(--ad-mac-radius); }
-  .ad-sidebar-row-label { font-size: var(--ad-mac-font-size); line-height: 18px; }
-}
+[data-ad-form-factor="macos"] .ad-sidebar-row { border-radius: var(--ad-mac-radius); }
+[data-ad-form-factor="macos"] .ad-sidebar-row-label { font-size: var(--ad-mac-font-size); line-height: 18px; }
+[data-ad-form-factor="macos"] .ad-sidebar-section-header { font-size: var(--ad-mac-font-size); }
+
+
 
 /* macOS 逐页读数：Sidebar Small 宽240，Item Small 高24 / Medium 高32，圆角5，
    选中底 Sidebar BG Active。桌面默认 Medium 行，.ad-sidebar--small 为 Small 行。 */
-@media (min-width: 1024px) {
-  .ad-sidebar { width: var(--ad-mac-sidebar-width-small); background: var(--ad-mac-sidebar-bg-inactive); }
-  .ad-sidebar-row { height: var(--ad-mac-sidebar-item-height); border-radius: var(--ad-mac-sidebar-item-radius); }
-  .ad-sidebar--small .ad-sidebar-row { height: var(--ad-mac-sidebar-item-height-small); }
-  .ad-sidebar-row-label { line-height: 16px; }
-  .ad-sidebar-row-selected, .ad-sidebar-row-selected:hover { background: var(--ad-mac-sidebar-bg-active); }
-}
-@container (min-width: 1024px) {
-  .ad-sidebar { width: var(--ad-mac-sidebar-width-small); background: var(--ad-mac-sidebar-bg-inactive); }
-  .ad-sidebar-row { height: var(--ad-mac-sidebar-item-height); border-radius: var(--ad-mac-sidebar-item-radius); }
-  .ad-sidebar--small .ad-sidebar-row { height: var(--ad-mac-sidebar-item-height-small); }
-  .ad-sidebar-row-label { line-height: 16px; }
-}
-@container (min-width: 1024px) {
-  .ad-sidebar-row-selected, .ad-sidebar-row-selected:hover { background: var(--ad-mac-sidebar-bg-active); }
-}
+[data-ad-form-factor="macos"] .ad-sidebar { width: var(--ad-mac-sidebar-width-small); background: var(--ad-mac-sidebar-bg-inactive); }
+[data-ad-form-factor="macos"] .ad-sidebar-row { height: var(--ad-mac-sidebar-item-height); border-radius: var(--ad-mac-sidebar-item-radius); }
+[data-ad-form-factor="macos"] .ad-sidebar--small .ad-sidebar-row { height: var(--ad-mac-sidebar-item-height-small); }
+[data-ad-form-factor="macos"] .ad-sidebar-row-label { line-height: 16px; }
+[data-ad-form-factor="macos"] .ad-sidebar-row-selected, [data-ad-form-factor="macos"] .ad-sidebar-row-selected:hover { background: var(--ad-mac-sidebar-bg-active); }
+
+
+
 
 /* 桌面档：macOS 解锁读数 Sidebar 图标 24×16。 */
-@media (min-width: 1024px) {
-  .ad-sidebar-row-icon { width: var(--ad-mac-sidebar-icon-width); height: var(--ad-mac-sidebar-icon-height); }
-  .ad-sidebar-row-icon svg { width: auto; height: var(--ad-mac-sidebar-icon-height); }
-}
-@container (min-width: 1024px) {
-  .ad-sidebar-row-icon { width: var(--ad-mac-sidebar-icon-width); height: var(--ad-mac-sidebar-icon-height); }
-  .ad-sidebar-row-icon svg { width: auto; height: var(--ad-mac-sidebar-icon-height); }
-}
+[data-ad-form-factor="macos"] .ad-sidebar-row-icon { width: var(--ad-mac-sidebar-icon-width); height: var(--ad-mac-sidebar-icon-height); }
+[data-ad-form-factor="macos"] .ad-sidebar-row-icon svg { width: auto; height: var(--ad-mac-sidebar-icon-height); }
+
+

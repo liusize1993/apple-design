@@ -115,26 +115,20 @@
 /* Desktop: Sketch macOS Regular menu container 244 wide, radius 12,
    fill #E6E6E68C Light / #5A5A5A80 Dark, item 212x24 at x=16.
    Edge is a 0.5-spread shadow, not a Sketch border. */
-@media (min-width: 1024px) {
-  .ad-menu { padding: 5px 0; } /* macOS Items 区上下内缩5 推算 */
-  .ad-menu-separator { margin: 5.25px 0; } /* macOS Separator 高11 */
-  .ad-menu-item { min-height: var(--ad-mac-menu-height); padding: 0 12px; font-size: var(--ad-mac-font-size); line-height: 18px; }
-  .ad-menu-section { font-size: var(--ad-mac-font-size); }
-}
-@container (min-width: 1024px) {
-  .ad-menu { padding: 5px 0; }
-  .ad-menu-separator { margin: 5.25px 0; }
-  .ad-menu-item { min-height: var(--ad-mac-menu-height); padding: 0 12px; font-size: var(--ad-mac-font-size); line-height: 18px; }
-}
+[data-ad-form-factor="macos"] .ad-menu { padding: 5px 0; } /* macOS Items 区上下内缩5 推算 */
+[data-ad-form-factor="macos"] .ad-menu-separator { margin: 5.25px 0; } /* macOS Separator 高11 */
+[data-ad-form-factor="macos"] .ad-menu-item { min-height: var(--ad-mac-menu-height); padding: 0 12px; font-size: var(--ad-mac-font-size); line-height: 18px; }
+[data-ad-form-factor="macos"] .ad-menu-section { font-size: var(--ad-mac-font-size); }
+
+[data-ad-form-factor="macos"] .ad-menu { padding: 5px 0; }
+[data-ad-form-factor="macos"] .ad-menu-separator { margin: 5.25px 0; }
+
 
 /* Figma edge color #DBDBDB is retained; Sketch supplies radius 12,
    fill, and 0.5 shadow spread. Item x inset differs: Figma 12,
    Sketch example 16; component retains Figma inset token. */
-@media (min-width: 1024px) {
-  .ad-menu { width: min(var(--ad-mac-menu-width), calc(100vw - 16px)); padding: var(--ad-mac-menu-inset-y) 0; border: var(--ad-mac-menu-border-width) solid var(--ad-mac-menu-border); border-radius: var(--ad-mac-menu-radius); background: var(--ad-mac-menu-fill); box-shadow: var(--ad-mac-shadow-menu); }
-  .ad-menu-item { padding: 0 var(--ad-mac-menu-inset-x); }
-}
-@container (min-width: 1024px) {
-  .ad-menu { width: min(var(--ad-mac-menu-width), 100%); padding: var(--ad-mac-menu-inset-y) 0; border: var(--ad-mac-menu-border-width) solid var(--ad-mac-menu-border); border-radius: var(--ad-mac-menu-radius); background: var(--ad-mac-menu-fill); box-shadow: var(--ad-mac-shadow-menu); }
-  .ad-menu-item { padding: 0 var(--ad-mac-menu-inset-x); }
-}
+[data-ad-form-factor="macos"] .ad-menu { width: min(var(--ad-mac-menu-width), calc(100vw - 16px)); padding: var(--ad-mac-menu-inset-y) 0; border: var(--ad-mac-menu-border-width) solid var(--ad-mac-menu-border); border-radius: var(--ad-mac-menu-radius); background: var(--ad-mac-menu-fill); box-shadow: var(--ad-mac-shadow-menu); }
+[data-ad-form-factor="macos"] .ad-menu-item { padding: 0 var(--ad-mac-menu-inset-x); }
+
+[data-ad-form-factor="macos"] .ad-menu { width: min(var(--ad-mac-menu-width), 100%); padding: var(--ad-mac-menu-inset-y) 0; border: var(--ad-mac-menu-border-width) solid var(--ad-mac-menu-border); border-radius: var(--ad-mac-menu-radius); background: var(--ad-mac-menu-fill); box-shadow: var(--ad-mac-shadow-menu); }
+

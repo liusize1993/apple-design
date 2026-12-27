@@ -73,12 +73,9 @@
 }
 
 /* macOS 逐页读数：Progress Medium 高10 圆角100 描边0.5 黑7% 填充蓝（桌面档线性）。 */
-@media (min-width: 1024px) {
-  .ad-progress--linear { height: var(--ad-mac-progress-height); border: 0.5px solid var(--ad-mac-progress-border); }
-}
-@container (min-width: 1024px) {
-  .ad-progress--linear { height: var(--ad-mac-progress-height); border: 0.5px solid var(--ad-mac-progress-border); }
-}
+[data-ad-form-factor="macos"] .ad-progress--linear { height: var(--ad-mac-progress-height); border: 0.5px solid var(--ad-mac-progress-border); }
+
+
 
 [data-ad-appearance="dark"] .ad-progress--circular { color: #ebebf599; }
 @media (prefers-color-scheme: dark) {

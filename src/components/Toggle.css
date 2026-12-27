@@ -74,22 +74,14 @@
 
 /* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
 Toggle Track 54×24、Knob 32×20、按下 Knob 50×31。 */
-@media (min-width: 1024px) {
-  .ad-toggle { width: var(--ad-mac-toggle-track-width); height: var(--ad-mac-toggle-track-height); }
-  .ad-toggle::after { height: 100%; }
-  .ad-toggle__thumb { width: var(--ad-mac-toggle-knob-width); height: var(--ad-mac-toggle-knob-height); border-radius: var(--ad-radius-capsule); }
-  .ad-toggle--on .ad-toggle__thumb { left: calc(100% - 34px); }
-  .ad-toggle:active:not(:disabled) .ad-toggle__thumb { width: var(--ad-mac-toggle-knob-pressed-width); height: var(--ad-mac-toggle-knob-pressed-height); top: -3.5px; }
-  .ad-toggle--on:active:not(:disabled) .ad-toggle__thumb { left: calc(100% - 52px); }
-}
-@container (min-width: 1024px) {
-  .ad-toggle { width: var(--ad-mac-toggle-track-width); height: var(--ad-mac-toggle-track-height); }
-  .ad-toggle::after { height: 100%; }
-  .ad-toggle__thumb { width: var(--ad-mac-toggle-knob-width); height: var(--ad-mac-toggle-knob-height); border-radius: var(--ad-radius-capsule); }
-  .ad-toggle--on .ad-toggle__thumb { left: calc(100% - 34px); }
-  .ad-toggle:active:not(:disabled) .ad-toggle__thumb { width: var(--ad-mac-toggle-knob-pressed-width); height: var(--ad-mac-toggle-knob-pressed-height); top: -3.5px; }
-  .ad-toggle--on:active:not(:disabled) .ad-toggle__thumb { left: calc(100% - 52px); }
-}
+[data-ad-form-factor="macos"] .ad-toggle { width: var(--ad-mac-toggle-track-width); height: var(--ad-mac-toggle-track-height); }
+[data-ad-form-factor="macos"] .ad-toggle::after { height: 100%; }
+[data-ad-form-factor="macos"] .ad-toggle__thumb { width: var(--ad-mac-toggle-knob-width); height: var(--ad-mac-toggle-knob-height); border-radius: var(--ad-radius-capsule); }
+[data-ad-form-factor="macos"] .ad-toggle--on .ad-toggle__thumb { left: calc(100% - 34px); }
+[data-ad-form-factor="macos"] .ad-toggle:active:not(:disabled) .ad-toggle__thumb { width: var(--ad-mac-toggle-knob-pressed-width); height: var(--ad-mac-toggle-knob-pressed-height); top: -3.5px; }
+[data-ad-form-factor="macos"] .ad-toggle--on:active:not(:disabled) .ad-toggle__thumb { left: calc(100% - 52px); }
+
+
 
 [data-ad-appearance="dark"] .ad-toggle:not(.ad-toggle--on) { background: #ebebf54c; }
 @media (prefers-color-scheme: dark) {

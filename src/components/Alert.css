@@ -107,17 +107,10 @@
 
 /* macOS 读数：Dialog 圆角16，解锁 Top 内边距上20右40下10左40，
    Buttons 上12右20下20左20（桌面档）。 */
-@media (min-width: 1024px) {
-  .ad-alert { padding: 0; border-radius: var(--ad-mac-dialog-radius); }
-  .ad-alert-actions { gap: var(--ad-mac-alert-button-gap); }
-  .ad-alert-button { min-height: var(--ad-mac-alert-button-height); padding: 4px 16px; font-size: var(--ad-mac-font-size); line-height: 18px; }
-  .ad-alert-text { padding: var(--ad-mac-dialog-top-padding); }
-  .ad-alert-actions { padding: var(--ad-mac-dialog-buttons-padding); }
-}
-@container (min-width: 1024px) {
-  .ad-alert { padding: 0; border-radius: var(--ad-mac-dialog-radius); }
-  .ad-alert-actions { gap: var(--ad-mac-alert-button-gap); }
-  .ad-alert-button { min-height: var(--ad-mac-alert-button-height); padding: 4px 16px; font-size: var(--ad-mac-font-size); line-height: 18px; }
-  .ad-alert-text { padding: var(--ad-mac-dialog-top-padding); }
-  .ad-alert-actions { padding: var(--ad-mac-dialog-buttons-padding); }
-}
+[data-ad-form-factor="macos"] .ad-alert { padding: 0; border-radius: var(--ad-mac-dialog-radius); }
+[data-ad-form-factor="macos"] .ad-alert-actions { gap: var(--ad-mac-alert-button-gap); }
+[data-ad-form-factor="macos"] .ad-alert-button { min-height: var(--ad-mac-alert-button-height); padding: 4px 16px; font-size: var(--ad-mac-font-size); line-height: 18px; }
+[data-ad-form-factor="macos"] .ad-alert-text { padding: var(--ad-mac-dialog-top-padding); }
+[data-ad-form-factor="macos"] .ad-alert-actions { padding: var(--ad-mac-dialog-buttons-padding); }
+
+

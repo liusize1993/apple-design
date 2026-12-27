@@ -178,17 +178,10 @@
    4/10/3, radius 5, Medium 11; Regular 24, padding 4/16, radius 6,
    Medium 13; Large 28 and XL 36 are capsules with padding 6/16 and
    10/16. Component Large maps to macOS Large (28), not XL. */
-@media (min-width: 1024px) {
-  .ad-button--small { height: var(--ad-mac-button-height-small); padding: var(--ad-mac-button-padding-small); border-radius: var(--ad-mac-button-radius-small); font-size: var(--ad-mac-button-font-size-small); line-height: 13px; }
-  .ad-button--regular { height: var(--ad-mac-button-height); border-radius: var(--ad-mac-radius); font-size: var(--ad-mac-font-size); line-height: 16px; padding: var(--ad-mac-button-padding); }
-  .ad-button--large { height: var(--ad-mac-button-height-large); padding: var(--ad-mac-button-padding-large); border-radius: var(--ad-radius-capsule); font-size: var(--ad-mac-font-size); line-height: 16px; }
-  .ad-button--small.ad-button--icon-only, .ad-button--regular.ad-button--icon-only, .ad-button--large.ad-button--icon-only { padding: 0; }
-  .ad-button::after { height: 100%; }
-}
-@container (min-width: 1024px) {
-  .ad-button--small { height: var(--ad-mac-button-height-small); padding: var(--ad-mac-button-padding-small); border-radius: var(--ad-mac-button-radius-small); font-size: var(--ad-mac-button-font-size-small); line-height: 13px; }
-  .ad-button--regular { height: var(--ad-mac-button-height); border-radius: var(--ad-mac-radius); font-size: var(--ad-mac-font-size); line-height: 16px; padding: var(--ad-mac-button-padding); }
-  .ad-button--large { height: var(--ad-mac-button-height-large); padding: var(--ad-mac-button-padding-large); border-radius: var(--ad-radius-capsule); font-size: var(--ad-mac-font-size); line-height: 16px; }
-  .ad-button--small.ad-button--icon-only, .ad-button--regular.ad-button--icon-only, .ad-button--large.ad-button--icon-only { padding: 0; }
-  .ad-button::after { height: 100%; }
-}
+[data-ad-form-factor="macos"] .ad-button--small { height: var(--ad-mac-button-height-small); padding: var(--ad-mac-button-padding-small); border-radius: var(--ad-mac-button-radius-small); font-size: var(--ad-mac-button-font-size-small); line-height: 13px; }
+[data-ad-form-factor="macos"] .ad-button--regular { height: var(--ad-mac-button-height); border-radius: var(--ad-mac-radius); font-size: var(--ad-mac-font-size); line-height: 16px; padding: var(--ad-mac-button-padding); }
+[data-ad-form-factor="macos"] .ad-button--large { height: var(--ad-mac-button-height-large); padding: var(--ad-mac-button-padding-large); border-radius: var(--ad-radius-capsule); font-size: var(--ad-mac-font-size); line-height: 16px; }
+[data-ad-form-factor="macos"] .ad-button--small.ad-button--icon-only, [data-ad-form-factor="macos"] .ad-button--regular.ad-button--icon-only, [data-ad-form-factor="macos"] .ad-button--large.ad-button--icon-only { padding: 0; }
+[data-ad-form-factor="macos"] .ad-button::after { height: 100%; }
+
+

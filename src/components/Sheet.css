@@ -153,13 +153,37 @@
   .ad-sheet { width: min(560px, 100%); border-radius: var(--ad-sheet-radius); max-height: calc(100% - 48px); }
 }
 
-/* macOS 逐页读数：Sheet 圆角16（桌面档；300×300 为示例尺寸不锁宽高）。 */
-@media (min-width: 1024px) {
-  .ad-sheet { border-radius: var(--ad-mac-sheet-radius); }
+/* macOS 逐页读数：Sheet 圆角16（桌面档；300×300 为示例尺寸不锁宽高）。
+   Only under an explicit macOS form factor, never by viewport width:
+   an iOS sheet in a desktop browser keeps the iOS top radius. */
+[data-ad-form-factor="macos"] .ad-sheet { border-radius: var(--ad-mac-sheet-radius); }
+
+/* Contained presentation (Sheet container prop): scrim fills the
+   host element (e.g. a 390 phone frame), sheet stays inside it. */
+.ad-sheet-scrim--contained {
+  position: absolute;
+  z-index: 50;
 }
-@container (min-width: 1024px) {
-  .ad-sheet { border-radius: var(--ad-mac-sheet-radius); }
+
+/* Forced iOS sheet presentation at any width: bottom-anchored,
+   full container width, top radius only. Overrides the >=768px
+   centered-dialog rule above. */
+.ad-sheet-scrim--sheet {
+  align-items: flex-end;
+  padding-top: var(--ad-host-top-inset, env(safe-area-inset-top, 0px));
+  padding-bottom: var(--ad-host-bottom-inset, env(safe-area-inset-bottom, 0px));
+  padding-inline: 0;
 }
+.ad-sheet-scrim--sheet .ad-sheet {
+  width: min(640px, 100%);
+  border-radius: var(--ad-sheet-radius) var(--ad-sheet-radius) 0 0;
+  max-height: calc(100% - 56px);
+}
+.ad-sheet-scrim--contained .ad-sheet {
+  width: 100%;
+}
+
+
 
 [data-ad-appearance="dark"] .ad-sheet-grabber { background: #333333; }
 @media (prefers-color-scheme: dark) {

@@ -75,6 +75,16 @@ bundles no font files. MiSans is a font by Xiaomi; it is
 loaded from Xiaomi's CDN at runtime and is not redistributed
 in this package.
 
+## Form factor
+
+iOS metrics are the default at every viewport width. macOS sizing
+applies only under an explicit `data-ad-form-factor="macos"`
+wrapper (put it on `<html>`/`<body>` for portalled overlays), never
+from viewport or container width alone — a desktop browser showing
+an iOS surface keeps the 50px large button, not the macOS 28px.
+`Sheet` accepts `container` (portal into an element, e.g. a phone
+frame) and `presentation="sheet"` (always the iOS bottom sheet).
+
 ## Versioning
 
 The package version follows the Apple design generation:
@@ -83,6 +93,20 @@ The package version follows the Apple design generation:
 will use 28.0.0.
 
 ## Changelog
+
+27.0.12: macOS metrics are scoped to
+`data-ad-form-factor="macos"` instead of viewport/container width,
+so iOS large buttons stay 50px/17px and iOS sheets keep their top
+radius on desktop. Sheet gains `container` and
+`presentation="sheet"` for in-frame iOS presentation. Compare page
+rebuilt: left column is an independent spec fixture rendered from
+measured kit values (not library components), frames lock to
+390px, and the diff table is computed at runtime from the live DOM
+with PASS/FAIL deltas. Separator inset re-measured: the iOS 27
+Sketch kit has no separator/divider layer and row masters have no
+border, so the earlier "kit reading 20" is withdrawn; 16 remains
+as an explicit Konsta/Framework7/Ionic consensus choice, labelled
+as a waiver on the compare and design pages.
 
 27.0.11: ListRow content column flexes to the available width and
 the value is a natural-width trailing label capped at 62%, instead

@@ -43,6 +43,19 @@ export interface SheetProps {
   showGrabber?: boolean;
   /** Extra class on the sheet card. */
   className?: string;
+  /**
+   * Portal target. Default `document.body`. Pass an element to present
+   * inside it (e.g. a phone frame): the scrim fills that element
+   * instead of the viewport. The element should be positioned.
+   */
+  container?: HTMLElement | null;
+  /**
+   * `auto` (default): bottom sheet, centered dialog at >=768px.
+   * `sheet`: always the iOS bottom sheet — full container width,
+   * top radius only — at any viewport width. Use inside phone frames
+   * and iOS surfaces shown on desktop.
+   */
+  presentation?: "auto" | "sheet";
 }
 
 /** Height in px for a detent at the current viewport size. */
@@ -69,6 +82,8 @@ export function Sheet({
   dismissOnScrim = true,
   showGrabber = true,
   className,
+  container,
+  presentation = "auto",
 }: SheetProps) {
   const sorted = [...detents].sort(
     (a, b) => (a === "medium" ? 0 : 1) - (b === "medium" ? 0 : 1),
@@ -158,7 +173,7 @@ export function Sheet({
 
   return createPortal(
     <div
-      className="ad-sheet-scrim"
+      className={`ad-sheet-scrim${container ? " ad-sheet-scrim--contained" : ""}${presentation === "sheet" ? " ad-sheet-scrim--sheet" : ""}`}
       onClick={dismissOnScrim ? onClose : undefined}
     >
       <div
@@ -188,6 +203,6 @@ export function Sheet({
         {footer != null && <div className="ad-sheet-footer">{footer}</div>}
       </div>
     </div>,
-    document.body,
+    container ?? document.body,
   );
 }

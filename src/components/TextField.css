@@ -95,13 +95,9 @@
 
 /* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
 Global 高24 字号13 圆角6、Fields Inset 左右8。 */
-@media (min-width: 1024px) {
-  .ad-text-field { height: var(--ad-mac-height); border-radius: var(--ad-mac-textfield-radius); padding: 0 var(--ad-mac-field-inset); gap: 6px; }
-  .ad-text-field__label, .ad-text-field__input { font-size: var(--ad-mac-font-size); line-height: 18px; }
-  .ad-text-field__leading-icon svg { width: 14px; height: 14px; }
-  .ad-text-field__clear { width: 14px; height: 14px; }
-}
-@container (min-width: 1024px) {
-  .ad-text-field { height: var(--ad-mac-height); border-radius: var(--ad-mac-textfield-radius); padding: 0 var(--ad-mac-field-inset); gap: 6px; }
-  .ad-text-field__label, .ad-text-field__input { font-size: var(--ad-mac-font-size); line-height: 18px; }
-}
+[data-ad-form-factor="macos"] .ad-text-field { height: var(--ad-mac-height); border-radius: var(--ad-mac-textfield-radius); padding: 0 var(--ad-mac-field-inset); gap: 6px; }
+[data-ad-form-factor="macos"] .ad-text-field__label, [data-ad-form-factor="macos"] .ad-text-field__input { font-size: var(--ad-mac-font-size); line-height: 18px; }
+[data-ad-form-factor="macos"] .ad-text-field__leading-icon svg { width: 14px; height: 14px; }
+[data-ad-form-factor="macos"] .ad-text-field__clear { width: 14px; height: 14px; }
+
+

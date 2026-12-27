@@ -1,4 +1,4 @@
-import { StrictMode, useState, type ReactNode } from "react";
+import { StrictMode, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ActionSheet, ActivityView, Alert, Button, Checkbox, ComboBox, EmptyState, List, ListRow,
@@ -58,7 +58,7 @@ function Demo(): ReactNode {
   return (
     <div className="demo ad-container">
       <NavigationBar title="设置" size="large" actions={[{ icon: icons.search, label: "搜索" }]} />
-      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.11 · 一套参数适配手机平板桌面 · <a href="#design">设计图</a> · <a href="#compare">对照</a></p>
+      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.12 · 一套参数适配手机平板桌面 · <a href="#design">设计图</a> · <a href="#compare">对照</a></p>
 
       <section>
         <h2>Colors</h2>
@@ -304,7 +304,7 @@ function DesignPage(): ReactNode {
     ["弹层标题", "y=27，高 22，17 Semibold 居中，工具栏高 70", "设计图量取"],
     ["底部大按钮高", "50", "设计图量取"],
     ["分区标题字号字重", "17 Semibold", "设计图 + Konsta / Framework7 一致"],
-    ["分隔线左内缩", "16", "设计图未定，三家共识"],
+    ["分隔线左内缩", "16（取舍）", "苹果包无分隔线图层，旧读数 20 无法复现；三家共识 16"],
     ["弹层底部操作区", "左右 16，上下 16，按钮间距 16 等宽", "设计图未定，三家共识"],
   ];
   return (
@@ -400,81 +400,245 @@ function DesignPage(): ReactNode {
 }
 
 
-/** 设计目标 vs 真组件并排对照，员工找差异用。 */
-function ComparePage(): ReactNode {
-  const [sheet, setSheet] = useState(false);
-  const rows: Array<[string, string, string, string]> = [
-    ["卡片左右边距", "16", "16", "一致"],
-    ["分区标题", "17 Semibold，内缩 16", "17 Semibold，内缩 16", "一致"],
-    ["分区间距", "20", "20", "一致"],
-    ["行高 Regular / Large", "52 / 68", "52 / 68", "一致"],
-    ["行标题 / 副标题", "17 / 15", "17 / 15", "一致"],
-    ["分隔线左内缩", "16（三家共识）", "16", "一致"],
-    ["弹层抓手", "60×4，y=5", "60×4，y=5", "一致"],
-    ["弹层标题", "y=27，17 Semibold", "y=27，17 Semibold", "一致"],
-    ["底部按钮", "高 50，间距 16，左右 16", "高 50，间距 16，左右 16", "一致"],
-    ["长文字换行", "完整换行不截断", "完整换行不截断", "一致"],
-    ["内容列宽度", "占满，右标签贴右", "占满，右标签贴右", "一致"],
-  ];
-  const phone = (live: boolean): ReactNode => (
-    <div className="phone">
-      <div className="phone-body">
-        <p className="conclusion">3 件要留意</p>
-        <List style="grouped">
-          <ListSection header="异常">
-            <ListRow title="指南针三把锁与接口" subtitle="趋势公式还没破解，继续分段研究" value="长任务" accessory="chevron" onClick={() => live && setSheet(true)} />
-            <ListRow title="组件库在线字体" subtitle="安卓手机上确认 MiSans 是否生效" value="待确认" accessory="chevron" onClick={() => live && setSheet(true)} />
-          </ListSection>
-          <ListSection>
-            <ListRow title="定时任务" accessory="chevron" onClick={() => {}} />
-            <ListRow title="记录" accessory="chevron" onClick={() => {}} />
-          </ListSection>
-        </List>
-        <div className="annot">卡片边距 16 · 分区标题 17 · 行高 52/68 · 分隔线内缩 16</div>
+/** 设计目标 vs 真组件对照。左列是独立规格 fixture：纯 div + 量取值
+ *  内联样式，不用组件库组件；右列是真组件。差异表在运行时实测
+ *  右列 DOM 计算 PASS/FAIL，不写死结论。 */
+interface Metric {
+  name: string;
+  target: string;
+  live: string;
+  delta: string;
+  verdict: "PASS" | "FAIL" | "说明" | "未量";
+}
+
+function SpecFixture(): ReactNode {
+  // Measured Apple iOS 27 kit values, hand-rendered. No library code.
+  const row = (title: string, sub: string | null, value: string, tall: boolean, sep: boolean): ReactNode => (
+    <div style={{ position: "relative", display: "flex", alignItems: "center", gap: 12, padding: "8px 16px", minHeight: tall ? 68 : 52, boxSizing: "border-box" }}>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ font: "400 17px/22px var(--ad-font)", letterSpacing: -0.43 }}>{title}</div>
+        {sub && <div style={{ font: "400 15px/20px var(--ad-font)", letterSpacing: -0.24, color: "rgba(60,60,67,.6)" }}>{sub}</div>}
       </div>
-      <TabBar tabs={[
-        { label: "任务", icon: icons.home, badge: "3" },
-        { label: "体检", icon: icons.chart },
-        { label: "记忆", icon: icons.star },
-        { label: "清理", icon: icons.trash },
-        { label: "画像", icon: icons.person },
-        { label: "时间轴", icon: icons.bell },
-      ]} selectedIndex={0} onChange={() => {}} />
+      {value && <div style={{ font: "400 17px/22px var(--ad-font)", color: "rgba(60,60,67,.6)", textAlign: "right" }}>{value}</div>}
+      <div style={{ color: "rgba(60,60,67,.3)", fontSize: 20, lineHeight: 1 }}>›</div>
+      {sep && <div style={{ position: "absolute", left: 16, right: 0, bottom: 0, height: 0.5, background: "rgba(60,60,67,.18)" }} />}
     </div>
   );
+  const card = (children: ReactNode): ReactNode => (
+    <div style={{ margin: "0 16px", background: "#fff", borderRadius: 26, overflow: "hidden" }}>{children}</div>
+  );
+  return (
+    <div className="phone spec-fixture">
+      <div className="phone-body">
+        <p className="conclusion">3 件要留意</p>
+        <div>
+          <div style={{ margin: "0 16px 8px", padding: "0 16px", font: "600 17px/22px var(--ad-font)", letterSpacing: -0.43, color: "rgba(60,60,67,.6)" }}>异常</div>
+          {card(<>
+            {row("指南针三把锁与接口", "趋势公式还没破解，继续分段研究", "长任务", true, true)}
+            {row("组件库在线字体", "安卓手机上确认 MiSans 是否生效", "待确认", true, false)}
+          </>)}
+          <div style={{ margin: "6px 16px 0", padding: "0 16px", font: "400 13px/18px var(--ad-font)", color: "rgba(60,60,67,.6)" }}>分隔线：苹果包无此图层，取三家共识 16</div>
+        </div>
+        <div style={{ marginTop: 20 }}>
+          {card(<>
+            {row("定时任务", null, "", false, true)}
+            {row("记录", null, "", false, false)}
+          </>)}
+        </div>
+        <div className="annot">规格 fixture：纯数值渲染，不用组件库</div>
+      </div>
+      <div style={{ margin: "0 16px 16px", height: 62, borderRadius: 31, background: "rgba(248,248,248,.72)", border: "0.5px solid rgba(255,255,255,.65)", display: "flex", alignItems: "center", justifyContent: "space-around", font: "500 11px/13px var(--ad-font)", color: "rgba(60,60,67,.6)" }}>
+        <span style={{ color: "var(--ad-blue)" }}>任务</span><span>体检</span><span>记忆</span><span>清理</span><span>画像</span><span>时间轴</span>
+      </div>
+    </div>
+  );
+}
+
+function ComparePage(): ReactNode {
+  const [sheet, setSheet] = useState(() => window.location.hash === "#compare-sheet");
+  const [metrics, setMetrics] = useState<Metric[]>([]);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const sheetHostRef = useRef<HTMLDivElement>(null);
+  const [sheetHost, setSheetHost] = useState<HTMLDivElement | null>(null);
+
+  const measure = useCallback(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const q = (s: string) => frame.querySelector<HTMLElement>(s);
+    const qa = (s: string) => [...frame.querySelectorAll<HTMLElement>(s)];
+    const px = (n: number) => `${Math.round(n * 10) / 10}`;
+    const out: Metric[] = [];
+    const num = (name: string, target: number, live: number | null, unit = "") => {
+      if (live == null || Number.isNaN(live)) {
+        out.push({ name, target: `${target}${unit}`, live: "未量", delta: "—", verdict: "未量" });
+        return;
+      }
+      const d = Math.round((live - target) * 10) / 10;
+      out.push({
+        name, target: `${target}${unit}`, live: `${px(live)}${unit}`,
+        delta: d === 0 ? "0" : `${d > 0 ? "+" : ""}${d}`,
+        verdict: Math.abs(d) <= 0.6 ? "PASS" : "FAIL",
+      });
+    };
+    const fr = frame.getBoundingClientRect();
+    const cardEl = q(".ad-list-section__card");
+    const headerEl = q(".ad-list-section__header");
+    const footerEl = q(".ad-list-section__footer");
+    const rows = qa(".ad-list-row");
+    const sections = qa(".ad-list-section");
+    if (cardEl) num("卡片左右边距", 16, cardEl.getBoundingClientRect().left - fr.left - 1);
+    if (headerEl) {
+      const cs = getComputedStyle(headerEl);
+      num("分区标题字号", 17, parseFloat(cs.fontSize));
+      num("分区标题字重", 600, parseFloat(cs.fontWeight));
+      num("分区标题文字内缩（距卡片边）", 16, parseFloat(cs.paddingLeft));
+    }
+    if (footerEl) num("分区脚注文字内缩（距卡片边）", 16, parseFloat(getComputedStyle(footerEl).paddingLeft));
+    if (sections.length > 1) {
+      const gap = sections[1].getBoundingClientRect().top - sections[0].getBoundingClientRect().bottom;
+      num("分区间距", 20, gap);
+    }
+    if (rows[0]) {
+      num("行左右内边距", 16, parseFloat(getComputedStyle(rows[0]).paddingLeft));
+      num("Large 行高", 68, rows[0].getBoundingClientRect().height);
+      const t = rows[0].querySelector<HTMLElement>(".ad-list-row__title");
+      const st = rows[0].querySelector<HTMLElement>(".ad-list-row__subtitle");
+      if (t) num("行标题字号", 17, parseFloat(getComputedStyle(t).fontSize));
+      if (st) num("副标题字号", 15, parseFloat(getComputedStyle(st).fontSize));
+      const sepLeft = parseFloat(getComputedStyle(rows[0], "::after").left);
+      out.push({
+        name: "分隔线左内缩", target: "苹果包无分隔线图层",
+        live: `${px(sepLeft)}（三家共识）`, delta: "—", verdict: "说明",
+      });
+    }
+    const regular = rows.find((r) => r.textContent?.includes("定时任务"));
+    if (regular) num("Regular 行高", 52, regular.getBoundingClientRect().height);
+    num("对照框宽", 390, fr.width);
+
+    const sheetEl = sheetHostRef.current?.querySelector<HTMLElement>(".ad-sheet");
+    if (sheetEl) {
+      const sr = sheetEl.getBoundingClientRect();
+      num("弹层宽（=框内宽）", Math.round(fr.width) - 2, sr.width);
+      num("弹层顶圆角", 38, parseFloat(getComputedStyle(sheetEl).borderTopLeftRadius));
+      const grab = sheetEl.querySelector<HTMLElement>(".ad-sheet-grabber");
+      if (grab) {
+        const gr = grab.getBoundingClientRect();
+        num("抓手宽", 60, gr.width);
+        num("抓手高", 4, gr.height);
+        num("抓手 y", 5, gr.top - sr.top);
+      }
+      const title = sheetEl.querySelector<HTMLElement>(".ad-sheet-title");
+      if (title) {
+        const tr = title.getBoundingClientRect();
+        num("弹层标题 y", 27, tr.top - sr.top);
+        num("弹层标题高", 22, tr.height);
+        num("弹层标题字号", 17, parseFloat(getComputedStyle(title).fontSize));
+      }
+      const content = sheetEl.querySelector<HTMLElement>(".ad-sheet-content");
+      if (content) {
+        num("弹层工具栏高（内容顶）", 70, content.getBoundingClientRect().top - sr.top + parseFloat(getComputedStyle(content).paddingTop));
+        num("弹层内容左右内缩", 16, parseFloat(getComputedStyle(content).paddingLeft));
+      }
+      const footer = sheetEl.querySelector<HTMLElement>(".ad-sheet-footer");
+      const btns = footer ? [...footer.querySelectorAll<HTMLElement>(".ad-button")] : [];
+      if (footer) {
+        const fcs = getComputedStyle(footer);
+        num("弹层底部区左右内缩", 16, parseFloat(fcs.paddingLeft));
+        num("弹层底部区上内缩", 16, parseFloat(fcs.paddingTop));
+        num("弹层底部区下内缩", 16, parseFloat(fcs.paddingBottom));
+      }
+      if (btns[0]) {
+        num("底部大按钮高", 50, btns[0].getBoundingClientRect().height);
+        num("底部大按钮字号", 17, parseFloat(getComputedStyle(btns[0]).fontSize));
+      }
+      if (btns.length > 1) {
+        const gap = btns[1].getBoundingClientRect().left - btns[0].getBoundingClientRect().right;
+        num("底部按钮间距", 16, gap);
+      }
+    } else {
+      out.push({ name: "弹层指标（抓手/标题/工具栏/底部按钮）", target: "见设计图页数值", live: "点右列行打开弹层后实测", delta: "—", verdict: "未量" });
+    }
+    setMetrics(out);
+  }, []);
+
+  useEffect(() => {
+    const t = setTimeout(measure, 60);
+    window.addEventListener("resize", measure);
+    return () => { clearTimeout(t); window.removeEventListener("resize", measure); };
+  }, [measure, sheet]);
+
   return (
     <div className="demo compare ad-container">
       <NavigationBar title="对照" size="large" />
-      <p className="sub">左设计目标，右真组件，同内容同宽 390 · <a href="./">组件展示</a> · <a href="#design">设计图</a> · <a href="#compare">对照</a></p>
+      <p className="sub">左独立规格 fixture（纯量取值渲染），右真组件 27.0.12，同宽 390 · <a href="./">组件展示</a> · <a href="#design">设计图</a></p>
       <div className="compare-grid">
-        <div><h2 className="compare-h">设计目标 v7</h2>{phone(false)}</div>
-        <div><h2 className="compare-h">真组件 27.0.11（点行开弹层）</h2>{phone(true)}</div>
+        <div><h2 className="compare-h">设计目标（规格 fixture）</h2><SpecFixture /></div>
+        <div>
+          <h2 className="compare-h">真组件（点行开弹层）</h2>
+          <div className="phone" ref={frameRef}>
+            <div className="phone-body" ref={(el) => { sheetHostRef.current = el; if (el && el !== sheetHost) setSheetHost(el); }} style={{ position: "relative" }}>
+              <p className="conclusion">3 件要留意</p>
+              <List style="grouped">
+                <ListSection header="异常" footer="分隔线：苹果包无此图层，取三家共识 16">
+                  <ListRow title="指南针三把锁与接口" subtitle="趋势公式还没破解，继续分段研究" value="长任务" accessory="chevron" onClick={() => setSheet(true)} />
+                  <ListRow title="组件库在线字体" subtitle="安卓手机上确认 MiSans 是否生效" value="待确认" accessory="chevron" onClick={() => setSheet(true)} />
+                </ListSection>
+                <ListSection>
+                  <ListRow title="定时任务" accessory="chevron" onClick={() => {}} />
+                  <ListRow title="记录" accessory="chevron" onClick={() => {}} />
+                </ListSection>
+              </List>
+              <div className="annot">运行时实测见下方差异表</div>
+              <Sheet open={sheet} onClose={() => setSheet(false)} detents={["large"]} initialDetent="large"
+                presentation="sheet" container={sheetHost}
+                title="指南针三把锁与接口"
+                footer={<><Button size="large" variant="gray" onClick={() => setSheet(false)}>申请关闭</Button><Button size="large" onClick={() => setSheet(false)}>申请标完成</Button></>}>
+                <List style="grouped">
+                  <ListSection header="状态">
+                    <ListRow title="节奏" value="每 30 分钟检查一次" />
+                    <ListRow title="完成条件" value="最终三把锁数据至少九成像" />
+                  </ListSection>
+                </List>
+              </Sheet>
+            </div>
+            <TabBar tabs={[
+              { label: "任务", icon: icons.home, badge: "3" },
+              { label: "体检", icon: icons.chart },
+              { label: "记忆", icon: icons.star },
+              { label: "清理", icon: icons.trash },
+              { label: "画像", icon: icons.person },
+              { label: "时间轴", icon: icons.bell },
+            ]} selectedIndex={0} onChange={() => {}} />
+          </div>
+        </div>
       </div>
       <section style={{ marginTop: 28 }}>
-        <h2>差异清单</h2>
-        <List style="grouped">
-          <ListSection header="目标 vs 实际" footer="员工发现不一致，在这里对数值">
-            {rows.map(([name, target, actual, verdict]) => (
-              <ListRow key={name} title={name} subtitle={`目标 ${target}`} value={`${actual} · ${verdict}`} />
-            ))}
-          </ListSection>
-        </List>
+        <h2>差异清单（运行时实测）</h2>
+        <div className="card" style={{ padding: 0, overflow: "hidden" }}>
+          <table className="metrics">
+            <thead><tr><th>指标</th><th>目标</th><th>实测</th><th>差</th><th>判定</th></tr></thead>
+            <tbody>
+              {metrics.map((m) => (
+                <tr key={m.name} className={m.verdict === "FAIL" ? "fail" : ""}>
+                  <td>{m.name}</td><td>{m.target}</td><td>{m.live}</td><td>{m.delta}</td>
+                  <td className={m.verdict === "PASS" ? "pass" : m.verdict === "FAIL" ? "fail-t" : ""}>{m.verdict}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="sub" style={{ marginTop: 12 }}>
+          分隔线说明：2026-12-27 复量 iOS 27 Sketch 包，Lists 页与全包均无 separator/divider 图层、
+          行母版无边框，旧“苹果读数 20”无法复现；现取 Konsta / Framework7 / Ionic 三家共识 16，
+          与行内边距对齐。此项是明示取舍，不是与苹果数值一致。
+        </p>
       </section>
-      <Sheet open={sheet} onClose={() => setSheet(false)} detents={["medium", "large"]} initialDetent="large" title="指南针三把锁与接口"
-        footer={<><Button size="large" variant="gray" onClick={() => setSheet(false)}>申请关闭</Button><Button size="large" onClick={() => setSheet(false)}>申请标完成</Button></>}>
-        <List style="grouped">
-          <ListSection header="状态" footer="抓手 y=5 · 标题 y=27 17 Semibold · 按钮高 50 间距 16">
-            <ListRow title="节奏" value="每 30 分钟检查一次" />
-            <ListRow title="完成条件" value="最终三把锁数据至少九成像" />
-          </ListSection>
-        </List>
-      </Sheet>
     </div>
   );
 }
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    {window.location.hash === "#design" ? <DesignPage /> : window.location.hash === "#compare" ? <ComparePage /> : <Demo />}
+    {window.location.hash === "#design" ? <DesignPage /> : (window.location.hash === "#compare" || window.location.hash === "#compare-sheet") ? <ComparePage /> : <Demo />}
   </StrictMode>,
 );
