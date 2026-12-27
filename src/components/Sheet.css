@@ -29,7 +29,8 @@
   border-radius: var(--ad-sheet-radius) var(--ad-sheet-radius) 0 0;
   background: var(--ad-background);
   color: var(--ad-label);
-  box-shadow: 0 15px 50px rgb(0 0 0 / 0.18);
+  /* Opaque kit surface; inset layers only add the glass edge. */
+  box-shadow: var(--ad-glass-inset-shadow), 0 15px 50px rgb(0 0 0 / 0.18);
   overflow: hidden;
   animation: ad-sheet-in 0.42s cubic-bezier(0.32, 0.72, 0.35, 1);
 }

@@ -26,8 +26,7 @@
   height: 48px;
   padding: 2px 4px;
   border-radius: 24px;
-  background: var(--ad-glass-regular-small);
-  background-blend-mode: var(--ad-glass-small-blend);
+  background: var(--ad-glass-surface);
   -webkit-backdrop-filter: blur(6px) saturate(200%);
   backdrop-filter: blur(6px) saturate(200%);
 }
@@ -130,4 +129,4 @@
 .ad-toolbar-bottom { min-height: 56px; }
 .ad-toolbar-bottom .ad-toolbar-item { min-width: 48px; height: 48px; border-radius: 24px; }
 .ad-toolbar-bottom .ad-toolbar-capsule { height: 48px; padding: 0; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border: none; box-shadow: none; gap: 12px; }
-.ad-toolbar-bottom .ad-toolbar-item:not(.ad-toolbar-item-prominent) { background: var(--ad-glass-regular-small); -webkit-backdrop-filter: blur(6px) saturate(200%); backdrop-filter: blur(6px) saturate(200%); }
+.ad-toolbar-bottom .ad-toolbar-item:not(.ad-toolbar-item-prominent) { background: var(--ad-glass-surface); -webkit-backdrop-filter: blur(6px) saturate(200%); backdrop-filter: blur(6px) saturate(200%); box-shadow: var(--ad-glass-inset-shadow), var(--ad-glass-shadow); }

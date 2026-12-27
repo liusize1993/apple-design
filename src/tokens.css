@@ -92,6 +92,18 @@
   --ad-glass-border: rgb(255 255 255 / 0.35);
   --ad-glass-highlight: rgb(255 255 255 / 0.65);
   --ad-glass-shadow: 0 8px 32px rgb(0 0 0 / 0.14), 0 1px 4px rgb(0 0 0 / 0.08);
+  /* Konsta UI 5.6.0 (MIT) light-glass recipe, adapted: white 75%
+     surface + layered inset shadows for edge highlight/thickness.
+     CSS still has no true refraction/distortion. */
+  --ad-glass-surface: rgb(255 255 255 / 0.75);
+  --ad-glass-inset-shadow:
+    inset -1px -1px 0 -0.5px rgb(255 255 255 / 1),
+    inset 1px 1px 0 -0.5px rgb(255 255 255 / 1),
+    inset 3px 3px 10px -3px #dddddd,
+    inset -3px -3px 10px -3px #dddddd,
+    inset 0 0 5px 1px #ffffff,
+    inset 0 0 0 0.5px rgb(0 0 0 / 0.25),
+    inset 0 0 24px 0 rgb(0 0 0 / 0.1);
   --ad-material-ultra-thin: linear-gradient(#ffffff08, #ffffff08), linear-gradient(#ffffff12, #ffffff12);
   --ad-material-thin: linear-gradient(#ffffff66, #ffffff66), linear-gradient(#ffffff0d, #ffffff0d);
   --ad-material-regular: linear-gradient(#ffffff99, #ffffff99), linear-gradient(#ffffff40, #ffffff40);
@@ -430,6 +442,16 @@
   --ad-glass-border: rgb(255 255 255 / 0.18);
   --ad-glass-highlight: rgb(255 255 255 / 0.22);
   --ad-glass-shadow: 0 8px 32px rgb(0 0 0 / 0.5), 0 1px 4px rgb(0 0 0 / 0.4);
+  --ad-glass-surface: rgb(50 50 50 / 0.5);
+  --ad-glass-inset-shadow:
+    inset -2px -2px 0.5px -2.5px rgb(255 255 255 / 0.4),
+    inset 3px 3px 0.5px -3.5px rgb(255 255 255 / 0.4),
+    inset 2px 2px 0.5px -2px #262626,
+    inset -2px -2px 0.5px -2px #262626,
+    inset 0 0 5px 1px #141414,
+    inset 0 0 0 1px rgb(255 255 255 / 0.15),
+    inset 0 0 10px 0 rgb(255 255 255 / 0.075),
+    inset 0 0 24px 0 rgb(255 255 255 / 0.05);
   --ad-material-ultra-thin: #00000000;
   --ad-material-thin: #00000042;
   --ad-material-regular: #00000069;
@@ -516,6 +538,17 @@
     --ad-material-blend: normal;
     --ad-glass-border: rgb(255 255 255 / 0.18);
     --ad-glass-highlight: rgb(255 255 255 / 0.22);
+    --ad-glass-surface: rgb(50 50 50 / 0.5);
+    --ad-glass-inset-shadow:
+      inset -2px -2px 0.5px -2.5px rgb(255 255 255 / 0.4),
+      inset 3px 3px 0.5px -3.5px rgb(255 255 255 / 0.4),
+      inset 2px 2px 0.5px -2px #262626,
+      inset -2px -2px 0.5px -2px #262626,
+      inset 0 0 5px 1px #141414,
+      inset 0 0 0 1px rgb(255 255 255 / 0.15),
+      inset 0 0 10px 0 rgb(255 255 255 / 0.075),
+      inset 0 0 24px 0 rgb(255 255 255 / 0.05);
+
     --ad-material-ultra-thin: #00000000;
     --ad-material-thin: #00000042;
     --ad-material-regular: #00000069;

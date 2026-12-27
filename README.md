@@ -94,6 +94,14 @@ will use 28.0.0.
 
 ## Changelog
 
+27.0.14: Glass surfaces (TabBar, Toolbar, glass/tinted buttons, Menu,
+Popover, Alert, ActionSheet, Notification, NavigationBar controls,
+Sheet edge) adopt Konsta UI 5.6.0's light-glass recipe, adapted under
+its MIT license: white 75% surface where appropriate, backdrop blur,
+and layered inset shadows for edge highlight and thickness (dark
+variant included). Sheet keeps its opaque kit surface. Still no true
+refraction/distortion pipeline.
+
 27.0.13: Doubao findings verified against the iOS 27 Sketch kit JSON.
 Fixed: tinted/neutral glass recipes (blur 6), TextField default
 underline style, ActionSheet 260 single card incl. cancel, list

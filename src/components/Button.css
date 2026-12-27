@@ -100,12 +100,9 @@
 /* glass 底色/模糊/描边来自 base.css 的 .ad-glass，这里只定文字色 */
 .ad-button--glass {
   color: var(--ad-label);
-  /* Kit Glass/Default: blur 6, saturation 2, four fill layers. */
-  background:
-    linear-gradient(rgb(248 248 248 / 0.2), rgb(248 248 248 / 0.2)),
-    linear-gradient(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.25)),
-    linear-gradient(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.25)),
-    linear-gradient(rgb(68 68 68 / 0.6), rgb(68 68 68 / 0.6));
+  /* Kit Glass/Default blur 6 / saturation 2; surface is Konsta's
+     white 75% glass fill, edge from layered inset shadows. */
+  background: var(--ad-glass-surface);
   -webkit-backdrop-filter: blur(6px) saturate(200%);
   backdrop-filter: blur(6px) saturate(200%);
 }
@@ -119,6 +116,7 @@
   background-blend-mode: overlay, normal;
   -webkit-backdrop-filter: blur(6px) saturate(100%);
   backdrop-filter: blur(6px) saturate(100%);
+  box-shadow: var(--ad-glass-inset-shadow), var(--ad-glass-shadow);
   color: var(--ad-on-tint);
 }
 

@@ -69,4 +69,4 @@
 
 /* 桌面档：macOS 解锁读数 Popover 阴影同 Menu bottom，圆角20。 */
 [data-ad-form-factor="macos"] .ad-popover { border-radius: var(--ad-mac-popover-radius); box-shadow: var(--ad-mac-shadow-menu); }
-.ad-popover { box-shadow: 0 10px 100px rgb(0 0 0 / 0.3); }
+.ad-popover { box-shadow: var(--ad-glass-inset-shadow), 0 10px 100px rgb(0 0 0 / 0.3); }

@@ -58,7 +58,7 @@ function Demo(): ReactNode {
   return (
     <div className="demo ad-container">
       <NavigationBar title="设置" size="large" actions={[{ icon: icons.search, label: "搜索" }]} />
-      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.13 · 一套参数适配手机平板桌面 · <a href="#design">设计图</a> · <a href="#compare">对照</a></p>
+      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.14 · 一套参数适配手机平板桌面 · <a href="#design">设计图</a> · <a href="#compare">对照</a></p>
 
       <nav className="cat-nav"><a href="#colors">Colors</a><a href="#materials">Materials</a><a href="#text-styles">Text Styles</a><a href="#layout-guides">Layout Guides</a><a href="#product-bezels">Product Bezels</a><a href="#system">System</a><a href="#activity-views">Activity Views</a><a href="#action-sheets">Action Sheets</a><a href="#alerts">Alerts</a><a href="#buttons">Buttons</a><a href="#color-pickers">Color Pickers</a><a href="#date-time-pickers">Date/Time Pickers</a><a href="#empty-states">Empty States</a><a href="#faceid">FaceID</a><a href="#keyboards">Keyboards</a><a href="#lists">Lists</a><a href="#menus">Menus</a><a href="#page-controls">Page Controls</a><a href="#popovers">Popovers</a><a href="#progress-indicators">Progress Indicators</a><a href="#segmented-controls">Segmented Controls</a><a href="#sheets">Sheets</a><a href="#sidebars">Sidebars</a><a href="#sliders">Sliders</a><a href="#steppers">Steppers</a><a href="#tab-bars">Tab Bars</a><a href="#text-fields">Text Fields</a><a href="#toggles">Toggles</a><a href="#toolbars">Toolbars</a><a href="#macos-extra">macOS 额外</a></nav>
 
@@ -625,7 +625,7 @@ function ComparePage(): ReactNode {
   return (
     <div className="demo compare ad-container">
       <NavigationBar title="对照" size="large" />
-      <p className="sub">左独立规格 fixture（纯量取值渲染），右真组件 27.0.13，同宽 390 · <a href="./">组件展示</a> · <a href="#design">设计图</a></p>
+      <p className="sub">左独立规格 fixture（纯量取值渲染），右真组件 27.0.14，同宽 390 · <a href="./">组件展示</a> · <a href="#design">设计图</a></p>
       <div className="compare-grid">
         <div><h2 className="compare-h">设计目标（规格 fixture）</h2><SpecFixture /></div>
         <div>

@@ -33,7 +33,8 @@
 /**
  * Liquid Glass — regular variant. Functional layer only (bars, floating
  * controls, sheets, popovers, menus). Refraction is approximated with
- * backdrop blur + saturation, a bright top highlight and a hairline border.
+ * backdrop blur + saturation and Konsta UI's (MIT) layered inset-shadow
+ * edge highlight/thickness; no true distortion pipeline.
  */
 .ad-glass {
   background: var(--ad-glass-regular);
@@ -41,10 +42,7 @@
   -webkit-backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
   backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
   border: 0.5px solid var(--ad-glass-border);
-  box-shadow:
-    inset 0 1px 0 var(--ad-glass-highlight),
-    inset 0 -1px 0 rgb(0 0 0 / 0.04),
-    var(--ad-glass-shadow);
+  box-shadow: var(--ad-glass-inset-shadow), var(--ad-glass-shadow);
 }
 
 /* Liquid Glass — clear variant, for media-rich backgrounds only. */
@@ -53,7 +51,7 @@
   -webkit-backdrop-filter: blur(var(--ad-glass-clear-blur)) saturate(var(--ad-glass-clear-saturate));
   backdrop-filter: blur(var(--ad-glass-clear-blur)) saturate(var(--ad-glass-clear-saturate));
   border: 0.5px solid var(--ad-glass-border);
-  box-shadow: inset 0 1px 0 var(--ad-glass-highlight), var(--ad-glass-shadow);
+  box-shadow: var(--ad-glass-inset-shadow), var(--ad-glass-shadow);
 }
 
 /* Standard materials, content-layer separation. */

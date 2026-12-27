@@ -17,8 +17,7 @@
   height: var(--ad-tabbar-height);
   padding: 4px 2px; /* Buttons 高54（62-上下4）、padding左右2 读数 */
   border-radius: var(--ad-radius-capsule);
-  background: var(--ad-glass-regular-small);
-  background-blend-mode: var(--ad-glass-small-blend);
+  background: var(--ad-glass-surface);
   -webkit-backdrop-filter: blur(6px) saturate(200%);
   backdrop-filter: blur(6px) saturate(200%);
 }
@@ -147,6 +146,7 @@
   padding: 4px;
   margin: 0;
   border-radius: 50%;
+  background: var(--ad-glass-surface);
   cursor: pointer;
   font-family: var(--ad-font);
   color: var(--ad-label);
