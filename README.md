@@ -84,6 +84,11 @@ will use 28.0.0.
 
 ## Changelog
 
+27.0.11: ListRow content column flexes to the available width and
+the value is a natural-width trailing label capped at 62%, instead
+of capping title+subtitle at 40% whenever a value exists, which
+squeezed task rows into a narrow left column.
+
 27.0.10: Values the Apple kit does not specify, checked against
 Konsta UI 5.6.0, Framework7 9.4.0 and Ionic 9.1.2 iOS mode:
 list section header is 17 semibold (was 13 footnote), separator

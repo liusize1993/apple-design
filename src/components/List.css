@@ -186,16 +186,17 @@
   overflow-wrap: anywhere;
 }
 
-/* With a value, the title keeps its natural width and the value
-   takes the rest, wrapping balanced so a long right-aligned value
-   does not strand one orphan character on the last line. */
-.ad-list-row:has(> .ad-list-row__value) > .ad-list-row__text {
-  flex: 0 1 auto;
-  max-width: 40%;
-}
-
+/* Content column takes the available width; the value is a trailing
+   label at natural width, capped so a long detail value wraps
+   balanced instead of squeezing the label. The earlier rule capped
+   the text column at 40% whenever a value existed, which squeezed
+   title+subtitle task rows into a narrow left column with a huge
+   blank middle (Liu screenshot 2026-12-27). Konsta/Framework7 list
+   items do the same: inner content flexes, the after/value label
+   stays natural width before the chevron. */
 .ad-list-row__value {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
+  max-width: 62%;
   min-width: 0;
   font: var(--ad-text-body);
   letter-spacing: -0.43px;
