@@ -49,7 +49,7 @@ Controls: `Button`, `Toggle`, `SegmentedControl`, `Slider`,
 `Stepper`, `PageControl`, `ProgressIndicator`, `Picker`,
 `PopUpButton`, `Checkbox`, `Radio`, `ComboBox`.
 
-Lists and fields: `List`, `ListSection`, `ListRow`, `TextField`,
+Layout and lists: `Layout`, `List`, `ListSection`, `ListRow`, `TextField`,
 `SearchField`, `Table`.
 
 Overlays: `Alert`, `ActionSheet`, `Sheet`, `Menu`, `Popover`,
@@ -93,6 +93,18 @@ The package version follows the Apple design generation:
 will use 28.0.0.
 
 ## Changelog
+
+27.0.16: Notification re-measured against the kit System page —
+370 wide at 16 side margins (was 386), 62.333 high, fill #f8f8f8
+at 12% with glass blur 3 / saturation 100% (was the gray regular
+glass), radius 22, icon 38.333 at 14/12, text 15 with gray-60%
+time. Showcase System section renamed Notification. New `Layout`
+component — outermost page wrapper from the
+kit's Layout Guides: safe-area insets plus 16px side margins, 20px
+top / 32px bottom padding, responsive centered max width (readable
+672 by default, `maxWidth` to override, `fullHeight={false}` when
+embedded). It is a size container, and a grouped List inside no
+longer stacks its own 16px section margin on the page margin.
 
 27.0.15: ActionSheet presented width is responsive — 16px side margins
 on phones, capped at 370 (402 screen minus margins) instead of the

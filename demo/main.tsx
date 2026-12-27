@@ -2,7 +2,7 @@ import { StrictMode, useCallback, useEffect, useRef, useState, type ReactNode } 
 import { createRoot } from "react-dom/client";
 import {
   ActionSheet, ActivityView, Alert, Button, Checkbox, ComboBox, EmptyState, List, ListRow,
-  ListSection, Menu, NavigationBar, Notification, PageControl, Picker,
+  Layout, ListSection, Menu, NavigationBar, Notification, PageControl, Picker,
   PopUpButton, Popover, ProgressIndicator, Radio, SearchField, SegmentedControl,
   Sheet, Sidebar, Slider, Stepper, TabBar, TextField, Toggle, Toolbar,
   Window,
@@ -58,9 +58,9 @@ function Demo(): ReactNode {
   return (
     <div className="demo ad-container">
       <NavigationBar title="设置" size="large" actions={[{ icon: icons.search, label: "搜索" }]} />
-      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.15 · 一套参数适配手机平板桌面 · <a href="#design">设计图</a> · <a href="#compare">对照</a></p>
+      <p className="sub">iOS 27 组件 · React 19 · 版本 27.0.16 · 一套参数适配手机平板桌面 · <a href="#design">设计图</a> · <a href="#compare">对照</a></p>
 
-      <nav className="cat-nav"><a href="#colors">Colors</a><a href="#materials">Materials</a><a href="#text-styles">Text Styles</a><a href="#layout-guides">Layout Guides</a><a href="#product-bezels">Product Bezels</a><a href="#system">System</a><a href="#activity-views">Activity Views</a><a href="#action-sheets">Action Sheets</a><a href="#alerts">Alerts</a><a href="#buttons">Buttons</a><a href="#color-pickers">Color Pickers</a><a href="#date-time-pickers">Date/Time Pickers</a><a href="#empty-states">Empty States</a><a href="#faceid">FaceID</a><a href="#keyboards">Keyboards</a><a href="#lists">Lists</a><a href="#menus">Menus</a><a href="#page-controls">Page Controls</a><a href="#popovers">Popovers</a><a href="#progress-indicators">Progress Indicators</a><a href="#segmented-controls">Segmented Controls</a><a href="#sheets">Sheets</a><a href="#sidebars">Sidebars</a><a href="#sliders">Sliders</a><a href="#steppers">Steppers</a><a href="#tab-bars">Tab Bars</a><a href="#text-fields">Text Fields</a><a href="#toggles">Toggles</a><a href="#toolbars">Toolbars</a><a href="#macos-extra">macOS 额外</a></nav>
+      <nav className="cat-nav"><a href="#colors">Colors</a><a href="#materials">Materials</a><a href="#text-styles">Text Styles</a><a href="#layout-guides">Layout Guides</a><a href="#product-bezels">Product Bezels</a><a href="#notification">Notification</a><a href="#activity-views">Activity Views</a><a href="#action-sheets">Action Sheets</a><a href="#alerts">Alerts</a><a href="#buttons">Buttons</a><a href="#color-pickers">Color Pickers</a><a href="#date-time-pickers">Date/Time Pickers</a><a href="#empty-states">Empty States</a><a href="#faceid">FaceID</a><a href="#keyboards">Keyboards</a><a href="#lists">Lists</a><a href="#menus">Menus</a><a href="#page-controls">Page Controls</a><a href="#popovers">Popovers</a><a href="#progress-indicators">Progress Indicators</a><a href="#segmented-controls">Segmented Controls</a><a href="#sheets">Sheets</a><a href="#sidebars">Sidebars</a><a href="#sliders">Sliders</a><a href="#steppers">Steppers</a><a href="#tab-bars">Tab Bars</a><a href="#text-fields">Text Fields</a><a href="#toggles">Toggles</a><a href="#toolbars">Toolbars</a><a href="#macos-extra">macOS 额外</a></nav>
 
       <section id="colors">
         <h2>Colors</h2>
@@ -87,7 +87,17 @@ function Demo(): ReactNode {
 
       <section id="layout-guides">
         <h2>Layout Guides</h2>
-        <div className="card missing">缺失：Layout Guides 尚未实现</div>
+        <div className="card" style={{padding:0,overflow:"hidden"}}>
+          <Layout fullHeight={false}>
+            <List style="grouped">
+              <ListSection header="Layout 包裹的列表" footer="左右 16、上 20、下 32，另加安全区；列表不再叠加自己的边距">
+                <ListRow title="飞行模式" icon={icons.plane} iconBackground="var(--ad-orange)" trailing={<Toggle checked={plane} onChange={setPlane} />} />
+                <ListRow title="无线局域网" icon={icons.wifi} iconBackground="var(--ad-blue)" value="HomeWiFi" accessory="chevron" onClick={() => {}} />
+                <ListRow title="通知" icon={icons.bell} iconBackground="var(--ad-red)" accessory="chevron" onClick={() => setNotice(true)} />
+              </ListSection>
+            </List>
+          </Layout>
+        </div>
       </section>
 
       <section id="product-bezels">
@@ -95,8 +105,8 @@ function Demo(): ReactNode {
         <div className="card missing">缺失：Product Bezels 尚未实现</div>
       </section>
 
-      <section id="system">
-        <h2>System</h2>
+      <section id="notification">
+        <h2>Notification</h2>
         <div className="card">
           <div className="row"><Button variant="tinted" onClick={()=>setNotice(true)}>通知横幅</Button></div>
         </div>
@@ -625,7 +635,7 @@ function ComparePage(): ReactNode {
   return (
     <div className="demo compare ad-container">
       <NavigationBar title="对照" size="large" />
-      <p className="sub">左独立规格 fixture（纯量取值渲染），右真组件 27.0.15，同宽 390 · <a href="./">组件展示</a> · <a href="#design">设计图</a></p>
+      <p className="sub">左独立规格 fixture（纯量取值渲染），右真组件 27.0.16，同宽 390 · <a href="./">组件展示</a> · <a href="#design">设计图</a></p>
       <div className="compare-grid">
         <div><h2 className="compare-h">设计目标（规格 fixture）</h2><SpecFixture /></div>
         <div>

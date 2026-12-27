@@ -20,6 +20,8 @@ export type { PageControlProps } from "./components/PageControl";
 export { ProgressIndicator } from "./components/ProgressIndicator";
 export type { ProgressIndicatorProps } from "./components/ProgressIndicator";
 
+export { Layout } from "./components/Layout";
+export type { LayoutProps } from "./components/Layout";
 export { List, ListSection, ListRow } from "./components/List";
 export type { ListProps, ListSectionProps, ListRowProps } from "./components/List";
 export { TextField } from "./components/TextField";

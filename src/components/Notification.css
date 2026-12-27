@@ -1,19 +1,27 @@
-/* Notification — Figma body 386x66.33 retained. Sketch banner is
-   300x62.333, radius 22, icon 38.333 at 14/12, text x=62.333;
-   title/description/time 15. Width/height conflict is documented. */
+/* Notification — iOS 27 kit System page, re-measured 2026-12-27:
+   banner master 300x62.333, on iPhone 402 at x=16 width 370
+   (16 side margins), radius 22 smoothing .6, fill #f8f8f8 at 12%,
+   custom glass blur 3 / saturation 1 / distortion .2 / depth .5,
+   shadow y8 blur15 black 2%. Icon 38.333 at 14/12, text x=62.333,
+   right inset 14; title 15 semibold, description/time 15 regular,
+   time gray 60%. CSS has no distortion; blur/saturate approximated. */
 .ad-notification {
   position: fixed;
   top: max(8px, env(safe-area-inset-top));
   left: 50%;
   translate: -50% 0;
   z-index: 1200;
-  width: min(386px, calc(100vw - 16px));
-  min-height: 66.33px;
+  width: min(370px, calc(100vw - 32px));
+  min-height: 62.333px;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
   border-radius: 22px;
+  background: rgb(248 248 248 / 0.12);
+  -webkit-backdrop-filter: blur(3px) saturate(100%);
+  backdrop-filter: blur(3px) saturate(100%);
+  box-shadow: var(--ad-glass-inset-shadow), 0 8px 15px rgb(0 0 0 / 0.02);
   color: var(--ad-label);
   cursor: pointer;
   touch-action: none;
@@ -58,7 +66,7 @@
 .ad-notification-title {
   flex: 1;
   min-width: 0;
-  font: 600 15px/20px var(--ad-font);
+  font: 600 15px/17px var(--ad-font);
   letter-spacing: -0.24px;
   white-space: nowrap;
   overflow: hidden;
@@ -67,13 +75,13 @@
 
 .ad-notification-time {
   flex: none;
-  font: 400 15px/20px var(--ad-font);
+  font: 400 15px/17px var(--ad-font);
   letter-spacing: -0.24px;
-  color: var(--ad-vibrant-label-secondary);
+  color: rgb(153 153 153);
 }
 
 .ad-notification-message {
-  font: 400 15px/20px var(--ad-font);
+  font: 400 15px/18px var(--ad-font);
   letter-spacing: -0.24px;
   display: -webkit-box;
   -webkit-line-clamp: 2;

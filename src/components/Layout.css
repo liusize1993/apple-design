@@ -1,0 +1,39 @@
+/* Layout — outermost page wrapper (kit Layout Guides).
+   Side margins 16 (grouped-content inset on the 402 frame,
+   same value as --ad-list-margin), top padding 20, bottom 32,
+   each added to the matching safe-area inset so content clears
+   the notch / home indicator. Max width is the readable-width
+   token, centered; on phones the wrapper is simply full width
+   minus the margins. Also a size container (.ad-container
+   behavior) so components inside adapt to the page width. */
+
+.ad-layout {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--ad-readable-width);
+  margin-inline: auto;
+  container-type: inline-size;
+  background: var(--ad-grouped-background);
+  color: var(--ad-label);
+  font-family: var(--ad-font);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 20px);
+  padding-right: calc(env(safe-area-inset-right, 0px) + 16px);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 32px);
+  padding-left: calc(env(safe-area-inset-left, 0px) + 16px);
+}
+
+.ad-layout--full-height {
+  min-height: 100dvh;
+}
+
+/* The page margin is supplied once, by Layout: a grouped list
+   inside must not stack its own 16px section margin (and its
+   16/32 vertical padding) on top of the wrapper's padding. */
+.ad-layout .ad-list.ad-list--grouped .ad-list-section,
+.ad-layout .ad-list.ad-list--insetGrouped .ad-list-section {
+  margin-inline: 0;
+}
+
+.ad-layout > .ad-list {
+  padding-block: 0;
+}
