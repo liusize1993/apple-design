@@ -8,7 +8,7 @@
 .ad-list {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px; /* Sketch grouped example: section gap 20 */
   padding: 16px 0 32px;
   color: var(--ad-label);
 }
@@ -31,7 +31,9 @@
   font: var(--ad-text-footnote);
   letter-spacing: -0.08px;
   color: var(--ad-secondary-label);
-  padding: 0 20px;
+  /* Sketch Header/Footer symbols: text x=16 within the 370-wide
+     section, aligned with row content padding 16. */
+  padding: 0 16px;
   overflow-wrap: anywhere;
 }
 
@@ -45,7 +47,7 @@
 
 .ad-list--grouped .ad-list-section,
 .ad-list--insetGrouped .ad-list-section {
-  margin: 0 var(--ad-margin);
+  margin: 0 var(--ad-list-margin);
 }
 
 .ad-list--grouped .ad-list-section__card,

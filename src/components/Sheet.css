@@ -36,7 +36,9 @@
 
 .ad-sheet-grabber-zone {
   flex: none;
-  padding: 8px 16px 12px;
+  /* Sketch Top - Sheet toolbar is 70 high: grabber 60x4 at y=5,
+     title y=27 height 22, leading button x=16. */
+  padding: 5px 16px 0;
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -58,7 +60,7 @@
 /* Apple sheet title: 17 semibold centered, whatever element the
    caller passes in inherits it (a nested heading must not upscale). */
 .ad-sheet-title {
-  margin-top: 8px;
+  margin-top: 18px; /* grabber bottom 9 to title top 27 */
   padding-inline: 8px;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -81,11 +83,14 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  padding: 0 16px max(16px, env(safe-area-inset-bottom));
+  /* Content inset 16 matches grouped list margin and sheet
+     toolbar leading x=16; top 21 completes the 70 toolbar
+     (title bottom 49 to toolbar bottom 70). */
+  padding: 21px 16px max(16px, env(safe-area-inset-bottom));
 }
 
 .ad-sheet-content > .ad-list {
-  padding-top: 4px;
+  padding-top: 0;
   padding-bottom: 16px;
 }
 
@@ -93,10 +98,6 @@
   margin-inline: 0;
 }
 
-.ad-sheet-content > .ad-list .ad-list-section__header,
-.ad-sheet-content > .ad-list .ad-list-section__footer {
-  padding-inline: 4px;
-}
 
 .ad-sheet--has-footer .ad-sheet-content {
   padding-bottom: 8px;

@@ -84,6 +84,12 @@ will use 28.0.0.
 
 ## Changelog
 
+27.0.9: Sheet/List margins verified against the Apple iOS 27
+Sketch kit: grouped list card inset 16 (370-wide content on a
+402 frame, was 20), section header/footer text inset 16, section
+gap 20 (was 28), sheet grabber at y=5 and title at y=27 inside
+the 70-high sheet toolbar.
+
 27.0.8: Sheet uses one 16px inset grid for title, list card and
 footer, footer stays inside the sheet surface above the safe area,
 sheet title is 17 semibold even for nested heading elements, and

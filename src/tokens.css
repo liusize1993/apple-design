@@ -162,8 +162,12 @@
   --ad-spacing-3xl: 32px;
   --ad-spacing-4xl: 40px;
   /* Layout */
-  --ad-margin: 20px;
+  --ad-margin: 20px; /* Dimensions Layout Margin iPhone 20 */
   --ad-margin-large: 20px;
+  /* Grouped list card inset: Sketch Examples/Lists/Light/Grouped
+     content x=16 width=370 on a 402 frame; Grouped Table View
+     symbol is 370 wide. Distinct from Layout Margin 20. */
+  --ad-list-margin: 16px;
   --ad-readable-width: 672px;
   --ad-sidebar-width: 320px;
   --ad-tabbar-height: 62px;
