@@ -120,10 +120,11 @@
   --ad-liquid-glass-label-quaternary: #d9d9d9;
   --ad-scrim: rgb(0 0 0 / 0.32);
 
-  /* Typography — SF on Apple devices, MiSans fallback elsewhere.
-     SF itself is not redistributable, so it is only named, never bundled. */
+  /* Typography — SF on Apple devices, MiSans (online font, see base.css)
+     on Android/Windows, PingFang after. SF itself is not redistributable,
+     so it is only named, never bundled. */
   --ad-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-    "PingFang SC", "MiSans", "Helvetica Neue", Arial, sans-serif;
+    "MiSans", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
   --ad-font-rounded: ui-rounded, "SF Pro Rounded", var(--ad-font);
 
   /* Text styles, Dynamic Type default size (Figma 27 Text Styles;

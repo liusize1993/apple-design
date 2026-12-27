@@ -67,8 +67,13 @@ Light by default. Dark values from the kits are in the token
 layer; opt in with `data-ad-appearance="dark"`, or
 `data-ad-appearance="auto"` to follow the system.
 
-The font stack puts SF Pro and PingFang SC first, so Apple
-devices render natively. The library bundles no font files.
+The font stack puts SF Pro first, so Apple devices render
+natively. On Android and Windows it falls to MiSans, loaded as
+an online font from Xiaomi's official CDN
+(cdn-font.hyperos.mi.com), then PingFang SC. The library
+bundles no font files. MiSans is a font by Xiaomi; it is
+loaded from Xiaomi's CDN at runtime and is not redistributed
+in this package.
 
 ## Versioning
 
@@ -78,6 +83,13 @@ The package version follows the Apple design generation:
 will use 28.0.0.
 
 ## Changelog
+
+27.0.7: MiSans online font from Xiaomi's official CDN for
+Android/Windows, where SF and PingFang are unavailable; font
+stack is now SF, MiSans, PingFang SC.
+
+27.0.6: List long text wraps instead of truncating; Sheet is
+viewport-safe with a fixed footer.
 
 27.0.5: Menu geometry fixes from overlay screenshot comparison
 against the Sketch kits: iOS menu item height is 42 (was 44),

@@ -2,6 +2,10 @@
  * Base layer: font, text styles, Liquid Glass material utilities.
  * Components import their own CSS; this file is pulled in by index.ts.
  */
+/* MiSans online font from Xiaomi's official CDN, for devices without
+   SF/PingFang (Android, Windows). External import: bundlers keep the
+   URL as-is, the browser loads sliced woff2 on demand. Must stay first. */
+@import url("https://cdn-font.hyperos.mi.com/font/css?family=MiSans:400,500,600,700:Chinese_Simplify,Latin&display=swap");
 @import "./tokens.css";
 
 .ad-root,
