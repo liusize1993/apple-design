@@ -56,7 +56,7 @@ export function Toggle({
   /** 滑到位后再缩回，时序和 iOS 一致。 */
   const settle = () => {
     window.clearTimeout(settleTimer.current);
-    settleTimer.current = window.setTimeout(() => setExpanded(false), 380);
+    settleTimer.current = window.setTimeout(() => setExpanded(false), 300);
   };
 
   const onPointerDown = (e: ReactPointerEvent<HTMLButtonElement>) => {

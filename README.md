@@ -134,7 +134,9 @@ no grouped gray layer inside it. The sheet toolbar is a fixed
 scrolls below with a 16 margin, hairlines appear at the scroll
 edges, and the footer stays pinned with its own margin. Sheet
 shows the gray close circle by default; pass leadingAction to
-replace it or showCloseButton={false} to hide it.
+replace it or showCloseButton={false} to hide it. Toggle
+animation follows Konsta UI: 300ms, pressed knob scales 1.4
+and goes transparent glass.
 
 27.0.18: New `ColorPicker`, `DateTimePicker`, `FaceID`, `Keyboard`
 and `ProductBezel` components, completing the kit page list — the

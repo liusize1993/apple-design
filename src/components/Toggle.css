@@ -19,7 +19,8 @@
   border-radius: var(--ad-radius-capsule);
   background: #3c3c434c;
   cursor: pointer;
-  transition: background-color 0.35s ease;
+  /* Konsta UI Toggle: duration-300 on track and thumb. */
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* 触控区上下撑到 44 */
@@ -46,41 +47,38 @@
   height: 24px;
   border-radius: 13px;
   background: var(--ad-on-tint);
-  /* iOS 时序：按下胀大并变透明，滑动保持，落定再缩回变白。
-     滑动带一点弹簧过冲，胀大/透明同步渐变。 */
+  /* Konsta UI Toggle animation: thumbWrap duration-300,
+     group-active:scale-[1.4] and bg-transparent, glass thumb
+     fades in. Scale from the knob center, no width/height tween. */
+  transform-origin: center;
   transition:
-    transform 0.38s cubic-bezier(0.34, 1.25, 0.64, 1),
-    width 0.28s cubic-bezier(0.34, 1.2, 0.64, 1),
-    height 0.28s cubic-bezier(0.34, 1.2, 0.64, 1),
-    top 0.28s cubic-bezier(0.34, 1.2, 0.64, 1),
-    background-color 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* On knob x=24 in the 64-wide Sketch track (2px right inset). */
 .ad-toggle--on .ad-toggle__thumb {
   transform: translateX(var(--ad-toggle-travel));
 }
+.ad-toggle--expanded:not(:disabled) .ad-toggle__thumb {
+  transform: scale(1.4);
+}
+.ad-toggle--on.ad-toggle--expanded:not(:disabled) .ad-toggle__thumb {
+  transform: translateX(var(--ad-toggle-travel)) scale(1.4);
+}
 
 /* 拖动中滑块跟手，不走过渡。 */
 .ad-toggle--dragging .ad-toggle__thumb {
   transition:
-    width 0.28s cubic-bezier(0.34, 1.2, 0.64, 1),
-    height 0.28s cubic-bezier(0.34, 1.2, 0.64, 1),
-    top 0.28s cubic-bezier(0.34, 1.2, 0.64, 1),
-    background-color 0.25s ease,
-    box-shadow 0.25s ease;
+    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Pressed: 58×38 transparent glass knob centered on the idle knob
-   (kit x=-8 off / x=14 on, y=-5). Kit pressed knob has no fill at
-   all — the white knob goes transparent and only the glow border
-   and inner highlights remain, track color shows through. */
+/* Pressed: Konsta group-active:scale-[1.4] transparent glass —
+   white knob goes transparent, glow border and inner highlights
+   remain, track color shows through. */
 .ad-toggle--expanded:not(:disabled) .ad-toggle__thumb {
-  width: 58px;
-  height: 38px;
-  top: -5px;
-  transform: translateX(calc(-1 * var(--ad-toggle-expand-shift)));
   border-radius: var(--ad-radius-capsule);
   background: rgb(255 255 255 / 0.04);
   -webkit-backdrop-filter: blur(1px) saturate(115%);
@@ -92,10 +90,6 @@
     inset 0 0 12px rgb(255 255 255 / 0.18),
     0 4px 14px rgb(0 0 0 / 0.12);
 }
-.ad-toggle--on.ad-toggle--expanded:not(:disabled) .ad-toggle__thumb {
-  transform: translateX(calc(var(--ad-toggle-travel) - var(--ad-toggle-expand-shift)));
-}
-
 .ad-toggle:focus-visible {
   outline: 2px solid var(--ad-tint);
   outline-offset: 2px;
@@ -111,7 +105,8 @@ Toggle Track 54×24、Knob 32×20、按下 Knob 50×31。 */
 [data-ad-form-factor="macos"] .ad-toggle { --ad-toggle-travel: 18px; --ad-toggle-expand-shift: 9px; width: var(--ad-mac-toggle-track-width); height: var(--ad-mac-toggle-track-height); }
 [data-ad-form-factor="macos"] .ad-toggle::after { height: 100%; }
 [data-ad-form-factor="macos"] .ad-toggle__thumb { width: var(--ad-mac-toggle-knob-width); height: var(--ad-mac-toggle-knob-height); border-radius: var(--ad-radius-capsule); }
-[data-ad-form-factor="macos"] .ad-toggle--expanded:not(:disabled) .ad-toggle__thumb { width: var(--ad-mac-toggle-knob-pressed-width); height: var(--ad-mac-toggle-knob-pressed-height); top: -3.5px; }
+[data-ad-form-factor="macos"] .ad-toggle--expanded:not(:disabled) .ad-toggle__thumb { transform: scale(1.4); }
+[data-ad-form-factor="macos"] .ad-toggle--on.ad-toggle--expanded:not(:disabled) .ad-toggle__thumb { transform: translateX(var(--ad-toggle-travel)) scale(1.4); }
 
 
 
