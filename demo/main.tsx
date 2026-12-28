@@ -109,37 +109,39 @@ function Demo(): ReactNode {
       <section id="notification">
         <h2>Notification</h2>
         <div className="card">
-          <div className="row"><Button variant="tinted" onClick={()=>setNotice(true)}>Notification</Button></div>
+          <div className="row"><Button variant="gray" onClick={()=>setNotice(true)}>Notification</Button></div>
         </div>
       </section>
 
       <section id="activity-views">
         <h2>Activity Views</h2>
         <div className="card">
-          <div className="row"><Button variant="tinted" onClick={()=>setActivity(true)}>Share</Button></div>
+          <div className="row"><Button variant="gray" onClick={()=>setActivity(true)}>Share</Button></div>
         </div>
       </section>
 
       <section id="action-sheets">
         <h2>Action Sheets</h2>
         <div className="card">
-          <div className="row"><Button variant="tinted" onClick={()=>setActions(true)}>Action Sheet</Button></div>
+          <div className="row"><Button variant="gray" onClick={()=>setActions(true)}>Action Sheet</Button></div>
         </div>
       </section>
 
       <section id="alerts">
         <h2>Alerts</h2>
         <div className="card">
-          <div className="row"><Button variant="tinted" onClick={()=>setAlert(true)}>Alert</Button></div>
+          <div className="row"><Button variant="gray" onClick={()=>setAlert(true)}>Alert</Button></div>
         </div>
       </section>
 
       <section id="buttons">
         <h2>Buttons</h2>
         <div className="card">
-          <div className="row"><Button>Label</Button><Button variant="tinted">Label</Button><Button variant="gray">Label</Button><Button variant="plain">Label</Button></div>
-          <div className="row"><Button size="small">Label</Button><Button size="regular" icon={icons.play}>Play</Button><Button size="large">Label</Button><Button variant="tinted" role="destructive">Label</Button></div>
-          <Button size="large" fullWidth>Label</Button>
+          <div className="row"><Button size="small">Play</Button><Button>Play</Button><Button size="large">Play</Button><Button icon={icons.play}>Play</Button><Button icon={icons.play} aria-label="Play" /><Button disabled>Play</Button></div>
+          <div className="row"><Button variant="gray" size="small">Play</Button><Button variant="gray">Play</Button><Button variant="gray" size="large">Play</Button><Button variant="gray" icon={icons.play}>Play</Button><Button variant="gray" icon={icons.play} aria-label="Play" /><Button variant="gray" disabled>Play</Button></div>
+          <div className="row"><Button variant="plain" size="small">Play</Button><Button variant="plain">Play</Button><Button variant="plain" size="large">Play</Button><Button variant="plain" icon={icons.play}>Play</Button><Button variant="plain" disabled>Play</Button></div>
+          <div className="row"><Button variant="gray" role="destructive">Play</Button><Button variant="plain" role="destructive">Play</Button><Button role="destructive">Play</Button></div>
+          <div className="glass-stage"><div className="row"><Button variant="glass" size="small">Label</Button><Button variant="glass">Label</Button><Button variant="glass" size="large">Label</Button><Button variant="glass" tint="var(--ad-blue)">Label</Button><Button variant="glass" role="destructive">Label</Button><Button variant="glass" disabled>Label</Button></div></div>
         </div>
       </section>
 
@@ -207,7 +209,7 @@ function Demo(): ReactNode {
       <section id="menus">
         <h2>Menus</h2>
         <div className="card">
-          <div className="row"><Menu trigger={<Button variant="tinted">Menu</Button>} items={[{label:"Copy",icon:icons.copy},{label:"Share",icon:icons.share},{separator:true},{label:"Delete",icon:icons.trash,role:"destructive"}]} /></div>
+          <div className="row"><Menu trigger={<Button variant="gray">Menu</Button>} items={[{label:"Copy",icon:icons.copy},{label:"Share",icon:icons.share},{separator:true},{label:"Delete",icon:icons.trash,role:"destructive"}]} /></div>
         </div>
       </section>
 
@@ -221,7 +223,7 @@ function Demo(): ReactNode {
       <section id="popovers">
         <h2>Popovers</h2>
         <div className="card">
-          <div className="row"><Popover trigger={<Button variant="tinted">Popover</Button>}><div style={{padding:16}}><div className="ad-headline">Title</div><div className="ad-subhead" style={{color:"var(--ad-secondary-label)"}}>Subtitle</div></div></Popover></div>
+          <div className="row"><Popover trigger={<Button variant="gray">Popover</Button>}><div style={{padding:16}}><div className="ad-headline">Title</div><div className="ad-subhead" style={{color:"var(--ad-secondary-label)"}}>Subtitle</div></div></Popover></div>
         </div>
       </section>
 
@@ -242,7 +244,7 @@ function Demo(): ReactNode {
       <section id="sheets">
         <h2>Sheets</h2>
         <div className="card">
-          <div className="row"><Button variant="tinted" onClick={()=>setSheet(true)}>Sheet</Button></div>
+          <div className="row"><Button variant="gray" onClick={()=>setSheet(true)}>Sheet</Button></div>
         </div>
       </section>
 

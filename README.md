@@ -37,7 +37,7 @@ export function Settings() {
         <ListRow title="通用" accessory="chevron" onClick={() => {}} />
         <ListRow title="立即备份" variant="button" onClick={() => {}} />
       </ListSection>
-      <Button variant="tinted" onClick={() => {}}>添加</Button>
+      <Button variant="gray" onClick={() => {}}>添加</Button>
     </List>
   );
 }
@@ -98,6 +98,13 @@ will use 28.0.0.
 27.0.19: Showcase demo content now uses Apple kit example text
 throughout (Sheet, Lists, Tab Bar, Sidebar, Menu, Activity View
 and every other section); no product/task copy left in the demo.
+Button now matches the kit Buttons page exactly: the `tinted`
+variant is removed (the kit has only Bordered, Bordered Prominent,
+Borderless, Glass and Glass Prominent — use `gray` for Bordered),
+the Buttons showcase shows Play specimens in Small/Medium/Large,
+symbol, symbol+text, disabled and destructive rows plus Glass
+Label specimens, and the symbol frame is the kit 15x18 (13x18 at
+Small). Destructive Bordered is red text on red 14%.
 
 27.0.18: New `ColorPicker`, `DateTimePicker`, `FaceID`, `Keyboard`
 and `ProductBezel` components, completing the kit page list — the

@@ -17,7 +17,7 @@
   border: none;
   border-radius: var(--ad-radius-capsule);
   font-family: var(--ad-font);
-  font-weight: 600;
+  font-weight: 400;
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
@@ -40,9 +40,8 @@
 .ad-button--small {
   height: 28px;
   padding: 5px 10px;
-  font-size: 15px; /* Label Small Medium 15/18 字距0 解锁读数 */
+  font-size: 15px; /* kit Label Small 15/18 */
   line-height: 18px;
-  font-weight: 500;
   letter-spacing: 0;
   gap: 4px;
 }
@@ -51,16 +50,14 @@
   padding: 8px 12px;
   font-size: 17px;
   line-height: 18px;
-  font-weight: 500;
-  letter-spacing: -0.43px;
+  letter-spacing: 0;
 }
 .ad-button--large {
   height: 50px;
   padding: 16px 20px;
   font-size: 17px;
   line-height: 18px;
-  font-weight: 500; /* Label Large Medium 17/18 读数 */
-  letter-spacing: -0.43px;
+  letter-spacing: 0;
   gap: 4px;
 }
 
@@ -80,25 +77,18 @@
   background: var(--ad-button-tint);
   color: var(--ad-on-tint);
 }
-.ad-button--tinted {
-  background: color-mix(in srgb, var(--ad-button-tint) 12%, transparent);
-  color: var(--ad-button-tint);
-}
 .ad-button--gray {
+  /* kit Bordered: fill #767680 a=0.12, label tint Regular */
   background: var(--ad-tertiary-fill);
-  color: var(--ad-label);
-}
-/* gray + destructive：底不变，字变红（--ad-button-tint 已被换成红） */
-.ad-button--gray[style*="--ad-button-tint"] {
   color: var(--ad-button-tint);
 }
 .ad-button--plain {
   background: transparent;
   color: var(--ad-button-tint);
-  font-weight: 400;
 }
 /* glass 底色/模糊/描边来自 base.css 的 .ad-glass，这里只定文字色 */
 .ad-button--glass {
+  font-weight: 500; /* kit Glass label SFPro-Medium */
   color: var(--ad-label);
   /* Kit Glass/Default blur 6 / saturation 2; surface is Konsta's
      white 75% glass fill, edge from layered inset shadows. */
@@ -110,14 +100,37 @@
 .ad-button.ad-button--glass-tinted {
   /* Kit Glass Prominent: white 96% + tint layers over tinted glass
      (blur 6, saturation 1); backdrop must not be flattened away. */
-  background:
-    linear-gradient(rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.96)),
-    linear-gradient(var(--ad-button-tint), var(--ad-button-tint));
-  background-blend-mode: overlay, normal;
+  /* White-overlay blend over the tint renders cyan on light surfaces;
+     a tint fill with the glass edge highlight matches the kit blue. */
+  background: linear-gradient(
+    color-mix(in srgb, var(--ad-button-tint) 86%, white),
+    var(--ad-button-tint)
+  );
   -webkit-backdrop-filter: blur(6px) saturate(100%);
   backdrop-filter: blur(6px) saturate(100%);
   box-shadow: var(--ad-glass-inset-shadow), var(--ad-glass-shadow);
   color: var(--ad-on-tint);
+}
+
+/* Destructive: red text only, never a solid red fill.
+   prominent/gray -> kit Destructive/Bordered (#ff383c a=0.14, red Regular);
+   plain keeps no surface; glass -> kit Glass Destructive (red Medium). */
+.ad-button--destructive.ad-button--prominent,
+.ad-button--destructive.ad-button--gray {
+  background: color-mix(in srgb, var(--ad-red) 14%, transparent);
+  color: var(--ad-red);
+}
+.ad-button--destructive.ad-button--plain,
+.ad-button--destructive.ad-button--glass {
+  color: var(--ad-red);
+}
+/* kit Large Glass/Destructive is 46 high (pad 14/20); Glass Prominent is 50. */
+.ad-button--glass.ad-button--large:not(.ad-button--glass-tinted) {
+  height: 46px;
+  padding: 14px 20px;
+}
+.ad-button--glass.ad-button--large.ad-button--icon-only:not(.ad-button--glass-tinted) {
+  padding: 0;
 }
 
 /* 按压：opacity 0.6，不缩放 */
@@ -137,18 +150,18 @@
 }
 .ad-button--prominent:disabled,
 .ad-button--gray:disabled {
-  background: var(--ad-tertiary-fill);
-  color: var(--ad-tertiary-label);
-}
-.ad-button--tinted:disabled {
-  background: var(--ad-quaternary-fill);
-  color: var(--ad-tertiary-label);
+  background: var(--ad-quaternary-fill); /* kit #747480 a=0.08 */
+  color: var(--ad-tertiary-label); /* kit #3c3c43 a=0.30 */
 }
 .ad-button--plain:disabled {
   color: var(--ad-tertiary-label);
 }
 .ad-button--glass:disabled {
-  opacity: 0.5;
+  /* kit Glass/Disabled: same glass surface, label tertiary; Glass
+     Prominent disabled also drops the tint fill. */
+  background: var(--ad-glass-surface);
+  color: var(--ad-tertiary-label);
+  box-shadow: none;
 }
 
 .ad-button__icon {
@@ -156,12 +169,17 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  font-size: 1.05em;
+  /* kit Symbol frame: 15x18 at Medium/Large, 13x18 at Small */
+  width: 15px;
+  height: 18px;
   line-height: 0;
 }
+.ad-button--small .ad-button__icon {
+  width: 13px;
+}
 .ad-button__icon svg {
-  width: 1.05em;
-  height: 1.05em;
+  width: 100%;
+  height: 100%;
 }
 .ad-button__label {
   display: inline-block;
