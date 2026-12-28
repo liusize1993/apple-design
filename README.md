@@ -114,6 +114,11 @@ Tab Bars page: Label specimens with and without the separate
 search circle in the showcase section, capsule-to-search gap 8,
 symbol glyph 25 in the 54x28 frame, search symbol 20, and the
 small regular glass recipe instead of a near-opaque white fill.
+Toggle animation now follows the iOS sequence: press expands the
+knob to the 58x38 transparent glass knob (kit pressed knob has no
+fill, track shows through), it stays expanded through the spring
+slide and shrinks back on settle; dragging follows the finger and
+snaps past the midpoint.
 
 27.0.18: New `ColorPicker`, `DateTimePicker`, `FaceID`, `Keyboard`
 and `ProductBezel` components, completing the kit page list — the
