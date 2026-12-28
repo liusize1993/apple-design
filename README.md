@@ -121,6 +121,12 @@ slide and shrinks back on settle; dragging follows the finger and
 snaps past the midpoint. The showcase page keeps state inside
 each section component (memoized), so interacting with one
 control re-renders only that section instead of the whole page.
+The library now ships a data layer (`useResource`,
+`mutateResource`, `setResourceData`, `invalidateResource`) that
+simulates Server Components style partial updates inside spaces:
+one cached copy per key, concurrent requests deduped, updates
+notify only subscribed components, optimistic mutations roll
+back on failure, background refetch keeps old data on screen.
 
 27.0.18: New `ColorPicker`, `DateTimePicker`, `FaceID`, `Keyboard`
 and `ProductBezel` components, completing the kit page list — the

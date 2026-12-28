@@ -80,3 +80,6 @@ export type { ComboBoxProps, ComboBoxOption } from "./components/ComboBox";
 
 export { Table } from "./components/Table";
 export type { TableProps, TableColumn } from "./components/Table";
+
+export { useResource, mutateResource, setResourceData, invalidateResource } from "./data";
+export type { ResourceState, UseResourceOptions } from "./data";
