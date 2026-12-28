@@ -131,6 +131,7 @@
   --ad-liquid-glass-label-tertiary: #bfbfbf;
   --ad-liquid-glass-label-quaternary: #d9d9d9;
   --ad-scrim: rgb(0 0 0 / 0.32);
+  --ad-sheet-scrim: rgb(0 0 0 / 0.2); /* kit Sheets Overlay/Light */
 
   /* Typography — SF on Apple devices, MiSans (online font, see base.css)
      on Android/Windows, PingFang after. SF itself is not redistributable,
@@ -481,6 +482,7 @@
   --ad-mac-vibrant-fill-quaternary: #ffffff0a;
   --ad-mac-vibrant-fill-quinary: #ffffff08;
   --ad-scrim: rgb(0 0 0 / 0.5);
+  --ad-sheet-scrim: rgb(0 0 0 / 0.48); /* kit Sheets Overlay/Dark */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -578,6 +580,7 @@
     --ad-mac-vibrant-fill-quaternary: #ffffff0a;
     --ad-mac-vibrant-fill-quinary: #ffffff08;
     --ad-scrim: rgb(0 0 0 / 0.5);
+  --ad-sheet-scrim: rgb(0 0 0 / 0.48); /* kit Sheets Overlay/Dark */
   }
 }
 

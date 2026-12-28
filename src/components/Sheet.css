@@ -13,7 +13,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: var(--ad-scrim);
+  background: var(--ad-sheet-scrim, var(--ad-scrim));
   animation: ad-sheet-fade 0.3s ease-out;
 }
 
@@ -29,13 +29,14 @@
   border-radius: var(--ad-sheet-radius) var(--ad-sheet-radius) 0 0;
   background: var(--ad-background);
   color: var(--ad-label);
-  /* Opaque kit surface; inset layers only add the glass edge. */
-  box-shadow: var(--ad-glass-inset-shadow), 0 15px 50px rgb(0 0 0 / 0.18);
+  /* Kit Large: white fill, shadow black 18% blur 50 y15, no inset. */
+  box-shadow: 0 15px 50px rgb(0 0 0 / 0.18);
   overflow: hidden;
   animation: ad-sheet-in 0.42s cubic-bezier(0.32, 0.72, 0.35, 1);
 }
 
 .ad-sheet-grabber-zone {
+  position: relative;
   flex: none;
   /* Sketch Top - Sheet toolbar is 70 high: grabber 60x4 at y=5,
      title y=27 height 22, leading button x=16. */
@@ -50,6 +51,52 @@
   cursor: grabbing;
 }
 
+/* Kit Top - Sheet toolbar is 70 high: grabber zone 49 + content
+   top padding 21. Without a title the zone still holds 49 so the
+   44x44 actions at y=16 stay inside the toolbar. */
+.ad-sheet-grabber-zone--toolbar {
+  min-height: 49px;
+  box-sizing: border-box;
+}
+
+.ad-sheet-toolbar-action {
+  position: absolute;
+  top: 16px;
+  width: 44px;
+  height: 44px;
+}
+.ad-sheet-toolbar-action--leading { left: 16px; }
+.ad-sheet-toolbar-action--trailing { right: 16px; }
+
+/* Kit inspector buttons: 44 circle, gray #787880 16% close /
+   blue primary, 17 medium glyph. */
+.ad-sheet-action {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(120 120 128 / 0.16);
+  color: var(--ad-label);
+  font: 500 17px/1 var(--ad-font);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ad-sheet-action svg {
+  width: 17px;
+  height: 17px;
+}
+.ad-sheet-action--primary {
+  background: var(--ad-blue);
+  color: #fff;
+}
+.ad-sheet-action:active { opacity: 0.6; }
+
 .ad-sheet-grabber {
   width: 60px;
   height: 4px;
@@ -62,7 +109,8 @@
    caller passes in inherits it (a nested heading must not upscale). */
 .ad-sheet-title {
   margin-top: 18px; /* grabber bottom 9 to title top 27 */
-  padding-inline: 8px;
+  /* kit title frame x=68 w=267 on 402: clears the 44 actions */
+  padding-inline: 52px;
   white-space: normal;
   overflow-wrap: anywhere;
   font: 600 17px/22px var(--ad-font);
@@ -97,6 +145,18 @@
 
 .ad-sheet-content > .ad-list .ad-list-section {
   margin-inline: 0;
+}
+
+/* Grouped list in a sheet: the grouped background runs full
+   bleed like an iOS settings sheet, cards keep the 16 inset. */
+.ad-sheet-content > .ad-list--grouped,
+.ad-sheet-content > .ad-list--insetGrouped {
+  margin-inline: -16px;
+  padding-inline: 0;
+}
+.ad-sheet-content > .ad-list--grouped .ad-list-section,
+.ad-sheet-content > .ad-list--insetGrouped .ad-list-section {
+  margin-inline: 16px;
 }
 
 
@@ -148,10 +208,40 @@
   }
 }
 
-/* Responsive: on iPad/desktop the sheet becomes a centered dialog. */
+/* Medium detent (kit Sheets/Light/iPhone/Medium Detent): inset 8 on
+   sides and bottom, radius 34 all corners, Liquid Glass Regular
+   (#cccccc 70% + #bfbfbf 10%, blur 15, saturation 1.4). */
+.ad-sheet--medium {
+  width: min(624px, calc(100% - 16px));
+  margin-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  border-radius: 34px;
+  background: var(--ad-glass-regular);
+  background-blend-mode: var(--ad-glass-blend);
+  -webkit-backdrop-filter: blur(15px) saturate(140%);
+  backdrop-filter: blur(15px) saturate(140%);
+}
+.ad-sheet-scrim--contained .ad-sheet--medium { width: calc(100% - 16px); }
+
+/* Inspector detent (kit Sheets/Light/iPhone/Inspector): inset 8,
+   radius 34, 460 high, white 70% + #bfbfbf 10% glass. */
+.ad-sheet--inspector {
+  width: min(624px, calc(100% - 16px));
+  margin-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  border-radius: 34px;
+  background:
+    linear-gradient(rgb(191 191 191 / 0.1), rgb(191 191 191 / 0.1)),
+    linear-gradient(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.7));
+  -webkit-backdrop-filter: blur(15px) saturate(140%);
+  backdrop-filter: blur(15px) saturate(140%);
+}
+.ad-sheet-scrim--contained .ad-sheet--inspector { width: calc(100% - 16px); }
+
+/* Responsive: on iPad/desktop the sheet becomes a centered dialog.
+   Kit iPad sheet radius is 32 (936x770 on 1210x834). */
 @media (min-width: 768px) {
   .ad-sheet-scrim { align-items: center; padding: 24px; }
-  .ad-sheet { width: min(560px, 100%); border-radius: var(--ad-sheet-radius); max-height: calc(100% - 48px); }
+  .ad-sheet { width: min(560px, 100%); border-radius: 32px; max-height: calc(100% - 48px); }
+  .ad-sheet--medium, .ad-sheet--inspector { margin-bottom: 0; }
 }
 
 /* macOS 逐页读数：Sheet 圆角16（桌面档；300×300 为示例尺寸不锁宽高）。
@@ -182,6 +272,13 @@
 }
 .ad-sheet-scrim--contained .ad-sheet {
   width: 100%;
+}
+.ad-sheet-scrim--sheet .ad-sheet--medium,
+.ad-sheet-scrim--contained .ad-sheet--medium,
+.ad-sheet-scrim--sheet .ad-sheet--inspector,
+.ad-sheet-scrim--contained .ad-sheet--inspector {
+  width: calc(100% - 16px);
+  border-radius: 34px;
 }
 
 

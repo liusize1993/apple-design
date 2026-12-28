@@ -35,6 +35,8 @@ const icons = {
   plus: <Glyph d="M12 5v14M5 12h14" />,
   search: <Glyph d="m21 21-4.3-4.3M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z" />,
   play: <Glyph d="M7 4.5v15l13-7.5z" />,
+  close: <Glyph d="M6 6l12 12M18 6L6 18" />,
+  check: <Glyph d="M4.5 12.5l5 5L19.5 7" />,
 };
 
 function Demo(): ReactNode {
@@ -48,6 +50,7 @@ function Demo(): ReactNode {
   const [alert, setAlert] = useState(false);
   const [actions, setActions] = useState(false);
   const [sheet, setSheet] = useState(false);
+  const [sheetDetent, setSheetDetent] = useState<"inspector" | "medium" | "large">("large");
   const [activity, setActivity] = useState(false);
   const [notice, setNotice] = useState(false);
   const [sort, setSort] = useState("new");
@@ -244,7 +247,7 @@ function Demo(): ReactNode {
       <section id="sheets">
         <h2>Sheets</h2>
         <div className="card">
-          <div className="row"><Button variant="gray" onClick={()=>setSheet(true)}>Sheet</Button></div>
+          <div className="row"><Button variant="gray" onClick={()=>{setSheetDetent("large");setSheet(true);}}>Sheet</Button><Button variant="gray" onClick={()=>{setSheetDetent("inspector");setSheet(true);}}>Inspector</Button></div>
         </div>
       </section>
 
@@ -339,8 +342,9 @@ function Demo(): ReactNode {
         { label: "Action 1", role: "destructive" }, { label: "Action 2" }, { label: "Action 3" },
         { label: "Action 4" }, { label: "Action 5" }, { label: "Action 6" }, { label: "Action 7" },
       ]} />
-      <Sheet open={sheet} onClose={() => setSheet(false)} detents={["medium", "large"]} initialDetent="large" title="Title"
-        footer={<><Button size="large" variant="gray" onClick={() => setSheet(false)}>Cancel</Button><Button size="large" onClick={() => setSheet(false)}>Done</Button></>}>
+      <Sheet key={sheetDetent} open={sheet} onClose={() => setSheet(false)} detents={["inspector", "medium", "large"]} initialDetent={sheetDetent} title="Title"
+        leadingAction={<button type="button" className="ad-sheet-action" aria-label="Close" onClick={() => setSheet(false)}>{icons.close}</button>}
+        trailingAction={<button type="button" className="ad-sheet-action ad-sheet-action--primary" aria-label="Done" onClick={() => setSheet(false)}>{icons.check}</button>}>
         <List style="grouped">
           <ListSection header="Header">
             <ListRow title="Title" value="Detail text that wraps onto a second line" />
@@ -368,6 +372,7 @@ function Demo(): ReactNode {
 function DesignPage(): ReactNode {
   const [tab, setTab] = useState(0);
   const [sheet, setSheet] = useState(false);
+  const [sheetDetent, setSheetDetent] = useState<"inspector" | "medium" | "large">("large");
   const values: Array<[string, string, string]> = [
     ["分组卡片左右边距", "16", "设计图量取"],
     ["分区标题文字内缩", "16，与行内容对齐", "设计图量取"],

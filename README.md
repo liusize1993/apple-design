@@ -104,7 +104,12 @@ Borderless, Glass and Glass Prominent — use `gray` for Bordered),
 the Buttons showcase shows Play specimens in Small/Medium/Large,
 symbol, symbol+text, disabled and destructive rows plus Glass
 Label specimens, and the symbol frame is the kit 15x18 (13x18 at
-Small). Destructive Bordered is red text on red 14%.
+Small). Destructive Bordered is red text on red 14%. Sheet now matches
+the kit Sheets page: 44x44 leading/trailing toolbar circle
+actions (gray close, blue primary) in the 70pt top toolbar,
+overlay black 20% light / 48% dark, an Inspector detent (460
+high, inset 8, radius 34, white 70% glass), and the showcase
+sheet carries no invented footer.
 
 27.0.18: New `ColorPicker`, `DateTimePicker`, `FaceID`, `Keyboard`
 and `ProductBezel` components, completing the kit page list — the

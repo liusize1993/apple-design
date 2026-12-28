@@ -1,8 +1,11 @@
 /**
- * Sheet — iOS 26 sheet (UISheetPresentationController).
- * Bottom drawer with 28pt top corners and a 36x5 grabber. Supports
- * medium (50%) and large detents; dragging the grabber snaps between
- * detents, and dragging down past the smallest detent dismisses.
+ * Sheet — iOS 27 sheet (UISheetPresentationController).
+ * Large detent: full width, 38pt top corners, 62pt top strip, white.
+ * Medium detent: inset 8pt, radius 34 all corners, Liquid Glass.
+ * Inspector detent: inset 8pt, radius 34, 460 high, white 70% glass.
+ * Grabber 60x4 at y=5; the 70pt top toolbar carries 44x44 leading
+ * and trailing circle actions at x=16. Dragging snaps between
+ * detents; dragging down past the smallest detent dismisses.
  */
 import {
   useCallback,
@@ -16,7 +19,7 @@ import { createPortal } from "react-dom";
 import "./Sheet.css";
 
 /** Resting height of a {@link Sheet}. */
-export type SheetDetent = "medium" | "large";
+export type SheetDetent = "inspector" | "medium" | "large";
 
 /** Props for {@link Sheet}. */
 export interface SheetProps {
@@ -30,6 +33,17 @@ export interface SheetProps {
   initialDetent?: SheetDetent;
   /** Optional centered title, 17 semibold, in the grabber bar. */
   title?: ReactNode;
+  /**
+   * Leading 44x44 toolbar action at x=16, y=16 (kit Top - Sheet).
+   * Use a `.ad-sheet-action` button, e.g. the gray close circle.
+   */
+  leadingAction?: ReactNode;
+  /**
+   * Trailing 44x44 toolbar action at the right inset 16, y=16.
+   * Use a `.ad-sheet-action` button; add `.ad-sheet-action--primary`
+   * for the blue confirm circle.
+   */
+  trailingAction?: ReactNode;
   /** Sheet content; scrolls when it exceeds the detent height. */
   children?: ReactNode;
   /**
@@ -67,7 +81,8 @@ function detentHeight(detent: SheetDetent): number {
     document.documentElement.clientHeight || window.innerHeight,
     window.visualViewport?.height ?? window.innerHeight,
   );
-  return detent === "medium" ? vh * 0.5 : vh - 56;
+  // Kit: inspector 460, medium 451/874, large leaves a 62pt top strip.
+  return detent === "inspector" ? 460 : detent === "medium" ? vh * 0.516 : vh - 62;
 }
 
 /** Bottom sheet presented in a portal on `document.body`. */
@@ -77,6 +92,8 @@ export function Sheet({
   detents = ["large"],
   initialDetent,
   title,
+  leadingAction,
+  trailingAction,
   children,
   footer,
   dismissOnScrim = true,
@@ -85,8 +102,9 @@ export function Sheet({
   container,
   presentation = "auto",
 }: SheetProps) {
+  const order: SheetDetent[] = ["inspector", "medium", "large"];
   const sorted = [...detents].sort(
-    (a, b) => (a === "medium" ? 0 : 1) - (b === "medium" ? 0 : 1),
+    (a, b) => order.indexOf(a) - order.indexOf(b),
   );
   const start: SheetDetent =
     initialDetent && sorted.includes(initialDetent)
@@ -167,9 +185,11 @@ export function Sheet({
   const height =
     dragHeight != null
       ? `${dragHeight}px`
-      : detent === "medium"
-        ? "50%"
-        : "calc(100% - 56px)";
+      : detent === "inspector"
+        ? "460px"
+        : detent === "medium"
+          ? "51.6%"
+          : "calc(100% - 62px)";
 
   return createPortal(
     <div
@@ -177,7 +197,7 @@ export function Sheet({
       onClick={dismissOnScrim ? onClose : undefined}
     >
       <div
-        className={`ad-sheet${footer != null ? " ad-sheet--has-footer" : ""}${className ? ` ${className}` : ""}`}
+        className={`ad-sheet${detent === "medium" ? " ad-sheet--medium" : ""}${detent === "inspector" ? " ad-sheet--inspector" : ""}${footer != null ? " ad-sheet--has-footer" : ""}${className ? ` ${className}` : ""}`}
         role="dialog"
         aria-modal="true"
         style={{
@@ -190,14 +210,24 @@ export function Sheet({
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          className="ad-sheet-grabber-zone"
+          className={`ad-sheet-grabber-zone${title != null || leadingAction != null || trailingAction != null ? " ad-sheet-grabber-zone--toolbar" : ""}`}
           onPointerDown={onGrabberDown}
           onPointerMove={onGrabberMove}
           onPointerUp={onGrabberUp}
           onPointerCancel={onGrabberUp}
         >
           {showGrabber && <div className="ad-sheet-grabber" />}
+          {leadingAction != null && (
+            <div className="ad-sheet-toolbar-action ad-sheet-toolbar-action--leading">
+              {leadingAction}
+            </div>
+          )}
           {title != null && <div className="ad-sheet-title">{title}</div>}
+          {trailingAction != null && (
+            <div className="ad-sheet-toolbar-action ad-sheet-toolbar-action--trailing">
+              {trailingAction}
+            </div>
+          )}
         </div>
         <div className="ad-sheet-content">{children}</div>
         {footer != null && <div className="ad-sheet-footer">{footer}</div>}
