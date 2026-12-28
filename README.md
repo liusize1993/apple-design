@@ -127,6 +127,9 @@ simulates Server Components style partial updates inside spaces:
 one cached copy per key, concurrent requests deduped, updates
 notify only subscribed components, optimistic mutations roll
 back on failure, background refetch keeps old data on screen.
+Sheet showcase content is a plain list on the sheet's own white
+background; the kit sheet adds no extra content background, so
+no grouped gray layer inside it.
 
 27.0.18: New `ColorPicker`, `DateTimePicker`, `FaceID`, `Keyboard`
 and `ProductBezel` components, completing the kit page list — the

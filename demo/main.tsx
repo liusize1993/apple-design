@@ -346,7 +346,7 @@ const SheetsSection = memo(function SheetsSection(): ReactNode {
       <Sheet key={sheetDetent} open={sheet} onClose={() => setSheet(false)} detents={["inspector", "medium", "large"]} initialDetent={sheetDetent} title="Title"
         leadingAction={<button type="button" className="ad-sheet-action" aria-label="Close" onClick={() => setSheet(false)}>{icons.close}</button>}
         trailingAction={<button type="button" className="ad-sheet-action ad-sheet-action--primary" aria-label="Done" onClick={() => setSheet(false)}>{icons.check}</button>}>
-        <List style="grouped">
+        <List style="plain">
           <ListSection header="Header">
             <ListRow title="Title" value="Detail text that wraps onto a second line" />
             <ListRow title="Title" value="Detail text that wraps onto a second line" />
