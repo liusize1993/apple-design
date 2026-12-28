@@ -55,6 +55,12 @@ export interface SheetProps {
   dismissOnScrim?: boolean;
   /** Show the grabber pill. Default `true`. */
   showGrabber?: boolean;
+  /**
+   * Show the default gray close circle at the leading toolbar
+   * slot when no `leadingAction` is passed. Default `true`;
+   * tapping it calls `onClose`.
+   */
+  showCloseButton?: boolean;
   /** Extra class on the sheet card. */
   className?: string;
   /**
@@ -98,6 +104,7 @@ export function Sheet({
   footer,
   dismissOnScrim = true,
   showGrabber = true,
+  showCloseButton = true,
   className,
   container,
   presentation = "auto",
@@ -214,16 +221,33 @@ export function Sheet({
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          className={`ad-sheet-grabber-zone${title != null || leadingAction != null || trailingAction != null ? " ad-sheet-grabber-zone--toolbar" : ""}`}
+          className={`ad-sheet-grabber-zone${title != null || leadingAction != null || trailingAction != null || showCloseButton ? " ad-sheet-grabber-zone--toolbar" : ""}`}
           onPointerDown={onGrabberDown}
           onPointerMove={onGrabberMove}
           onPointerUp={onGrabberUp}
           onPointerCancel={onGrabberUp}
         >
           {showGrabber && <div className="ad-sheet-grabber" />}
-          {leadingAction != null && (
+          {(leadingAction != null || showCloseButton) && (
             <div className="ad-sheet-toolbar-action ad-sheet-toolbar-action--leading">
-              {leadingAction}
+              {leadingAction ?? (
+                <button
+                  type="button"
+                  className="ad-sheet-action"
+                  aria-label="关闭"
+                  onClick={onClose}
+                >
+                  <svg viewBox="0 0 17 17" aria-hidden="true">
+                    <path
+                      d="M4.5 4.5l8 8m0-8l-8 8"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      fill="none"
+                    />
+                  </svg>
+                </button>
+              )}
             </div>
           )}
           {title != null && <div className="ad-sheet-title">{title}</div>}

@@ -132,7 +132,9 @@ background; the kit sheet adds no extra content background, so
 no grouped gray layer inside it. The sheet toolbar is a fixed
 70 high with the title and circle actions inside it; content
 scrolls below with a 16 margin, hairlines appear at the scroll
-edges, and the footer stays pinned with its own margin.
+edges, and the footer stays pinned with its own margin. Sheet
+shows the gray close circle by default; pass leadingAction to
+replace it or showCloseButton={false} to hide it.
 
 27.0.18: New `ColorPicker`, `DateTimePicker`, `FaceID`, `Keyboard`
 and `ProductBezel` components, completing the kit page list — the
