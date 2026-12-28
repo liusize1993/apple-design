@@ -114,6 +114,10 @@ export function Sheet({
   const [detent, setDetent] = useState<SheetDetent>(start);
   /** Live height while dragging; null when resting on a detent. */
   const [dragHeight, setDragHeight] = useState<number | null>(null);
+  /** Content scrolled away from the top: toolbar hairline shows. */
+  const [scrolled, setScrolled] = useState(false);
+  /** More content below the fold: footer hairline shows. */
+  const [moreBelow, setMoreBelow] = useState(false);
   const drag = useRef<{ startY: number; startHeight: number } | null>(null);
 
   // Reset to the initial detent each time the sheet is presented.
@@ -197,7 +201,7 @@ export function Sheet({
       onClick={dismissOnScrim ? onClose : undefined}
     >
       <div
-        className={`ad-sheet${detent === "medium" ? " ad-sheet--medium" : ""}${detent === "inspector" ? " ad-sheet--inspector" : ""}${footer != null ? " ad-sheet--has-footer" : ""}${className ? ` ${className}` : ""}`}
+        className={`ad-sheet${detent === "medium" ? " ad-sheet--medium" : ""}${detent === "inspector" ? " ad-sheet--inspector" : ""}${footer != null ? " ad-sheet--has-footer" : ""}${scrolled ? " ad-sheet--scrolled" : ""}${moreBelow ? " ad-sheet--more-below" : ""}${className ? ` ${className}` : ""}`}
         role="dialog"
         aria-modal="true"
         style={{
@@ -229,7 +233,16 @@ export function Sheet({
             </div>
           )}
         </div>
-        <div className="ad-sheet-content">{children}</div>
+        <div
+          className="ad-sheet-content"
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            setScrolled(el.scrollTop > 0);
+            setMoreBelow(el.scrollTop + el.clientHeight < el.scrollHeight - 1);
+          }}
+        >
+          {children}
+        </div>
         {footer != null && <div className="ad-sheet-footer">{footer}</div>}
       </div>
     </div>,

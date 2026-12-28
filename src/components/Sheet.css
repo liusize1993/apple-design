@@ -37,6 +37,8 @@
 
 .ad-sheet-grabber-zone {
   position: relative;
+  position: relative;
+  z-index: 2;
   flex: none;
   /* Sketch Top - Sheet toolbar is 70 high: grabber 60x4 at y=5,
      title y=27 height 22, leading button x=16. */
@@ -51,12 +53,21 @@
   cursor: grabbing;
 }
 
-/* Kit Top - Sheet toolbar is 70 high: grabber zone 49 + content
-   top padding 21. Without a title the zone still holds 49 so the
-   44x44 actions at y=16 stay inside the toolbar. */
+/* Kit Top - Sheet toolbar is a fixed 70 high: grabber, title and
+   the 44x44 actions at y=16 all live inside it, content scrolls
+   below it and never under the buttons. */
 .ad-sheet-grabber-zone--toolbar {
-  min-height: 49px;
+  min-height: 70px;
   box-sizing: border-box;
+}
+
+/* Scroll edge: hairline under the fixed toolbar once content
+   scrolls, above the fixed footer while more content is below. */
+.ad-sheet--scrolled .ad-sheet-grabber-zone {
+  box-shadow: 0 0.5px 0 var(--ad-separator);
+}
+.ad-sheet--more-below .ad-sheet-footer {
+  box-shadow: 0 -0.5px 0 var(--ad-separator);
 }
 
 .ad-sheet-toolbar-action {
@@ -133,9 +144,9 @@
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   /* Content inset 16 matches grouped list margin and sheet
-     toolbar leading x=16; top 21 completes the 70 toolbar
-     (title bottom 49 to toolbar bottom 70). */
-  padding: 21px 16px max(16px, env(safe-area-inset-bottom));
+     toolbar leading x=16; 16 margin below the fixed toolbar and
+     above the sheet bottom / fixed footer. */
+  padding: 16px 16px max(24px, calc(16px + env(safe-area-inset-bottom)));
 }
 
 .ad-sheet-content > .ad-list {

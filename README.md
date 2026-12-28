@@ -129,7 +129,10 @@ notify only subscribed components, optimistic mutations roll
 back on failure, background refetch keeps old data on screen.
 Sheet showcase content is a plain list on the sheet's own white
 background; the kit sheet adds no extra content background, so
-no grouped gray layer inside it.
+no grouped gray layer inside it. The sheet toolbar is a fixed
+70 high with the title and circle actions inside it; content
+scrolls below with a 16 margin, hairlines appear at the scroll
+edges, and the footer stays pinned with its own margin.
 
 27.0.18: New `ColorPicker`, `DateTimePicker`, `FaceID`, `Keyboard`
 and `ProductBezel` components, completing the kit page list — the
