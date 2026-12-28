@@ -109,7 +109,11 @@ the kit Sheets page: 44x44 leading/trailing toolbar circle
 actions (gray close, blue primary) in the 70pt top toolbar,
 overlay black 20% light / 48% dark, an Inspector detent (460
 high, inset 8, radius 34, white 70% glass), and the showcase
-sheet carries no invented footer.
+sheet carries no invented footer. TabBar now matches the kit
+Tab Bars page: Label specimens with and without the separate
+search circle in the showcase section, capsule-to-search gap 8,
+symbol glyph 25 in the 54x28 frame, search symbol 20, and the
+small regular glass recipe instead of a near-opaque white fill.
 
 27.0.18: New `ColorPicker`, `DateTimePicker`, `FaceID`, `Keyboard`
 and `ProductBezel` components, completing the kit page list — the

@@ -1,8 +1,8 @@
 /**
  * TabBar — iOS 26 floating Liquid Glass tab bar.
  *
- * A glass capsule inset 16pt from the screen edges and 12pt above the
- * bottom safe area, 64pt tall with a 32pt corner radius. The selected tab
+ * A glass capsule inset 21pt from the screen edges, 62pt tall, fully
+ * rounded; tabs are 54pt with a 27pt-radius selection capsule. The selected tab
  * gets a tinted inset capsule; an optional separate circular search button
  * sits to the right of the capsule, as in iOS 26 apps with a search tab.
  * Icons are supplied by the caller as React nodes (typically 26pt SVGs);
@@ -57,12 +57,12 @@ export interface TabBarProps {
 function SearchIcon(): ReactNode {
   return (
     <svg
-      width="24"
-      height="24"
+      width="20"
+      height="20"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.2"
+      strokeWidth="2.4"
       strokeLinecap="round"
       aria-hidden="true"
     >

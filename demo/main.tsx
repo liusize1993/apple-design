@@ -280,8 +280,18 @@ function Demo(): ReactNode {
 
       <section id="tab-bars">
         <h2>Tab Bars</h2>
-        <div className="card">
-          <div className="label">Tab Bar</div>
+        <div className="glass-stage">
+          <TabBar className="specimen" tabs={[
+            { label: "Label", icon: icons.home },
+            { label: "Label", icon: icons.home },
+            { label: "Label", icon: icons.home },
+            { label: "Label", icon: icons.home },
+          ]} selectedIndex={tab} onChange={setTab} />
+          <TabBar className="specimen" tabs={[
+            { label: "Label", icon: icons.home },
+            { label: "Label", icon: icons.home },
+            { label: "Label", icon: icons.home },
+          ]} selectedIndex={tab} onChange={setTab} separateSearch onSearch={() => {}} />
         </div>
       </section>
 
@@ -322,10 +332,9 @@ function Demo(): ReactNode {
       <div className="tabbar-wrap">
         <TabBar
           tabs={[
-            { label: "Today", icon: icons.home, badge: "2" },
-            { label: "Games", icon: icons.chart },
-            { label: "Apps", icon: icons.star },
-            { label: "Arcade", icon: icons.trash },
+            { label: "Label", icon: icons.home },
+            { label: "Label", icon: icons.home },
+            { label: "Label", icon: icons.home },
           ]}
           selectedIndex={tab}
           onChange={setTab}

@@ -12,10 +12,12 @@ body { margin: 0; background: var(--ad-grouped-background); color: var(--ad-labe
 .demo .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
 .demo .swatch { height: 44px; border-radius: 12px; }
 .demo .glass-stage { border-radius: 20px; padding: 20px 16px; background: linear-gradient(135deg, #7dd3fc, #a78bfa 55%, #f9a8d4); display: flex; flex-direction: column; gap: 14px; }
+.demo .ad-tabbar.specimen { margin: 0; }
 .demo .tabbar-wrap { position: fixed; left: 0; right: 0; bottom: 0; max-width: 430px; margin: 0 auto; pointer-events: none; }
 .demo .tabbar-wrap > * { pointer-events: auto; }
 
-@media (min-width: 768px) { .demo { max-width: var(--ad-readable-width); } .demo .tabbar-wrap { max-width: var(--ad-readable-width); } }
+@media (min-width: 768px) { .demo { max-width: var(--ad-readable-width); } .demo .ad-tabbar.specimen { margin: 0; }
+.demo .tabbar-wrap { max-width: var(--ad-readable-width); } }
 @media (min-width: 1024px) { .demo { max-width: 860px; } }
 
 .phone { container-type: inline-size; background: var(--ad-grouped-background); border: 1px solid var(--ad-separator); border-radius: 36px; overflow: hidden; max-width: 390px; margin: 0 auto; }
