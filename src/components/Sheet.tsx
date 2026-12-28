@@ -237,11 +237,11 @@ export function Sheet({
                   aria-label="关闭"
                   onClick={onClose}
                 >
-                  <svg viewBox="0 0 17 17" aria-hidden="true">
+                  <svg viewBox="0 0 23 22" aria-hidden="true">
                     <path
-                      d="M4.5 4.5l8 8m0-8l-8 8"
+                      d="M6.5 5.5l10 11m0-11l-10 11"
                       stroke="currentColor"
-                      strokeWidth="1.8"
+                      strokeWidth="2.1"
                       strokeLinecap="round"
                       fill="none"
                     />

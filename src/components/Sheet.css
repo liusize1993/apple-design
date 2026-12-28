@@ -93,14 +93,16 @@
   align-items: center;
   justify-content: center;
   background: rgb(120 120 128 / 0.16);
-  color: var(--ad-label);
+  /* Kit Close Button glyph color #1a1a1a, 17 medium. */
+  color: #1a1a1a;
   font: 500 17px/1 var(--ad-font);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .ad-sheet-action svg {
-  width: 17px;
-  height: 17px;
+  /* Kit glyph frame 23x22 centered in the 44 circle. */
+  width: 23px;
+  height: 22px;
 }
 .ad-sheet-action--primary {
   background: var(--ad-blue);
