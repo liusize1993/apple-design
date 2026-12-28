@@ -1,4 +1,4 @@
-import { StrictMode, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { memo, StrictMode, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ActionSheet, ActivityView, Alert, Button, Checkbox, ColorPicker, ComboBox,
@@ -39,34 +39,9 @@ const icons = {
   check: <Glyph d="M4.5 12.5l5 5L19.5 7" />,
 };
 
-function Demo(): ReactNode {
-  const [tab, setTab] = useState(0);
-  const [seg, setSeg] = useState(0);
-  const [wifi, setWifi] = useState(true);
-  const [plane, setPlane] = useState(false);
-  const [volume, setVolume] = useState(0.6);
-  const [count, setCount] = useState(3);
-  const [page, setPage] = useState(1);
-  const [alert, setAlert] = useState(false);
-  const [actions, setActions] = useState(false);
-  const [sheet, setSheet] = useState(false);
-  const [sheetDetent, setSheetDetent] = useState<"inspector" | "medium" | "large">("large");
-  const [activity, setActivity] = useState(false);
-  const [notice, setNotice] = useState(false);
-  const [sort, setSort] = useState("new");
-  const [fruit, setFruit] = useState("apple");
-  const [side, setSide] = useState("home");
-  const [agree, setAgree] = useState(true);
-  const [choice, setChoice] = useState("a");
-  const [combo, setCombo] = useState("");
-
+/** 每个区自带状态：点哪个控件只重渲染那个区，不整页刷新。 */
+const ColorsSection = memo(function ColorsSection(): ReactNode {
   return (
-    <div className="demo ad-container">
-      <NavigationBar title="Settings" size="large" actions={[{ icon: icons.search, label: "Search" }]} />
-      <p className="sub">iOS 27 Components · React 19 · Version 27.0.19 · <a href="#design">Design</a> · <a href="#compare">Compare</a></p>
-
-      <nav className="cat-nav"><a href="#colors">Colors</a><a href="#materials">Materials</a><a href="#text-styles">Text Styles</a><a href="#layout-guides">Layout Guides</a><a href="#product-bezels">Product Bezels</a><a href="#notification">Notification</a><a href="#activity-views">Activity Views</a><a href="#action-sheets">Action Sheets</a><a href="#alerts">Alerts</a><a href="#buttons">Buttons</a><a href="#color-pickers">Color Pickers</a><a href="#date-time-pickers">Date/Time Pickers</a><a href="#empty-states">Empty States</a><a href="#faceid">FaceID</a><a href="#keyboards">Keyboards</a><a href="#lists">Lists</a><a href="#menus">Menus</a><a href="#page-controls">Page Controls</a><a href="#popovers">Popovers</a><a href="#progress-indicators">Progress Indicators</a><a href="#segmented-controls">Segmented Controls</a><a href="#sheets">Sheets</a><a href="#sidebars">Sidebars</a><a href="#sliders">Sliders</a><a href="#steppers">Steppers</a><a href="#tab-bars">Tab Bars</a><a href="#text-fields">Text Fields</a><a href="#toggles">Toggles</a><a href="#toolbars">Toolbars</a><a href="#macos-extra">macOS Extra</a></nav>
-
       <section id="colors">
         <h2>Colors</h2>
         <div className="card">
@@ -77,19 +52,32 @@ function Demo(): ReactNode {
           <div className="swatches">{["#8e8e93","#aeaeb2","#c7c7cc","#d1d1d6","#e5e5ea","#f2f2f7"].map((v)=>(<div key={v} className="swatch" style={{background:v}} />))}</div>
         </div>
       </section>
+  );
+});
 
+const MaterialsSection = memo(function MaterialsSection(): ReactNode {
+  return (
       <section id="materials">
         <h2>Materials</h2>
         <div className="glass-stage"><div className="row"><Button variant="glass">Glass</Button><Button variant="glass" tint="var(--ad-blue)">Tinted Glass</Button><Button variant="glass" icon={icons.share} aria-label="Share" /></div></div>
       </section>
+  );
+});
 
+const TextStylesSection = memo(function TextStylesSection(): ReactNode {
+  return (
       <section id="text-styles">
         <h2>Text Styles and Dynamic Type</h2>
         <div className="card">
           <div className="ad-large-title">Large Title</div><div className="ad-title1">Title 1</div><div className="ad-title2">Title 2</div><div className="ad-title3">Title 3</div><div className="ad-headline">Headline</div><div className="ad-body">Body</div><div className="ad-callout">Callout</div><div className="ad-subhead">Subhead</div><div className="ad-footnote">Footnote</div><div className="ad-caption1">Caption 1</div><div className="ad-caption2">Caption 2</div>
         </div>
       </section>
+  );
+});
 
+const LayoutGuidesSection = memo(function LayoutGuidesSection(): ReactNode {
+  const [plane, setPlane] = useState(false);
+  return (
       <section id="layout-guides">
         <h2>Layout Guides</h2>
         <div className="card" style={{padding:0,overflow:"hidden"}}>
@@ -103,40 +91,87 @@ function Demo(): ReactNode {
           </Layout>
         </div>
       </section>
+  );
+});
 
+const ProductBezelsSection = memo(function ProductBezelsSection(): ReactNode {
+  return (
       <section id="product-bezels">
         <h2>Product Bezels</h2>
         <ProductBezel style={{ maxWidth: 340 }} />
       </section>
+  );
+});
 
+const NotificationSection = memo(function NotificationSection(): ReactNode {
+  const [notice, setNotice] = useState(false);
+  return (
       <section id="notification">
         <h2>Notification</h2>
         <div className="card">
           <div className="row"><Button variant="gray" onClick={()=>setNotice(true)}>Notification</Button></div>
         </div>
+      <Notification open={notice} onClose={() => setNotice(false)} title="App Name" message="Notification Content" time="now" icon={icons.bell} iconBackground="var(--ad-red)" />
       </section>
+  );
+});
 
+const ActivityViewsSection = memo(function ActivityViewsSection(): ReactNode {
+  const [actions, setActions] = useState(false);
+  const [activity, setActivity] = useState(false);
+  return (
       <section id="activity-views">
         <h2>Activity Views</h2>
         <div className="card">
           <div className="row"><Button variant="gray" onClick={()=>setActivity(true)}>Share</Button></div>
         </div>
+      <ActivityView open={activity} onClose={() => setActivity(false)} title="Share"
+        apps={[
+          { label: "Messages", icon: icons.share, iconBackground: "var(--ad-green)" },
+          { label: "Mail", icon: icons.bell, iconBackground: "var(--ad-blue)" },
+          { label: "Notes", icon: icons.star, iconBackground: "var(--ad-orange)" },
+        ]}
+        actions={[{ label: "Copy", icon: icons.copy }, { label: "Add to Favorites", icon: icons.star }]}
+      />
       </section>
+  );
+});
 
+const ActionSheetsSection = memo(function ActionSheetsSection(): ReactNode {
+  const [actions, setActions] = useState(false);
+  return (
       <section id="action-sheets">
         <h2>Action Sheets</h2>
         <div className="card">
           <div className="row"><Button variant="gray" onClick={()=>setActions(true)}>Action Sheet</Button></div>
         </div>
+      <ActionSheet open={actions} onClose={() => setActions(false)} title="A Short Title Is Best" message="A message should be a short, complete sentence." actions={[
+        { label: "Action 1", role: "destructive" }, { label: "Action 2" }, { label: "Action 3" },
+        { label: "Action 4" }, { label: "Action 5" }, { label: "Action 6" }, { label: "Action 7" },
+      ]} />
       </section>
+  );
+});
 
+const AlertsSection = memo(function AlertsSection(): ReactNode {
+  const [alert, setAlert] = useState(false);
+  const [actions, setActions] = useState(false);
+  return (
       <section id="alerts">
         <h2>Alerts</h2>
         <div className="card">
           <div className="row"><Button variant="gray" onClick={()=>setAlert(true)}>Alert</Button></div>
         </div>
+      <Alert open={alert} onClose={() => setAlert(false)} title="A Short Title Is Best" message="A message should be a short, complete sentence." actions={[
+        { label: "Label", role: "cancel" },
+        { label: "Label", preferred: true },
+      ]} />
       </section>
+  );
+});
 
+const ButtonsSection = memo(function ButtonsSection(): ReactNode {
+  return (
       <section id="buttons">
         <h2>Buttons</h2>
         <div className="card">
@@ -147,19 +182,32 @@ function Demo(): ReactNode {
           <div className="glass-stage"><div className="row"><Button variant="glass" size="small">Label</Button><Button variant="glass">Label</Button><Button variant="glass" size="large">Label</Button><Button variant="glass" tint="var(--ad-blue)">Label</Button><Button variant="glass" role="destructive">Label</Button><Button variant="glass" disabled>Label</Button></div></div>
         </div>
       </section>
+  );
+});
 
+const ColorPickersSection = memo(function ColorPickersSection(): ReactNode {
+  return (
       <section id="color-pickers">
         <h2>Color Pickers</h2>
         <ColorPicker />
       </section>
+  );
+});
 
+const DateTimePickersSection = memo(function DateTimePickersSection(): ReactNode {
+  const [fruit, setFruit] = useState("apple");
+  return (
       <section id="date-time-pickers">
         <h2>Date and Time Pickers</h2>
         <div className="card" style={{padding:0,overflow:"hidden"}}><DateTimePicker /></div>
         <div className="card" style={{marginTop:12}}><DateTimePicker variant="compact" /></div>
         <div className="card" style={{marginTop:12}}><Picker value={fruit} onChange={setFruit} options={[{label:"Apple",value:"apple"},{label:"Banana",value:"banana"},{label:"Orange",value:"orange"},{label:"Grape",value:"grape"},{label:"Melon",value:"melon"},{label:"Peach",value:"peach"}]} /></div>
       </section>
+  );
+});
 
+const EmptyStatesSection = memo(function EmptyStatesSection(): ReactNode {
+  return (
       <section id="empty-states">
         <h2>Empty States</h2>
         <div className="card">
@@ -168,17 +216,34 @@ function Demo(): ReactNode {
           <EmptyState icon={icons.plus} title="No Notes" message="Start by adding a note." />
         </div>
       </section>
+  );
+});
 
+const FaceidSection = memo(function FaceidSection(): ReactNode {
+  return (
       <section id="faceid">
         <h2>FaceID</h2>
         <div className="card"><FaceID /><FaceID state="success" /></div>
       </section>
+  );
+});
 
+const KeyboardsSection = memo(function KeyboardsSection(): ReactNode {
+  return (
       <section id="keyboards">
         <h2>Keyboards</h2>
         <div className="card" style={{padding:0,overflow:"hidden"}}><Keyboard /></div>
       </section>
+  );
+});
 
+const ListsSection = memo(function ListsSection(): ReactNode {
+  const [wifi, setWifi] = useState(true);
+  const [plane, setPlane] = useState(false);
+  const [volume, setVolume] = useState(0.6);
+  const [count, setCount] = useState(3);
+  const [sheet, setSheet] = useState(false);
+  return (
       <section id="lists">
         <h2>Lists</h2>
         <List style="grouped">
@@ -208,49 +273,95 @@ function Demo(): ReactNode {
           </ListSection>
         </List>
       </section>
+  );
+});
 
+const MenusSection = memo(function MenusSection(): ReactNode {
+  return (
       <section id="menus">
         <h2>Menus</h2>
         <div className="card">
           <div className="row"><Menu trigger={<Button variant="gray">Menu</Button>} items={[{label:"Copy",icon:icons.copy},{label:"Share",icon:icons.share},{separator:true},{label:"Delete",icon:icons.trash,role:"destructive"}]} /></div>
         </div>
       </section>
+  );
+});
 
+const PageControlsSection = memo(function PageControlsSection(): ReactNode {
+  const [count, setCount] = useState(3);
+  const [page, setPage] = useState(1);
+  return (
       <section id="page-controls">
         <h2>Page Controls</h2>
         <div className="card">
           <PageControl count={5} currentIndex={page} onChange={setPage} />
         </div>
       </section>
+  );
+});
 
+const PopoversSection = memo(function PopoversSection(): ReactNode {
+  return (
       <section id="popovers">
         <h2>Popovers</h2>
         <div className="card">
           <div className="row"><Popover trigger={<Button variant="gray">Popover</Button>}><div style={{padding:16}}><div className="ad-headline">Title</div><div className="ad-subhead" style={{color:"var(--ad-secondary-label)"}}>Subtitle</div></div></Popover></div>
         </div>
       </section>
+  );
+});
 
+const ProgressIndicatorsSection = memo(function ProgressIndicatorsSection(): ReactNode {
+  return (
       <section id="progress-indicators">
         <h2>Progress Indicators</h2>
         <div className="card">
           <ProgressIndicator variant="linear" value={0.65} /><div className="row"><ProgressIndicator variant="circular" /><ProgressIndicator variant="circular" size={28} /><ProgressIndicator variant="linear" /></div>
         </div>
       </section>
+  );
+});
 
+const SegmentedControlsSection = memo(function SegmentedControlsSection(): ReactNode {
+  const [seg, setSeg] = useState(0);
+  return (
       <section id="segmented-controls">
         <h2>Segmented Controls</h2>
         <div className="card">
           <SegmentedControl segments={[{label:"Day"},{label:"Week"},{label:"Month"},{label:"Year"}]} selectedIndex={seg} onChange={setSeg} /><SegmentedControl size="large" segments={[{label:"Day"},{label:"Week"},{label:"Month"},{label:"Year"}]} selectedIndex={seg} onChange={setSeg} />
         </div>
       </section>
+  );
+});
 
+const SheetsSection = memo(function SheetsSection(): ReactNode {
+  const [sheet, setSheet] = useState(false);
+  const [sheetDetent, setSheetDetent] = useState<"inspector" | "medium" | "large">("large");
+  return (
       <section id="sheets">
         <h2>Sheets</h2>
         <div className="card">
           <div className="row"><Button variant="gray" onClick={()=>{setSheetDetent("large");setSheet(true);}}>Sheet</Button><Button variant="gray" onClick={()=>{setSheetDetent("inspector");setSheet(true);}}>Inspector</Button></div>
         </div>
+      <Sheet key={sheetDetent} open={sheet} onClose={() => setSheet(false)} detents={["inspector", "medium", "large"]} initialDetent={sheetDetent} title="Title"
+        leadingAction={<button type="button" className="ad-sheet-action" aria-label="Close" onClick={() => setSheet(false)}>{icons.close}</button>}
+        trailingAction={<button type="button" className="ad-sheet-action ad-sheet-action--primary" aria-label="Done" onClick={() => setSheet(false)}>{icons.check}</button>}>
+        <List style="grouped">
+          <ListSection header="Header">
+            <ListRow title="Title" value="Detail text that wraps onto a second line" />
+            <ListRow title="Title" value="Detail text that wraps onto a second line" />
+            <ListRow title="Title" value="Detail text that wraps onto a second line" />
+            <ListRow title="Title" value="Detail text that wraps onto a second line" />
+          </ListSection>
+        </List>
+      </Sheet>
       </section>
+  );
+});
 
+const SidebarsSection = memo(function SidebarsSection(): ReactNode {
+  const [side, setSide] = useState("home");
+  return (
       <section id="sidebars">
         <h2>Sidebars</h2>
         <div className="card" style={{ padding: 0, overflow: "hidden" }}>
@@ -263,21 +374,36 @@ function Demo(): ReactNode {
           ]} />
         </div>
         </section>
+  );
+});
 
+const SlidersSection = memo(function SlidersSection(): ReactNode {
+  const [volume, setVolume] = useState(0.6);
+  return (
       <section id="sliders">
         <h2>Sliders</h2>
         <div className="card">
           <Slider value={volume} onValueChange={setVolume} />
         </div>
       </section>
+  );
+});
 
+const SteppersSection = memo(function SteppersSection(): ReactNode {
+  const [count, setCount] = useState(3);
+  return (
       <section id="steppers">
         <h2>Steppers</h2>
         <div className="card">
           <div className="row between"><span className="label">Quantity {count}</span><Stepper value={count} min={0} max={10} onValueChange={setCount} /></div>
         </div>
       </section>
+  );
+});
 
+const TabBarsSection = memo(function TabBarsSection(): ReactNode {
+  const [tab, setTab] = useState(0);
+  return (
       <section id="tab-bars">
         <h2>Tab Bars</h2>
         <div className="glass-stage">
@@ -294,21 +420,34 @@ function Demo(): ReactNode {
           ]} selectedIndex={tab} onChange={setTab} separateSearch onSearch={() => {}} />
         </div>
       </section>
+  );
+});
 
+const TextFieldsSection = memo(function TextFieldsSection(): ReactNode {
+  return (
       <section id="text-fields">
         <h2>Text Fields</h2>
         <div className="card">
           <SearchField placeholder="Search" showCancel /><TextField label="Label" placeholder="Label" clearButton /><TextField placeholder="Label" style="plain" />
         </div>
       </section>
+  );
+});
 
+const TogglesSection = memo(function TogglesSection(): ReactNode {
+  const [wifi, setWifi] = useState(true);
+  return (
       <section id="toggles">
         <h2>Toggles</h2>
         <div className="card">
           <div className="row between"><span className="label">Wi-Fi</span><Toggle checked={wifi} onChange={setWifi} /></div>
         </div>
       </section>
+  );
+});
 
+const ToolbarsSection = memo(function ToolbarsSection(): ReactNode {
+  return (
       <section id="toolbars">
         <h2>Toolbars</h2>
         <Toolbar items={[
@@ -317,7 +456,15 @@ function Demo(): ReactNode {
           { icon: icons.plus, label: "New", role: "prominent", group: "new" },
         ]} />
       </section>
+  );
+});
 
+const MacosExtraSection = memo(function MacosExtraSection(): ReactNode {
+  const [sort, setSort] = useState("new");
+  const [agree, setAgree] = useState(true);
+  const [choice, setChoice] = useState("a");
+  const [combo, setCombo] = useState("");
+  return (
       <section id="macos-extra">
         <h2>macOS Extra Components</h2>
         <div className="card">
@@ -328,7 +475,12 @@ function Demo(): ReactNode {
         </div>
         <div style={{marginTop:12}}><Window title="Window"><div style={{padding:16}} className="ad-body">Body</div></Window></div>
       </section>
+  );
+});
 
+const BottomTabBar = memo(function BottomTabBar(): ReactNode {
+  const [tab, setTab] = useState(0);
+  return (
       <div className="tabbar-wrap">
         <TabBar
           tabs={[
@@ -342,40 +494,52 @@ function Demo(): ReactNode {
           onSearch={() => {}}
         />
       </div>
+  );
+});
 
-      <Alert open={alert} onClose={() => setAlert(false)} title="A Short Title Is Best" message="A message should be a short, complete sentence." actions={[
-        { label: "Label", role: "cancel" },
-        { label: "Label", preferred: true },
-      ]} />
-      <ActionSheet open={actions} onClose={() => setActions(false)} title="A Short Title Is Best" message="A message should be a short, complete sentence." actions={[
-        { label: "Action 1", role: "destructive" }, { label: "Action 2" }, { label: "Action 3" },
-        { label: "Action 4" }, { label: "Action 5" }, { label: "Action 6" }, { label: "Action 7" },
-      ]} />
-      <Sheet key={sheetDetent} open={sheet} onClose={() => setSheet(false)} detents={["inspector", "medium", "large"]} initialDetent={sheetDetent} title="Title"
-        leadingAction={<button type="button" className="ad-sheet-action" aria-label="Close" onClick={() => setSheet(false)}>{icons.close}</button>}
-        trailingAction={<button type="button" className="ad-sheet-action ad-sheet-action--primary" aria-label="Done" onClick={() => setSheet(false)}>{icons.check}</button>}>
-        <List style="grouped">
-          <ListSection header="Header">
-            <ListRow title="Title" value="Detail text that wraps onto a second line" />
-            <ListRow title="Title" value="Detail text that wraps onto a second line" />
-            <ListRow title="Title" value="Detail text that wraps onto a second line" />
-            <ListRow title="Title" value="Detail text that wraps onto a second line" />
-          </ListSection>
-        </List>
-      </Sheet>
-      <ActivityView open={activity} onClose={() => setActivity(false)} title="Share"
-        apps={[
-          { label: "Messages", icon: icons.share, iconBackground: "var(--ad-green)" },
-          { label: "Mail", icon: icons.bell, iconBackground: "var(--ad-blue)" },
-          { label: "Notes", icon: icons.star, iconBackground: "var(--ad-orange)" },
-        ]}
-        actions={[{ label: "Copy", icon: icons.copy }, { label: "Add to Favorites", icon: icons.star }]}
-      />
-      <Notification open={notice} onClose={() => setNotice(false)} title="App Name" message="Notification Content" time="now" icon={icons.bell} iconBackground="var(--ad-red)" />
+function Demo(): ReactNode {
+
+  return (
+    <div className="demo ad-container">
+      <NavigationBar title="Settings" size="large" actions={[{ icon: icons.search, label: "Search" }]} />
+      <p className="sub">iOS 27 Components · React 19 · Version 27.0.19 · <a href="#design">Design</a> · <a href="#compare">Compare</a></p>
+
+      <nav className="cat-nav"><a href="#colors">Colors</a><a href="#materials">Materials</a><a href="#text-styles">Text Styles</a><a href="#layout-guides">Layout Guides</a><a href="#product-bezels">Product Bezels</a><a href="#notification">Notification</a><a href="#activity-views">Activity Views</a><a href="#action-sheets">Action Sheets</a><a href="#alerts">Alerts</a><a href="#buttons">Buttons</a><a href="#color-pickers">Color Pickers</a><a href="#date-time-pickers">Date/Time Pickers</a><a href="#empty-states">Empty States</a><a href="#faceid">FaceID</a><a href="#keyboards">Keyboards</a><a href="#lists">Lists</a><a href="#menus">Menus</a><a href="#page-controls">Page Controls</a><a href="#popovers">Popovers</a><a href="#progress-indicators">Progress Indicators</a><a href="#segmented-controls">Segmented Controls</a><a href="#sheets">Sheets</a><a href="#sidebars">Sidebars</a><a href="#sliders">Sliders</a><a href="#steppers">Steppers</a><a href="#tab-bars">Tab Bars</a><a href="#text-fields">Text Fields</a><a href="#toggles">Toggles</a><a href="#toolbars">Toolbars</a><a href="#macos-extra">macOS Extra</a></nav>
+
+      <ColorsSection />
+      <MaterialsSection />
+      <TextStylesSection />
+      <LayoutGuidesSection />
+      <ProductBezelsSection />
+      <NotificationSection />
+      <ActivityViewsSection />
+      <ActionSheetsSection />
+      <AlertsSection />
+      <ButtonsSection />
+      <ColorPickersSection />
+      <DateTimePickersSection />
+      <EmptyStatesSection />
+      <FaceidSection />
+      <KeyboardsSection />
+      <ListsSection />
+      <MenusSection />
+      <PageControlsSection />
+      <PopoversSection />
+      <ProgressIndicatorsSection />
+      <SegmentedControlsSection />
+      <SheetsSection />
+      <SidebarsSection />
+      <SlidersSection />
+      <SteppersSection />
+      <TabBarsSection />
+      <TextFieldsSection />
+      <TogglesSection />
+      <ToolbarsSection />
+      <MacosExtraSection />
+      <BottomTabBar />
     </div>
   );
 }
-
 
 /** Muse 管家 v7 设计图复刻 + iOS 27 组件包量取值。 */
 function DesignPage(): ReactNode {

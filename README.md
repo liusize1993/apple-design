@@ -118,7 +118,9 @@ Toggle animation now follows the iOS sequence: press expands the
 knob to the 58x38 transparent glass knob (kit pressed knob has no
 fill, track shows through), it stays expanded through the spring
 slide and shrinks back on settle; dragging follows the finger and
-snaps past the midpoint.
+snaps past the midpoint. The showcase page keeps state inside
+each section component (memoized), so interacting with one
+control re-renders only that section instead of the whole page.
 
 27.0.18: New `ColorPicker`, `DateTimePicker`, `FaceID`, `Keyboard`
 and `ProductBezel` components, completing the kit page list — the
